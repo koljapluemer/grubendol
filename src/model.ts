@@ -1,147 +1,89 @@
-// The data model, shared by the checker and the graph view. README.md explains it in words.
-import { parse } from 'yaml'
+// The records everything is made of. README.md explains them in words.
+// Records never change: an edit adds the next version under the same id.
 
-export const NODE_TYPES = ['question', 'belief', 'evidence', 'thing'] as const
-export type NodeType = (typeof NODE_TYPES)[number]
-type Type = NodeType | 'assertion' | 'rating'
-
-/** Verbs the app understands, with what may stand on each side. Any other verb is allowed and shown, but nothing is worked out from it. */
-export const VERBS: Record<string, { from?: NodeType[]; to: Type[]; needsWhy: boolean }> = {
-  'answers': { from: ['belief'], to: ['question'], needsWhy: false },
-  'part of': { from: ['question'], to: ['question'], needsWhy: false },
-  'about': { from: ['question', 'belief', 'evidence'], to: ['thing'], needsWhy: false },
-  'origin': { from: ['evidence'], to: ['thing'], needsWhy: false },
-  'expected if': { from: ['evidence'], to: ['belief'], needsWhy: true },
-  'surprising if': { from: ['evidence'], to: ['belief'], needsWhy: true },
-  'argues for': { from: ['evidence', 'belief'], to: ['belief'], needsWhy: false },
-  'argues against': { from: ['evidence', 'belief'], to: ['belief'], needsWhy: false },
-  'requires': { from: ['belief'], to: ['belief'], needsWhy: true },
-  'bears on': { from: ['question', 'evidence'], to: ['question', 'belief', 'evidence', 'assertion'], needsWhy: false },
-  'doubts': { to: ['belief', 'evidence', 'assertion'], needsWhy: true },
-  'replaces': { from: ['question', 'belief', 'evidence', 'thing'], to: ['question', 'belief', 'evidence', 'thing'], needsWhy: true },
+type Base = {
+  /** Globally unique and without meaning (UUIDv7). */
+  id: string
+  version: number
+  /** "person/<name>" or "agent/<name>". */
+  author: string
+  /** ISO 8601. */
+  created: string
 }
-/** These can be written as a field on the node itself. They become ordinary assertions, so people can still comment on them. */
-const SHORTHAND = ['answers', 'part of', 'about', 'origin']
 
-export type Data = { what: string; value: number; low?: number; high?: number; unit: string; at?: string }
-type Base = { id: string; by: string; at: string; file: string }
-export type Node = Base & {
-  type: NodeType; text: string; what?: string; 'judged by'?: string
-  cite?: string; link?: string; quote?: string; where?: string; data?: Data
+export type Question = Base & { type: 'question'; text: string }
+export type Belief = Base & { type: 'belief'; text: string }
+export type Evidence = Base & { type: 'evidence'; text: string; source: { title: string; url?: string }; quote?: string }
+/** Something you can agree or disagree with, about exactly one other record. */
+export type Assertion = Base & { type: 'assertion'; text: string; target: string }
+/** Reads as a sentence: from, label, to. The label is for people. No code may depend on its wording. */
+export type Relationship = Base & { type: 'relationship'; from: string; to: string; label: string }
+/** One author's verdict on one version of an assertion, so that it never carries over to a later wording. */
+export type Evaluation = Base & { type: 'evaluation'; assertion: string; assertionVersion: number; agrees: boolean }
+
+export type Primitive = Question | Belief | Evidence | Assertion
+export type Entry = Primitive | Relationship | Evaluation
+
+const FIELDS: Record<Entry['type'], { required: string[]; optional?: string[] }> = {
+  question: { required: ['text'] },
+  belief: { required: ['text'] },
+  evidence: { required: ['text', 'source'], optional: ['quote'] },
+  assertion: { required: ['text', 'target'] },
+  relationship: { required: ['from', 'to', 'label'] },
+  evaluation: { required: ['assertion', 'assertionVersion', 'agrees'] },
 }
-export type Assertion = Base & { type: 'assertion'; from?: string; verb?: string; to: string[]; why?: string; says?: string }
-export type Rating = Base & { type: 'rating'; on: string; probability?: number; agree?: number; why?: string }
+const BASE = ['type', 'id', 'version', 'author', 'created']
+const PRIMITIVES = ['question', 'belief', 'evidence', 'assertion']
+const UUID_V7 = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 
-const FIELDS: Record<Type, string[]> = {
-  question: ['text', 'judged by', 'part of', 'about'],
-  belief: ['text', 'answers', 'about'],
-  evidence: ['text', 'cite', 'link', 'quote', 'where', 'data', 'about', 'origin'],
-  thing: ['text', 'what'],
-  assertion: ['from', 'verb', 'to', 'why', 'says'],
-  rating: ['on', 'probability', 'agree', 'why'],
-}
-const list = (x: unknown): string[] => (x === undefined ? [] : Array.isArray(x) ? x : [x as string])
+/** One record per line. */
+export const parseEntries = (jsonl: string) => jsonl.split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l) as Entry)
 
-export class Graph {
-  nodes = new Map<string, Node>()
-  assertions = new Map<string, Assertion>()
-  ratings: Rating[] = []
-  problems: string[] = []
+/** Everything that is wrong with a complete set of records, in words. */
+export function problemsIn(entries: Entry[]): string[] {
+  const problems: string[] = []
+  const versions = new Map<string, Entry[]>()
+  for (const e of entries) versions.set(e.id, [...(versions.get(e.id) ?? []), e])
+  const typeOf = (id: string) => versions.get(id)?.[0].type
 
-  constructor(files: Record<string, string>) {
-    for (const [file, text] of Object.entries(files)) {
-      for (const batch of parse(text) as { by: string; at: string; adds: Record<string, unknown>[] }[]) {
-        if (!batch.by || !batch.at) this.problems.push(`${file}: a batch needs "by" and "at"`)
-        for (const raw of batch.adds) this.add(raw, { by: batch.by, at: batch.at, file })
-      }
-    }
-    this.check()
-    const replaced = new Set([...this.assertions.values()].flatMap((a) => (a.verb === 'replaces' ? a.to : [])))
-    for (const id of replaced) this.nodes.delete(id)
+  for (const [id, all] of versions) {
+    if (!UUID_V7.test(id)) problems.push(`${id}: the id must be a UUIDv7`)
+    if (all.some((e) => e.type !== all[0].type)) problems.push(`${id}: an edit can't change the type`)
+    const numbers = all.map((e) => e.version).sort((a, b) => a - b)
+    if (numbers.some((n, i) => n !== i + 1)) problems.push(`${id}: versions must count up from 1, but are ${numbers.join(', ')}`)
   }
 
-  private add(raw: Record<string, unknown>, base: Omit<Base, 'id'>) {
-    const type = (Object.keys(FIELDS) as Type[]).find((t) => t in raw)
-    if (!type) return void this.problems.push(`${base.file}: unknown kind of record: ${JSON.stringify(raw).slice(0, 80)}`)
-    const unknown = Object.keys(raw).filter((k) => k !== type && !FIELDS[type].includes(k))
-    if (unknown.length) this.problems.push(`${raw[type] ?? type}: unknown field ${unknown.join(', ')}`)
+  for (const e of entries) {
+    const say = (problem: string) => problems.push(`${e.type} ${e.id}: ${problem}`)
+    const fields = FIELDS[e.type]
+    if (!fields) { say('unknown type'); continue }
+    const has = e as unknown as Record<string, unknown>
+    for (const f of [...BASE, ...fields.required]) if (has[f] === undefined || has[f] === '') say(`needs "${f}"`)
+    for (const f of Object.keys(e)) if (![...BASE, ...fields.required, ...(fields.optional ?? [])].includes(f)) say(`unknown field "${f}"`)
+    if (Number.isNaN(Date.parse(e.created))) say('"created" must be a date')
 
-    if (type === 'rating') return void this.ratings.push({ ...(raw.rating as object), ...base, type, id: `rating ${this.ratings.length}` } as unknown as Rating)
-    if (type === 'assertion') {
-      // The name is only needed if something refers to the assertion. The fields can also be written inside { }.
-      const named = typeof raw.assertion === 'string'
-      const fields = (raw.assertion && !named ? raw.assertion : raw) as Omit<Assertion, 'to'> & { to: unknown }
-      const extra = Object.keys(fields).filter((k) => k !== 'assertion' && !FIELDS.assertion.includes(k))
-      if (extra.length) this.problems.push(`assertion from ${fields.from}: unknown field ${extra.join(', ')}`)
-      const to = list(fields.to)
-      const id = named ? (raw.assertion as string) : [fields.from, fields.verb ?? fields.says?.slice(0, 40), to.join('+')].filter(Boolean).join(' | ')
-      return this.assert({ ...base, type, id, from: fields.from, verb: fields.verb, to, why: fields.why, says: fields.says })
+    if (e.type === 'question' && !e.text?.endsWith('?')) say('must end with a question mark')
+    if (e.type === 'evidence') {
+      if (!e.source?.title) say('the source needs a title')
+      if (e.source?.url !== undefined && !/^https?:\/\//.test(e.source.url)) say('the source\'s url must start with http:// or https://')
     }
-    const id = raw[type] as string
-    if (this.nodes.has(id)) this.problems.push(`${id}: used twice`)
-    this.nodes.set(id, { ...raw, ...base, type, id } as unknown as Node)
-    for (const verb of SHORTHAND) for (const to of list(raw[verb])) this.assert({ ...base, type: 'assertion', id: `${id} | ${verb} | ${to}`, from: id, verb, to: [to] })
-  }
-
-  private assert(a: Assertion) {
-    if (this.assertions.has(a.id)) this.problems.push(`${a.id}: used twice`)
-    this.assertions.set(a.id, a)
-  }
-
-  private typeOf = (id: string): Type | undefined => this.nodes.get(id)?.type ?? (this.assertions.has(id) ? 'assertion' : undefined)
-
-  private check() {
-    const exists = (id: string, where: string) => this.typeOf(id) || void this.problems.push(`${where}: nothing is called "${id}"`)
-    for (const n of this.nodes.values()) {
-      if (!n.text) this.problems.push(`${n.id}: needs a text`)
-      if (n.type === 'evidence' && !(n.link && n.cite)) this.problems.push(`${n.id}: evidence needs a link and a cite`)
+    if (e.type === 'assertion' && ![...PRIMITIVES, 'relationship'].includes(typeOf(e.target)!)) say(`can't be about ${typeOf(e.target) ?? 'something missing'}`)
+    if (e.type === 'relationship') {
+      for (const end of [e.from, e.to]) if (!PRIMITIVES.includes(typeOf(end)!)) say(`can't connect ${typeOf(end) ?? 'something missing'}`)
+      if (e.from === e.to) say('can\'t connect a record to itself')
     }
-    for (const a of this.assertions.values()) {
-      if (!a.to.length) this.problems.push(`${a.id}: needs a target`)
-      for (const id of [a.from, ...a.to]) if (id !== undefined) exists(id, a.id)
-      if (!a.verb && !a.says) this.problems.push(`${a.id}: needs a verb or something it says`)
-      const rule = a.verb ? VERBS[a.verb] : undefined
-      if (!rule) continue
-      const from = a.from && this.typeOf(a.from)
-      if (rule.from && !rule.from.includes(from as NodeType)) this.problems.push(`${a.id}: "${a.verb}" can't start from ${from ?? 'nothing'}`)
-      for (const id of a.to) if (!rule.to.includes(this.typeOf(id)!)) this.problems.push(`${a.id}: "${a.verb}" can't point to ${this.typeOf(id)}`)
-      if (rule.needsWhy && !a.why) this.problems.push(`${a.id}: "${a.verb}" needs a why`)
-    }
-    for (const r of this.ratings) {
-      exists(r.on, r.id)
-      const scale = r.probability !== undefined ? r.probability >= 0 && r.probability <= 1 : [1, 2, 3, 4, 5].includes(r.agree!)
-      if (!scale) this.problems.push(`${r.id}: needs a probability from 0 to 1, or agree from 1 to 5`)
-      if (r.probability !== undefined && this.typeOf(r.on) !== 'belief') this.problems.push(`${r.id}: only beliefs have a probability`)
-      if (r.agree !== undefined && this.typeOf(r.on) !== 'assertion') this.problems.push(`${r.id}: "agree" is for assertions`)
+    if (e.type === 'evaluation') {
+      if (typeOf(e.assertion) !== 'assertion') say('only assertions can be evaluated')
+      else if (!versions.get(e.assertion)!.some((a) => a.version === e.assertionVersion)) say('evaluates a version that doesn\'t exist')
     }
   }
 
-  from = (id: string, ...verbs: string[]) => [...this.assertions.values()].filter((a) => a.from === id && (!verbs.length || verbs.includes(a.verb!)))
-  to = (id: string, ...verbs: string[]) => [...this.assertions.values()].filter((a) => a.to.includes(id) && (!verbs.length || verbs.includes(a.verb!)))
-  /** What people say about a record without starting from another one: comments and doubts. */
-  notesOn = (id: string) => this.to(id).filter((a) => !a.from)
-  rivals = (question: string) => this.to(question, 'answers').map((a) => a.from!)
-
-  /** Who or what a piece of evidence depends on. Evidence that shares this counts once. */
-  originOf(evidence: string) {
-    return this.from(evidence, 'origin').map((a) => a.to[0]).sort().join('+') || this.nodes.get(evidence)!.link!
+  // An assertion about an assertion must lead to something that isn't one.
+  for (const [id, [first]] of versions) {
+    const seen = new Set<string>()
+    let at: Entry | undefined = first
+    while (at?.type === 'assertion' && !seen.has(at.id)) { seen.add(at.id); at = versions.get(at.target)?.[0] }
+    if (at?.type === 'assertion') problems.push(`assertion ${id}: is in a circle of assertions about each other`)
   }
-
-  /**
-   * How a belief stands among the rival answers to one question. Evidence counts only if it tells rivals apart,
-   * so it must be surprising under some and not under all, and only if nobody has recorded a doubt about it.
-   */
-  standing(belief: string, question: string) {
-    const rivals = this.rivals(question)
-    const verdict = (evidence: string, b: string, verb: string) => this.from(evidence, verb).some((a) => a.to.includes(b))
-    const counts = (evidence: string) => {
-      const surprised = rivals.filter((b) => verdict(evidence, b, 'surprising if'))
-      return surprised.length > 0 && surprised.length < rivals.length && !this.to(evidence, 'doubts').length
-    }
-    const groups = (verb: string) => {
-      const evidence = [...new Set(this.to(belief, verb).map((a) => a.from!))].filter(counts)
-      return new Set(evidence.map((e) => this.originOf(e))).size
-    }
-    return { against: groups('surprising if'), for: groups('expected if') }
-  }
+  return problems
 }

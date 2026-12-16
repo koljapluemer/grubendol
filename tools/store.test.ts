@@ -1,0 +1,83 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { problemsIn, type Entry } from '../src/model.ts'
+import { MemoryStore } from '../src/store.ts'
+
+const id = (n: number) => `00000000-0000-7000-8000-${String(n).padStart(12, '0')}`
+const make = (type: Entry['type'], n: number, fields: object, base: object = {}) =>
+  ({ type, id: id(n), version: 1, author: 'person/ada', created: '2026-01-01', ...fields, ...base }) as Entry
+const source = { title: 'A book' }
+const link = (n: number, from: number, to: number) => make('relationship', n, { from: id(from), to: id(to), label: 'any wording' })
+
+const entries: Entry[] = [
+  make('question', 1, { text: 'Why is the sky blue?' }),
+  make('belief', 2, { text: 'Air scatters blue light more' }),
+  make('evidence', 3, { text: 'Sunsets are red', source }),
+  make('question', 4, { text: 'Why are sunsets red?' }),
+  make('evidence', 5, { text: 'The sky is blue on every continent', source }),
+  make('question', 6, { text: 'Why do things have colours?' }),
+  make('belief', 7, { text: 'Answers only the wider question' }),
+  make('question', 8, { text: 'Is anyone out there?' }),
+  make('belief', 9, { text: 'Is needed by the scattering belief' }),
+  link(20, 2, 1), link(21, 3, 2), link(22, 4, 3), link(23, 5, 1), link(24, 1, 6), link(25, 7, 6), link(26, 2, 9),
+  make('assertion', 40, { text: 'Too strong', target: id(21) }),
+  make('assertion', 41, { text: 'Not at all', target: id(40) }),
+  make('assertion', 42, { text: 'First wording', target: id(1) }),
+  make('assertion', 42, { text: 'Second wording', target: id(1) }, { version: 2 }),
+  make('evaluation', 60, { assertion: id(42), assertionVersion: 1, agrees: true }),
+  make('evaluation', 61, { assertion: id(42), assertionVersion: 2, agrees: true }),
+  make('evaluation', 62, { assertion: id(42), assertionVersion: 2, agrees: false }, { created: '2026-01-02' }),
+  make('evaluation', 63, { assertion: id(42), assertionVersion: 2, agrees: true }, { author: 'person/ben' }),
+  link(27, 3, 41),
+]
+const store = new MemoryStore(entries)
+const sorted = (xs: Iterable<{ id: string }>) => [...xs].map((x) => Number(x.id.slice(-12))).sort((a, b) => a - b)
+
+test('the fixture itself is valid', () => assert.deepEqual(problemsIn(entries), []))
+
+test('a neighbourhood holds what belongs to its question and nothing else', async () => {
+  const hood = (await store.neighbourhood(id(1)))!
+  assert.deepEqual(sorted(hood.nodes), [1, 2, 3, 4, 5, 6, 9])
+  assert.deepEqual(sorted(hood.relationships), [20, 21, 22, 23, 24, 26])
+  assert.deepEqual([...hood.assertions], [[id(1), 1], [id(21), 1]])
+})
+
+test('only questions have a neighbourhood', async () => {
+  assert.equal(await store.neighbourhood(id(2)), undefined)
+  assert.equal(await store.neighbourhood(id(99)), undefined)
+})
+
+test('assertions on links and on other assertions are found', async () => {
+  const around = (await store.around(id(21)))!
+  assert.equal(around.links.length, 1)
+  assert.equal(around.discussion[0].assertion.text, 'Too strong')
+  assert.equal(around.discussion[0].replies[0].assertion.text, 'Not at all')
+})
+
+test('links to an assertion are found from the assertion', async () => {
+  assert.deepEqual(sorted((await store.around(id(41)))!.links.map((l) => l.from)), [3])
+})
+
+test('the latest version wins, and evaluations of earlier ones do not count', async () => {
+  const [d] = (await store.around(id(1)))!.discussion
+  assert.equal(d.assertion.text, 'Second wording')
+  // Ada agreed, then changed their mind. Ben agrees.
+  assert.deepEqual([d.agree, d.disagree], [1, 1])
+})
+
+test('questions are found by any of their words, in any order', async () => {
+  assert.deepEqual(sorted(await store.searchQuestions('BLUE sky', 10)), [1])
+  assert.equal((await store.searchQuestions('', 2)).length, 2)
+})
+
+test('broken records are reported', () => {
+  const broken = (e: Entry) => problemsIn([...entries, e]).length
+  assert.equal(broken(make('question', 90, { text: 'Not a question' })), 1)
+  assert.equal(broken(link(90, 2, 99)), 1)
+  assert.equal(broken(link(90, 2, 21)), 1, 'a link can not end at a link')
+  assert.equal(broken(make('assertion', 90, { text: 'x', target: id(60) })), 1)
+  assert.equal(broken(make('evaluation', 90, { assertion: id(42), assertionVersion: 3, agrees: true })), 1)
+  assert.equal(broken(make('belief', 90, { text: 'x', topic: 'y' })), 1)
+  assert.equal(broken(make('belief', 2, { text: 'x' }, { version: 3 })), 1)
+  assert.equal(problemsIn([make('assertion', 1, { text: 'a', target: id(2) }), make('assertion', 2, { text: 'b', target: id(1) })]).length, 2)
+})

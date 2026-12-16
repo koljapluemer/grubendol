@@ -1,60 +1,48 @@
 # Belief graph
 
-A prototype: can questions, beliefs, evidence and assertions alone hold three very different cases?
+A graph of what people know, believe and dispute, for any topic. It should stay readable for humans and, one day, hold all of human knowledge.
 
-- [LK-99](data/lk-99.yaml): why its resistance drops and why it half levitates
-- [Methane-reducing feed](data/methane-feed.yaml): what a dairy farmer in Denmark should do
-- [Virtual nose](data/virtual-nose.yaml): whether it reduces cybersickness in VR
-
-`npm install`, then `npm run dev` for the graph and `npm run check` for the records. Needs Node 23.6 or later.
+`npm install`, then `npm run dev` for the graph, `npm run check` for the records and `npm test` for the code. Needs Node 23.6 or later.
 
 ## Records
 
 | Record | Holds |
 |---|---|
-| `question` | Groups the beliefs that compete to answer it. `judged by` says what "best" means |
-| `belief` | A statement about the world |
-| `evidence` | What a source says or shows, with a link. You can dispute whether it says so; whether it's true is a belief |
-| `thing` | A lab, company, place or product. Only add one if several records need it |
-| `assertion` | A statement about other records: `from`, `verb`, `to`, `why`. Without `from` it's a comment (`says`) or a doubt (`doubts`). It can be about another assertion |
-| `rating` | Who finds what how likely (`probability`, beliefs only) or agrees how much (`agree`, 1 to 5, assertions only) |
+| `question` | Something people would want answered. Ends with a question mark |
+| `belief` | A statement about the world, which may be true or not |
+| `evidence` | What a source says or shows, with the `source` and, if possible, a `quote` |
+| `assertion` | Something you can agree or disagree with, about one `target`: a question, belief, piece of evidence, relationship or another assertion |
+| `relationship` | Connects exactly two of the above, `from` one `to` another, with a `label` |
+| `evaluation` | One person's verdict on an assertion: `agrees`, or not |
 
-- Files are logs. Add a batch with `by` and `at` at the end, and don't change earlier ones. To correct a record, add a new one and an assertion with the verb `replaces`.
-- `src/model.ts` lists the verbs the app understands. Any other wording is allowed and shown, but nothing is worked out from it.
-- `answers`, `part of`, `about` and `origin` can be fields on a record. They become ordinary assertions.
-- Give an assertion a name only if another record refers to it.
+- **Belief or assertion?** If it makes sense on its own, it's a belief. If it needs its target to make sense, it's an assertion.
+- **Every text stands on its own.** There are no topics or folders, so nothing else gives it context. Write "cows fed Bovaer", not "the cows in this trial".
+- **Labels are for people.** From, label and to should read as a sentence: "A faulty contact *answers* Why does the resistance drop?" Any wording is allowed, and no code may depend on it.
+- **Why a relationship holds** is an assertion about that relationship, so it can be disputed separately.
+- **Records never change.** An edit adds the next `version` under the same `id`. Relationships and assertions follow the latest version, but an evaluation only counts for the `assertionVersion` it judged.
+- Every record also has an `id` (a UUIDv7, without meaning), an `author` and a `created` date.
 
-## How a belief stands
+## The view
 
-Evidence is linked to beliefs with `expected if` or `surprising if`, not "supports". It counts only if
+One question is always in the middle. Its beliefs are on a ring around it, and what is linked to those on a ring around that. Nothing is left out: zoom and pan to read it all.
 
-- it's surprising under at least one rival belief and not under all of them,
-- nobody has recorded a doubt about it, and
-- it comes from another `origin` than what was already counted.
+- Click a connected question to move it to the middle.
+- Click anything else, including a link or the question in the middle, to see its source, relationships and assertions. A number after a link's label says how many assertions are about that link.
 
-Nothing is multiplied into a probability.
+## Code
 
-## What the test showed
+| File | Does |
+|---|---|
+| `src/model.ts` | The record types, and what makes records invalid |
+| `src/store.ts` | What the app may ask for, answered from memory for now |
+| `src/layout.ts` | Places the cards with ELK's radial algorithm |
+| `src/GraphView.tsx` | Draws the graph with React Flow |
+| `src/Panel.tsx` | Shows one record in full |
+| `data/seed.jsonl` | Example records on three unrelated topics, one per line |
 
-**Held up**
+The app only talks to the `Store` interface, and only ever asks about one record's surroundings. A server with a database can replace `MemoryStore` without changes to the view.
 
-- LK-99 gets the same verdicts as the calculated matrix in `room-temperature-superconductor`, from plain-text judgments. This wasn't a blind test: the agent had seen the old judgments.
-- "LK-99 is a superconductor" answers both LK-99 questions, so evidence against it adds up across them. The old project had to enter it twice, unlinked.
-- "Fits every answer, so it can't help to choose" falls out by itself. It covers the levitation videos, and two of the five pieces of evidence on whether Bovaer makes cows ill.
-- A talk on YouTube, a press release, a farm survey and a meta-analysis all fit `evidence`.
-
-**Had to be added**
-
-- `argues for` and `argues against`. "Expected if" makes no sense for "X is the best thing to do": a price is a reason, not a prediction.
-- `thing`, to count labs once and to show that the maker of Bovaer co-authored three of the papers.
-
-**Still weak**
-
-- A belief made up to fit the evidence looks best. "A virtual nose only helps when people are moved passively" has nothing undoubted against it, and only a comment says why that means little.
-- One doubt removes evidence completely, however small the doubt is.
-- `requires` can't say "at least one of these", and nothing is worked out from it. If a required belief falls, the belief that needs it doesn't change.
-- Every pair of evidence and belief needs its own judgment, where the old project could derive some from numbers.
-- Ratings from people are untested. All records and the five probabilities come from one agent.
+ELK's radial algorithm needs a tree, but evidence often speaks to several beliefs. Each card therefore gets one parent that decides its place, while all of its links are drawn.
 
 ## Quotes
 
