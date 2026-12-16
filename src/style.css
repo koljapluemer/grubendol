@@ -39,15 +39,21 @@ main { position: relative; flex: 1; min-height: 0; }
 .react-flow__node { transition: opacity .15s; }
 .react-flow__handle { top: 50%; opacity: 0; pointer-events: none; }
 .react-flow__edge { cursor: pointer; }
-.react-flow__edge-text { font-size: 12px; fill: var(--quiet); }
-.react-flow__edge-textbg { fill: var(--page); }
 .react-flow__edge.main { --xy-edge-stroke-width: 2.5; }
-.react-flow__edge.main .react-flow__edge-text { font-weight: 600; }
 .react-flow__edge.aside .react-flow__edge-path { stroke-dasharray: 4 4; }
 .react-flow__edge.aside:not(.near) { opacity: .6; }
 .react-flow__node.far { opacity: .3; }
 .react-flow__edge.far:not(.near) { opacity: .12; }
 .react-flow__edge.near { --xy-edge-stroke-width: 2; }
+/* Bordered in the link's colour and above all links, so that it hides those that only pass by. */
+.badge { position: absolute; padding: 1px 8px; white-space: nowrap; font-size: 12px; color: var(--quiet); background: var(--card);
+  border: 1px solid currentColor; border-radius: 11px; cursor: pointer; pointer-events: all; transition: opacity .15s; }
+.badge b { margin-left: 6px; padding-left: 6px; border-left: 1px solid; }
+.badge.main { font-weight: 600; border-width: 2px; }
+.badge.aside { border-style: dashed; }
+.badge.far { opacity: .12; }
+.badge.near { z-index: 1; }
+.measuring .badge { pointer-events: none; }
 
 /* What a record is shows in its shape as well as its colour: beliefs are filled and rounded, evidence is a
    square-cornered slip with a bar like a quote's, and questions are pills. Only the one in the middle is solid. */

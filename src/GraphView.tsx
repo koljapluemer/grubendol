@@ -1,16 +1,17 @@
 // Draws one question's neighbourhood. React Flow does the drawing, zooming and panning, layout.ts says where cards go.
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import {
-  BaseEdge, Controls, Handle, MarkerType, Position, ReactFlow, useInternalNode, useNodesInitialized, useNodesState, useReactFlow,
-  type Edge, type EdgeProps, type InternalNode, type Node, type NodeProps,
+  BaseEdge, Controls, EdgeLabelRenderer, Handle, MarkerType, Position, ReactFlow, useNodesInitialized, useNodesState, useReactFlow,
+  type Edge, type EdgeProps, type Node, type NodeProps,
 } from '@xyflow/react'
 import type { Assertion, Primitive, Relationship } from './model.ts'
 import type { Neighbourhood } from './store.ts'
-import { radial, type Point } from './layout.ts'
+import { radial, type Layout } from './layout.ts'
+import type { Route } from './route.ts'
 import { useTint } from './tint.ts'
 
 type CardNode = Node<{ record: Primitive; middle: boolean; assertions: Assertion[] }, 'card'>
-type LinkEdge = Edge<{ attached: number; tint?: string }, 'link'>
+type LinkEdge = Edge<{ attached: number; tint?: string; route?: Route; look: string }, 'link'>
 
 function Card({ data: { record, middle, assertions } }: NodeProps<CardNode>) {
   const tint = useTint()
@@ -20,33 +21,27 @@ function Card({ data: { record, middle, assertions } }: NodeProps<CardNode>) {
     {assertions.length > 0 && <p className="dots" role="img" aria-label={`Assertions: ${assertions.map((a) => a.text).join('. ')}`} title={assertions.map((a) => a.text).join('\n')}>
       {assertions.map((a) => <i key={a.id} style={{ background: tint('assertion', a.text) }} />)}
     </p>}
-    {/* React Flow needs these to attach links. Where a link really ends is worked out in Link. */}
+    {/* React Flow needs these to attach links. Where a link really ends is worked out in route.ts. */}
     <Handle type="source" position={Position.Top} isConnectable={false} />
     <Handle type="target" position={Position.Top} isConnectable={false} />
   </article>
 }
 
-const centerOf = (n: InternalNode): Point => ({
-  x: n.internals.positionAbsolute.x + (n.measured.width ?? 0) / 2,
-  y: n.internals.positionAbsolute.y + (n.measured.height ?? 0) / 2,
-})
-
-/** Where the line from the middle of a card towards a point leaves the card. */
-function border(n: InternalNode, toward: Point): Point {
-  const c = centerOf(n), dx = toward.x - c.x, dy = toward.y - c.y
-  const t = Math.min(dx ? (n.measured.width ?? 0) / 2 / Math.abs(dx) : Infinity, dy ? (n.measured.height ?? 0) / 2 / Math.abs(dy) : Infinity, 1)
-  return { x: c.x + dx * t, y: c.y + dy * t }
+/** A link's label is a badge on top of all links, so that it's clear which one it belongs to. */
+function Link({ id, label, markerEnd, data }: EdgeProps<LinkEdge>) {
+  const { route, tint, attached, look } = data!
+  if (!route) return <EdgeLabelRenderer><Badge id={id} label={label} attached={attached} look={look} /></EdgeLabelRenderer>
+  const { start, control, end, label: middle } = route
+  return <>
+    <BaseEdge id={id} path={`M${start.x} ${start.y}Q${control.x} ${control.y} ${end.x} ${end.y}`} markerEnd={markerEnd} interactionWidth={16} style={{ stroke: tint }} />
+    <EdgeLabelRenderer>
+      <Badge id={id} label={label} attached={attached} look={look} style={{ color: tint, transform: `translate(-50%, -50%) translate(${middle.x}px, ${middle.y}px)` }} />
+    </EdgeLabelRenderer>
+  </>
 }
 
-function Link({ id, source, target, label, markerEnd, data }: EdgeProps<LinkEdge>) {
-  const [from, to] = [useInternalNode(source), useInternalNode(target)]
-  if (!from || !to) return null
-  const [a, b] = [border(from, centerOf(to)), border(to, centerOf(from))]
-  return <BaseEdge id={id} path={`M${a.x} ${a.y}L${b.x} ${b.y}`} markerEnd={markerEnd} interactionWidth={16}
-    style={{ stroke: data?.tint }} labelStyle={{ fill: data?.tint }}
-    label={data?.attached ? `${label} (${data.attached})` : label} labelX={(a.x + b.x) / 2} labelY={(a.y + b.y) / 2}
-    labelBgPadding={[5, 2]} labelBgBorderRadius={4} />
-}
+const Badge = ({ id, label, attached, look, style }: { id: string; label: ReactNode; attached: number; look: string; style?: CSSProperties }) =>
+  <div className={`badge ${look}`} data-link={id} style={style}>{label}{attached > 0 && <b>{attached}</b>}</div>
 
 const nodeTypes = { card: Card }
 const edgeTypes = { link: Link }
@@ -58,11 +53,12 @@ export function GraphView({ hood, selected, onOpen, onClose }: {
     id: record.id, type: 'card', position: { x: 0, y: 0 },
     data: { record, middle: record.id === hood.question.id, assertions: hood.assertions.get(record.id) ?? [] },
   })))
-  const [places, setPlaces] = useState<Map<string, Point>>()
+  const [layout, setLayout] = useState<Layout>()
+  const view = useRef<HTMLDivElement>(null)
   const [hovered, setHovered] = useState<string>()
   const { getInternalNode, fitView } = useReactFlow()
 
-  // Cards are as tall as their text, so they are drawn invisibly first and placed once their sizes are known.
+  // Cards and labels are as large as their text, so they are drawn invisibly first and placed once their sizes are known.
   const measured = useNodesInitialized()
   useEffect(() => {
     if (!measured) return
@@ -70,10 +66,13 @@ export function GraphView({ hood, selected, onOpen, onClose }: {
     radial(hood, (id) => {
       const { width = 0, height = 0 } = getInternalNode(id)!.measured
       return { width, height }
-    }).then((p) => { if (current) setPlaces(p) }, (e) => console.error('Layout failed', e))
+    }, (id) => {
+      const badge = view.current!.querySelector<HTMLElement>(`[data-link="${id}"]`)
+      return { width: badge?.offsetWidth ?? 0, height: badge?.offsetHeight ?? 0 }
+    }).then((l) => { if (current) setLayout(l) }, (e) => console.error('Layout failed', e))
     return () => { current = false }
   }, [measured, hood, getInternalNode])
-  useEffect(() => { if (places) requestAnimationFrame(() => void fitView({ padding: '32px' })) }, [places, fitView])
+  useEffect(() => { if (layout) requestAnimationFrame(() => void fitView({ padding: '32px' })) }, [layout, fitView])
 
   // Whatever is hovered or open stands out together with what it is linked to.
   const focus = hovered ?? selected
@@ -96,11 +95,12 @@ export function GraphView({ hood, selected, onOpen, onClose }: {
   const tint = useTint()
   const edges = hood.relationships.map((r): LinkEdge => ({
     id: r.id, type: 'link', source: r.from, target: r.to, label: r.label, className: `${look(r.id)} ${weight(r)}`, focusable: false,
-    data: { attached: (hood.assertions.get(r.id)?.length ?? 0) + (hood.reasons.get(r.id) ?? 0), tint: tint('label', r.label) },
+    data: { attached: (hood.assertions.get(r.id)?.length ?? 0) + (hood.reasons.get(r.id) ?? 0), tint: tint('label', r.label),
+      route: layout?.routes.get(r.id), look: `${look(r.id)} ${weight(r)}` },
     markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18, color: tint('label', r.label) },
   }))
-  return <ReactFlow<CardNode, LinkEdge> className={places ? '' : 'measuring'}
-    nodes={nodes.map((n) => ({ ...n, position: places?.get(n.id) ?? n.position, className: `${look(n.id)} ${n.id === selected ? 'open' : ''}` }))} edges={edges}
+  return <ReactFlow<CardNode, LinkEdge> ref={view} className={layout ? '' : 'measuring'}
+    nodes={nodes.map((n) => ({ ...n, position: layout?.boxes.get(n.id) ?? n.position, className: `${look(n.id)} ${n.id === selected ? 'open' : ''}` }))} edges={edges}
     nodeTypes={nodeTypes} edgeTypes={edgeTypes} onNodesChange={onNodesChange}
     onNodeClick={(_, n) => onOpen(n.id, n.data.record.type === 'question')} onEdgeClick={(_, e) => onOpen(e.id, false)} onPaneClick={onClose}
     onNodeMouseEnter={(_, n) => setHovered(n.id)} onNodeMouseLeave={() => setHovered(undefined)}

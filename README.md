@@ -40,7 +40,7 @@ To look around:
 
 - Each dot on a card is an assertion about it, in that assertion's colour. Hover over the dots to read them.
 - Click a connected question to move it to the middle.
-- Click anything else, including a link or the question in the middle, to see its source, relationships and assertions. A number after a link's label says how many reasons and assertions are attached to that link.
+- Click anything else, including a link's line or label, or the question in the middle, to see its source, relationships and assertions. A number in a link's label says how many reasons and assertions are attached to that link.
 
 ## Code
 
@@ -48,7 +48,8 @@ To look around:
 |---|---|
 | `src/model.ts` | The record types, and what makes records invalid |
 | `src/store.ts` | What the app may ask for, answered from memory for now |
-| `src/layout.ts` | Places the cards with ELK's radial algorithm |
+| `src/layout.ts` | Places the cards with ELK's radial algorithm, in the order that tangles the links least |
+| `src/route.ts` | Bends the links around cards and finds room for their labels |
 | `src/GraphView.tsx` | Draws the graph with React Flow |
 | `src/Panel.tsx` | Shows one record in full |
 | `src/tint.ts` | Turns the phrases' colours into CSS |
@@ -57,7 +58,7 @@ To look around:
 
 The app only talks to the `Store` interface, and only ever asks about one record's surroundings. A server with a database can replace `MemoryStore` without changes to the view.
 
-ELK's radial algorithm needs a tree, but evidence often speaks to several beliefs. Each card therefore gets one parent that decides its place, while all of its links are drawn.
+ELK's radial algorithm needs a tree, but evidence often speaks to several beliefs. Each card therefore gets one parent that decides its place, while all of its links are drawn. ELK ignores the links outside that tree, so `src/layout.ts` tries many orders and parents, has ELK place the best few, and keeps the one that is easiest to read. ELK's radial algorithm doesn't route links either, so `src/route.ts` gives each a curve that avoids cards first and other links second. Some crossings can't be avoided. The same records always give the same picture.
 
 ## Quotes
 
