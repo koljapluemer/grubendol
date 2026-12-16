@@ -41,14 +41,13 @@ main { position: relative; flex: 1; min-height: 0; }
 .react-flow__edge { cursor: pointer; }
 .react-flow__edge-text { font-size: 12px; fill: var(--quiet); }
 .react-flow__edge-textbg { fill: var(--page); }
-.react-flow__edge.main { --xy-edge-stroke: var(--ink); --xy-edge-stroke-width: 2; }
-.react-flow__edge.main .react-flow__edge-text { fill: var(--ink); font-weight: 600; }
+.react-flow__edge.main { --xy-edge-stroke-width: 2.5; }
+.react-flow__edge.main .react-flow__edge-text { font-weight: 600; }
 .react-flow__edge.aside .react-flow__edge-path { stroke-dasharray: 4 4; }
 .react-flow__edge.aside:not(.near) { opacity: .6; }
 .react-flow__node.far { opacity: .3; }
 .react-flow__edge.far:not(.near) { opacity: .12; }
-.react-flow__edge.near { --xy-edge-stroke: var(--accent); }
-.react-flow__edge.near .react-flow__edge-text { fill: var(--ink); }
+.react-flow__edge.near { --xy-edge-stroke-width: 2; }
 
 /* What a record is shows in its shape as well as its colour: beliefs are filled and rounded, evidence is a
    square-cornered slip with a bar like a quote's, and questions are pills. Only the one in the middle is solid. */
@@ -75,10 +74,14 @@ main { position: relative; flex: 1; min-height: 0; }
 .panel .go.belief { padding: 6px 10px; background: var(--belief); border-radius: 8px; font-weight: 600; }
 .panel .go.evidence { padding-left: 10px; border-left: 4px solid var(--line); }
 .panel .go.question { padding: 5px 12px; color: var(--quiet); border: 1px solid var(--line); border-radius: 16px; }
-.panel .label { display: block; color: var(--accent); font-size: 13px; }
+.panel .label { display: block; color: var(--quiet); font-size: 13px; }
 .panel .sentence { display: grid; gap: 8px; margin-top: 8px; }
-.panel .sentence b { color: var(--accent); }
+.panel .sentence b { color: var(--quiet); }
 .panel li button:hover, .panel .sentence button:hover, .panel p button:hover { text-decoration: underline; }
 .panel .meta { margin-top: 18px; }
-.discussion .discussion { margin-left: 8px; padding-left: 10px; border-left: 2px solid var(--edge); }
+/* The line's colour is the assertion's, so similar judgements look alike. */
+.discussion li { padding-left: 10px; border-left: 4px solid var(--edge); border-radius: 2px; }
+.discussion .judgement { font-weight: 600; }
+.discussion .go { margin-top: 6px; font-size: 13px; }
+.panel .discussion .go.belief { font-weight: 400; }
 blockquote { margin: 8px 0 0; padding-left: 10px; border-left: 3px solid var(--edge); }

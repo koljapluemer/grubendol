@@ -7,9 +7,10 @@ import {
 import type { Primitive, Relationship } from './model.ts'
 import type { Neighbourhood } from './store.ts'
 import { radial, type Point } from './layout.ts'
+import { useTint } from './tint.ts'
 
 type CardNode = Node<{ record: Primitive; middle: boolean; assertions: number }, 'card'>
-type LinkEdge = Edge<{ assertions: number }, 'link'>
+type LinkEdge = Edge<{ attached: number; tint?: string }, 'link'>
 
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`
 
@@ -41,7 +42,8 @@ function Link({ id, source, target, label, markerEnd, data }: EdgeProps<LinkEdge
   if (!from || !to) return null
   const [a, b] = [border(from, centerOf(to)), border(to, centerOf(from))]
   return <BaseEdge id={id} path={`M${a.x} ${a.y}L${b.x} ${b.y}`} markerEnd={markerEnd} interactionWidth={16}
-    label={data?.assertions ? `${label} (${data.assertions})` : label} labelX={(a.x + b.x) / 2} labelY={(a.y + b.y) / 2}
+    style={{ stroke: data?.tint }} labelStyle={{ fill: data?.tint }}
+    label={data?.attached ? `${label} (${data.attached})` : label} labelX={(a.x + b.x) / 2} labelY={(a.y + b.y) / 2}
     labelBgPadding={[5, 2]} labelBgBorderRadius={4} />
 }
 
@@ -90,9 +92,11 @@ export function GraphView({ hood, selected, onOpen, onClose }: {
     return others.length === 1 && others[0] === 'belief' ? 'main' : ''
   }
 
+  const tint = useTint()
   const edges = hood.relationships.map((r): LinkEdge => ({
     id: r.id, type: 'link', source: r.from, target: r.to, label: r.label, className: `${look(r.id)} ${weight(r)}`, focusable: false,
-    data: { assertions: hood.assertions.get(r.id) ?? 0 }, markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18 },
+    data: { attached: (hood.assertions.get(r.id) ?? 0) + (hood.reasons.get(r.id) ?? 0), tint: tint('label', r.label) },
+    markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18, color: tint('label', r.label) },
   }))
   return <ReactFlow<CardNode, LinkEdge> className={places ? '' : 'measuring'}
     nodes={nodes.map((n) => ({ ...n, position: places?.get(n.id) ?? n.position, className: `${look(n.id)} ${n.id === selected ? 'open' : ''}` }))} edges={edges}

@@ -11,14 +11,17 @@ A graph of what people know, believe and dispute, for any topic. It should stay 
 | `question` | Something people would want answered. Ends with a question mark |
 | `belief` | A statement about the world, which may be true or not |
 | `evidence` | What a source says or shows, with the `source` and, if possible, a `quote` |
-| `assertion` | Something you can agree or disagree with, about one `target`: a question, belief, piece of evidence, relationship or another assertion |
-| `relationship` | Connects exactly two of the above, `from` one `to` another, with a `label` |
+| `assertion` | A judgement of one `target`: a question, belief, piece of evidence, relationship or another assertion. "I trust this evidence" |
+| `relationship` | Leads `from` one of the above `to` another, or to a relationship, with a `label` |
 | `evaluation` | One person's verdict on an assertion: `agrees`, or not |
+| `phrase` | A standard wording for assertions or labels, with the types of record it suits and a `color` |
 
-- **Belief or assertion?** If it makes sense on its own, it's a belief. If it needs its target to make sense, it's an assertion.
-- **Every text stands on its own.** There are no topics or folders, so nothing else gives it context. Write "cows fed Bovaer", not "the cows in this trial".
+- **Belief or assertion?** Questions, beliefs and evidence are about the world. Assertions are about the records. If you could say it about a record on a completely different topic, it's an assertion. If not, it's a belief or evidence, however much it sounds like a comment.
+- **Every question, belief and piece of evidence stands on its own.** There are no topics or folders, so nothing else gives it context. Write "cows fed Bovaer", not "the cows in this trial".
 - **Labels are for people.** From, label and to should read as a sentence: "A faulty contact *answers* Why does the resistance drop?" Any wording is allowed, and no code may depend on it.
-- **Why a relationship holds** is an assertion about that relationship, so it can be disputed separately.
+- **Reasons are beliefs or evidence too.** They are linked to the relationship or assertion they are a reason for: "A superconductor has zero resistance" *explains why* another relationship holds. So each is written once, and can have evidence of its own.
+- **Use a phrase if one fits.** Only the same wording can be counted and compared across topics. Any other wording is allowed, and is drawn in grey. `npm run check` lists those, because one that comes up often should become a phrase.
+- **Colours say what phrases mean.** Phrases that mean nearly the same have nearly the same `hue`, and weaker ones have less `strength`. Teal is for, red is against, yellow is for limits, and blue is for how things are connected. Place a new phrase next to its closest relatives. The view picks the lightness.
 - **Records never change.** An edit adds the next `version` under the same `id`. Relationships and assertions follow the latest version, but an evaluation only counts for the `assertionVersion` it judged.
 - Every record also has an `id` (a UUIDv7, without meaning), an `author` and a `created` date.
 
@@ -35,7 +38,7 @@ What a card is shows in its shape, not only its colour:
 To look around:
 
 - Click a connected question to move it to the middle.
-- Click anything else, including a link or the question in the middle, to see its source, relationships and assertions. A number after a link's label says how many assertions are about that link.
+- Click anything else, including a link or the question in the middle, to see its source, relationships and assertions. A number after a link's label says how many reasons and assertions are attached to that link.
 
 ## Code
 
@@ -46,6 +49,8 @@ To look around:
 | `src/layout.ts` | Places the cards with ELK's radial algorithm |
 | `src/GraphView.tsx` | Draws the graph with React Flow |
 | `src/Panel.tsx` | Shows one record in full |
+| `src/tint.ts` | Turns the phrases' colours into CSS |
+| `data/phrases.jsonl` | The phrases, one per line |
 | `data/seed.jsonl` | Example records on three unrelated topics, one per line |
 
 The app only talks to the `Store` interface, and only ever asks about one record's surroundings. A server with a database can replace `MemoryStore` without changes to the view.

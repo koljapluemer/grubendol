@@ -1,10 +1,11 @@
 // One question at a time. Its id is in the URL, so the browser's back button and shared links work.
 import { useCallback, useEffect, useState } from 'react'
 import { ReactFlowProvider } from '@xyflow/react'
-import type { Question } from './model.ts'
+import type { Phrase, Question } from './model.ts'
 import type { Neighbourhood, Store } from './store.ts'
 import { GraphView } from './GraphView.tsx'
 import { Panel } from './Panel.tsx'
+import { Phrases } from './tint.ts'
 
 const idInUrl = () => location.hash.slice(1)
 
@@ -13,6 +14,8 @@ export function App({ store }: { store: Store }) {
   /** undefined while loading, null if there is no such question. */
   const [hood, setHood] = useState<Neighbourhood | null>()
   const [selected, setSelected] = useState<string>()
+  const [phrases, setPhrases] = useState<Map<string, Phrase>>()
+  useEffect(() => void store.phrases().then(setPhrases), [store])
 
   useEffect(() => {
     const read = () => setQuestionId(idInUrl())
@@ -45,7 +48,8 @@ export function App({ store }: { store: Store }) {
     else setSelected(id)
   }, [middle])
 
-  return <>
+  if (!phrases) return null
+  return <Phrases value={phrases}>
     <header><Search store={store} /></header>
     <main>
       {hood && <ReactFlowProvider key={hood.question.id}>
@@ -54,7 +58,7 @@ export function App({ store }: { store: Store }) {
       {hood === null && <p className="empty">There is no question here. Search for one above.</p>}
       {selected && <Panel store={store} id={selected} onOpen={open} onClose={() => setSelected(undefined)} />}
     </main>
-  </>
+  </Phrases>
 }
 
 const SHOWN = 20
