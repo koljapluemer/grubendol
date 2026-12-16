@@ -7,8 +7,8 @@ export type Neighbourhood = {
   question: Question
   nodes: Primitive[]
   relationships: Relationship[]
-  /** How many assertions are about each node or relationship. Those without any are left out. */
-  assertions: Map<string, number>
+  /** The assertions about each node or relationship. Those without any are left out. */
+  assertions: Map<string, Assertion[]>
   /** How many reasons are given for each relationship. They are read there and not drawn. */
   reasons: Map<string, number>
 }
@@ -85,10 +85,10 @@ export class MemoryStore implements Store {
 
     const relationships = new Map<string, Relationship>()
     for (const id of nodes.keys()) for (const r of this.linksOf(id)) if (nodes.has(r.from) && nodes.has(r.to)) relationships.set(r.id, r)
-    const assertions = new Map<string, number>()
+    const assertions = new Map<string, Assertion[]>()
     for (const id of [...nodes.keys(), ...relationships.keys()]) {
-      const count = this.about.get(id)?.length
-      if (count) assertions.set(id, count)
+      const about = this.about.get(id)
+      if (about) assertions.set(id, about)
     }
     const reasons = new Map<string, number>()
     for (const id of relationships.keys()) if (this.linksOf(id).length) reasons.set(id, this.linksOf(id).length)

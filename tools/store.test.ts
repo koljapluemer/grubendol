@@ -41,7 +41,7 @@ test('a neighbourhood holds what belongs to its question and nothing else', asyn
   const hood = (await store.neighbourhood(id(1)))!
   assert.deepEqual(sorted(hood.nodes), [1, 2, 3, 4, 5, 6, 9])
   assert.deepEqual(sorted(hood.relationships), [20, 21, 22, 23, 24, 26])
-  assert.deepEqual([...hood.assertions], [[id(1), 1], [id(21), 1]])
+  assert.deepEqual([...hood.assertions].map(([about, all]) => [about, all.length]), [[id(1), 1], [id(21), 1]])
   assert.deepEqual([...hood.reasons], [[id(21), 1]])
 })
 

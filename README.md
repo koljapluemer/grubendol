@@ -21,7 +21,8 @@ A graph of what people know, believe and dispute, for any topic. It should stay 
 - **Labels are for people.** From, label and to should read as a sentence: "A faulty contact *answers* Why does the resistance drop?" Any wording is allowed, and no code may depend on it.
 - **Reasons are beliefs or evidence too.** They are linked to the relationship or assertion they are a reason for: "A superconductor has zero resistance" *explains why* another relationship holds. So each is written once, and can have evidence of its own.
 - **Use a phrase if one fits.** Only the same wording can be counted and compared across topics. Any other wording is allowed, and is drawn in grey. `npm run check` lists those, because one that comes up often should become a phrase.
-- **Colours say what phrases mean.** Phrases that mean nearly the same have nearly the same `hue`, and weaker ones have less `strength`. Teal is for, red is against, yellow is for limits, and blue is for how things are connected. Place a new phrase next to its closest relatives. The view picks the lightness.
+- **Colours say what phrases mean.** Phrases that mean nearly the same have nearly the same `hue`, and weaker ones have less `strength`. Teal is for, red is against, yellow is for limits, blue is for how things are connected, and pale purple is for what kind of evidence something is. Place a new phrase next to its closest relatives. The view picks the lightness.
+- **What kind of evidence something is** is a judgement too: "This is a survey". So people can disagree, and evidence can be of two kinds.
 - **Records never change.** An edit adds the next `version` under the same `id`. Relationships and assertions follow the latest version, but an evaluation only counts for the `assertionVersion` it judged.
 - Every record also has an `id` (a UUIDv7, without meaning), an `author` and a `created` date.
 
@@ -37,6 +38,7 @@ What a card is shows in its shape, not only its colour:
 
 To look around:
 
+- Each dot on a card is an assertion about it, in that assertion's colour. Hover over the dots to read them.
 - Click a connected question to move it to the middle.
 - Click anything else, including a link or the question in the middle, to see its source, relationships and assertions. A number after a link's label says how many reasons and assertions are attached to that link.
 

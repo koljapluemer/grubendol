@@ -4,21 +4,22 @@ import {
   BaseEdge, Controls, Handle, MarkerType, Position, ReactFlow, useInternalNode, useNodesInitialized, useNodesState, useReactFlow,
   type Edge, type EdgeProps, type InternalNode, type Node, type NodeProps,
 } from '@xyflow/react'
-import type { Primitive, Relationship } from './model.ts'
+import type { Assertion, Primitive, Relationship } from './model.ts'
 import type { Neighbourhood } from './store.ts'
 import { radial, type Point } from './layout.ts'
 import { useTint } from './tint.ts'
 
-type CardNode = Node<{ record: Primitive; middle: boolean; assertions: number }, 'card'>
+type CardNode = Node<{ record: Primitive; middle: boolean; assertions: Assertion[] }, 'card'>
 type LinkEdge = Edge<{ attached: number; tint?: string }, 'link'>
 
-const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`
-
 function Card({ data: { record, middle, assertions } }: NodeProps<CardNode>) {
+  const tint = useTint()
   return <article className={`card ${record.type} ${middle ? 'middle' : ''}`}>
     <button>{record.text}</button>
     {record.type === 'evidence' && <p className="quiet">{record.source.title}</p>}
-    {assertions > 0 && <p className="count">{plural(assertions, 'assertion')}</p>}
+    {assertions.length > 0 && <p className="dots" role="img" aria-label={`Assertions: ${assertions.map((a) => a.text).join('. ')}`} title={assertions.map((a) => a.text).join('\n')}>
+      {assertions.map((a) => <i key={a.id} style={{ background: tint('assertion', a.text) }} />)}
+    </p>}
     {/* React Flow needs these to attach links. Where a link really ends is worked out in Link. */}
     <Handle type="source" position={Position.Top} isConnectable={false} />
     <Handle type="target" position={Position.Top} isConnectable={false} />
@@ -55,7 +56,7 @@ export function GraphView({ hood, selected, onOpen, onClose }: {
 }) {
   const [nodes, , onNodesChange] = useNodesState<CardNode>(hood.nodes.map((record) => ({
     id: record.id, type: 'card', position: { x: 0, y: 0 },
-    data: { record, middle: record.id === hood.question.id, assertions: hood.assertions.get(record.id) ?? 0 },
+    data: { record, middle: record.id === hood.question.id, assertions: hood.assertions.get(record.id) ?? [] },
   })))
   const [places, setPlaces] = useState<Map<string, Point>>()
   const [hovered, setHovered] = useState<string>()
@@ -95,7 +96,7 @@ export function GraphView({ hood, selected, onOpen, onClose }: {
   const tint = useTint()
   const edges = hood.relationships.map((r): LinkEdge => ({
     id: r.id, type: 'link', source: r.from, target: r.to, label: r.label, className: `${look(r.id)} ${weight(r)}`, focusable: false,
-    data: { attached: (hood.assertions.get(r.id) ?? 0) + (hood.reasons.get(r.id) ?? 0), tint: tint('label', r.label) },
+    data: { attached: (hood.assertions.get(r.id)?.length ?? 0) + (hood.reasons.get(r.id) ?? 0), tint: tint('label', r.label) },
     markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18, color: tint('label', r.label) },
   }))
   return <ReactFlow<CardNode, LinkEdge> className={places ? '' : 'measuring'}

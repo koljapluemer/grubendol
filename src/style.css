@@ -59,9 +59,10 @@ main { position: relative; flex: 1; min-height: 0; }
 .card.question.middle { width: 400px; padding: 26px 32px; background: var(--ink); color: var(--page); border: 0; border-radius: 36px;
   font-size: 25px; line-height: 1.25; font-weight: 700; }
 .react-flow__node.open .card { outline: 3px solid var(--accent); outline-offset: 3px; }
-.card .quiet, .card .count { font-size: 12px; font-weight: 400; }
-.card .count { color: var(--quiet); }
-.card.middle .count { color: inherit; font-size: 14px; opacity: .75; }
+.card .quiet { font-size: 12px; font-weight: 400; }
+/* One dot for each assertion, in its colour. */
+.card .dots { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.card .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
 
 .panel { position: absolute; z-index: 5; top: 12px; right: 12px; width: min(400px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto;
   padding: 14px 18px; background: var(--card); border: 1px solid var(--ink); border-radius: 8px; box-shadow: 0 6px 20px #0003; }
