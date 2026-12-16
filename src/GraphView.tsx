@@ -132,7 +132,7 @@ export function GraphView({ hood, selected, onOpen, onClose }: {
       route: layout?.routes.get(r.id), look: `${look(r.id)} ${weight(r)}` },
     markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18, color: tint('label', r.label) },
   }))
-  return <Hover.Provider value={hover}><ReactFlow<CardNode, LinkEdge> ref={view} className={shown ? '' : 'measuring'}
+  return <Hover.Provider value={hover}><ReactFlow<CardNode, LinkEdge> ref={view} className={shown ? '' : 'measuring'} inert={!shown}
     nodes={nodes.map((n) => ({ ...n, position: layout?.boxes.get(n.id) ?? n.position, className: `${look(n.id)} ${n.id === selected ? 'open' : ''}` }))} edges={edges}
     nodeTypes={nodeTypes} edgeTypes={edgeTypes} onNodesChange={onNodesChange}
     onNodeClick={(_, n) => onOpen(n.id, n.data.record.type === 'question')} onEdgeClick={(_, e) => onOpen(e.id, false)} onPaneClick={onClose}

@@ -35,7 +35,8 @@ main { position: relative; flex: 1; min-height: 0; }
 .search li:has(button):hover { background: var(--page); }
 
 .react-flow { --xy-background-color: var(--page); --xy-edge-stroke: var(--line); }
-.react-flow.measuring { visibility: hidden; }
+/* Not visibility: React Flow makes each card visible by itself once measured, which would show it inside a hidden graph. */
+.react-flow.measuring { opacity: 0; }
 .react-flow:not(.measuring) { animation: appear .2s ease-out; }
 @keyframes appear { from { opacity: 0; } }
 .react-flow__node, .react-flow__edge { transition: opacity .15s; }
@@ -56,7 +57,6 @@ main { position: relative; flex: 1; min-height: 0; }
 .badge.aside { border-style: dashed; }
 .badge.far { opacity: .12; }
 .badge.near { z-index: 1; }
-.measuring .badge { pointer-events: none; }
 
 /* What a record is shows in its shape as well as its colour: beliefs are filled and rounded, evidence is a
    square-cornered slip with a bar like a quote's, and questions are pills. Only the one in the middle is solid. */
