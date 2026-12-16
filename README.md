@@ -11,25 +11,27 @@ A graph of what people know, believe and dispute, for any topic. It should stay 
 | `question` | Something people would want answered. Ends with a question mark |
 | `belief` | A statement about the world, which may be true or not |
 | `evidence` | What a source says or shows, with the `source` and, if possible, a `quote` |
-| `assertion` | A judgement of one `target`: a question, belief, piece of evidence, relationship or another assertion. "I trust this evidence" |
-| `relationship` | Leads `from` one of the above `to` another, or to a relationship, with a `label` |
-| `evaluation` | One person's verdict on an assertion: `agrees`, or not |
+| `assertion` | A judgement of one `target`: a question, belief, piece of evidence or relationship, never another assertion. "I trust this evidence" |
+| `relationship` | Leads `from` a question, belief or piece of evidence `to` another, with a `label`. Never to a relationship or assertion |
+| `evaluation` | One person's verdict on an assertion or relationship: `agrees`, or not |
 | `phrase` | A standard wording for assertions or labels, with the types of record it suits and a `color` |
 
 - **Belief or assertion?** Questions, beliefs and evidence are about the world. Assertions are about the records. If you could say it about a record on a completely different topic, it's an assertion. If not, it's a belief or evidence, however much it sounds like a comment.
 - **Every question, belief and piece of evidence stands on its own.** There are no topics or folders, so nothing else gives it context. Write "cows fed Bovaer", not "the cows in this trial".
 - **A useful belief is neither too high-level nor too myopic.** "Small studies can mislead" is true of almost everything and settles nothing. "Cow 14 gave less milk on Tuesday" matters to nobody beyond one case. Don't add either kind, and never add a belief just to connect two topics. Two standard assertions mark beliefs that slipped through.
 - **Labels are for people.** From, label and to should read as a sentence: "A faulty contact *answers* Why does the resistance drop?" Any wording is allowed, and no code may depend on it.
-- **Reasons are beliefs or evidence too.** They are linked to the relationship or assertion they are a reason for: "A superconductor has zero resistance" *explains why* another relationship holds. So each is written once, and can have evidence of its own.
+- **Nothing hides behind anything else.** Everything is a card, a link between cards or a dot on either, so the graph shows all of it. `npm run check` rejects a link that leads to a link or to an assertion, and an assertion about an assertion.
+- **A link that needs a reason skips a step: write that step as a belief.** Don't write "*Reads as zero* is expected if *LK-99 is a superconductor*, because *a superconductor has zero resistance*". Write "*Reads as zero* argues for *LK-99 has zero resistance below 385 K*", which *LK-99 is a superconductor* requires. The step is a claim people can test and dispute, so other evidence can link to it, and rival beliefs can require or rule out the same step. If the step is obvious, the link needs no reason. A belief that only repeats the link it replaces isn't a step.
+- **A judgement with a reason is a link from the reason.** "*Farms with problems are more likely to answer a survey* may bias the sample behind *434 of 644 farms said their cows gave less milk*". An assertion is a judgement with no reason given. To disagree with an assertion or a link, evaluate it.
 - **Use a phrase if one fits.** Only the same wording can be counted and compared across topics. Any other wording is allowed, and is drawn in grey. `npm run check` lists those, because one that comes up often should become a phrase.
 - **Colours say what phrases mean.** Phrases that mean nearly the same have nearly the same `hue`, and weaker ones have less `strength`. Teal is for, red is against, yellow is for limits, blue is for how things are connected, and pale purple is for what kind of evidence something is. Place a new phrase next to its closest relatives. The view picks the lightness.
 - **What kind of evidence something is** is a judgement too: "This is a survey". So people can disagree, and evidence can be of two kinds.
-- **Records never change.** An edit adds the next `version` under the same `id`. Relationships and assertions follow the latest version, but an evaluation only counts for the `assertionVersion` it judged.
+- **Records never change.** An edit adds the next `version` under the same `id`. Relationships and assertions follow the latest version, but an evaluation only counts for the `targetVersion` it judged.
 - Every record also has an `id` (a UUIDv7, without meaning), an `author` and a `created` date.
 
 ## The view
 
-One question is always in the middle. Its beliefs are on a ring around it, and what is linked to those on a ring around that. Nothing is left out: zoom and pan to read it all.
+One question is always in the middle. Its beliefs are on a ring around it, and what is linked to those on a ring around that, and so on through beliefs. The way ends at evidence, at another question and at a belief that answers another question: what leads to that belief is shown with its own question. Nothing else is left out: zoom and pan to read it all.
 
 What a card is shows in its shape, not only its colour:
 
@@ -39,9 +41,9 @@ What a card is shows in its shape, not only its colour:
 
 To look around:
 
-- Each dot on a card is an assertion about it, in that assertion's colour. Hover over the dots to read them.
+- Each dot on a card or on a link's label is an assertion about it, in that assertion's colour. Hover over the dots to read them.
 - Click a connected question to move it to the middle.
-- Click anything else, including a link's line or label, or the question in the middle, to see its source, relationships and assertions. A number in a link's label says how many reasons and assertions are attached to that link.
+- Click anything else, including a link's line or label, or the question in the middle, to see its source, relationships, assertions and how many people agree.
 
 ## Code
 

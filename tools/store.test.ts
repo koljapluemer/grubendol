@@ -19,16 +19,19 @@ const entries: Entry[] = [
   make('belief', 7, { text: 'Answers only the wider question' }),
   make('question', 8, { text: 'Is anyone out there?' }),
   make('belief', 9, { text: 'Is needed by the scattering belief' }),
+  make('belief', 10, { text: 'Is needed by the belief that is needed' }),
+  make('evidence', 11, { text: 'Speaks only to the belief furthest out', source }),
+  make('question', 12, { text: 'Is that evidence any good?' }),
   link(20, 2, 1), link(21, 3, 2), link(22, 4, 3), link(23, 5, 1), link(24, 1, 6), link(25, 7, 6), link(26, 2, 9),
+  link(27, 9, 10), link(28, 11, 10), link(29, 12, 11),
   make('assertion', 40, { text: 'Too strong', target: id(21) }),
-  make('assertion', 41, { text: 'Not at all', target: id(40) }),
   make('assertion', 42, { text: 'First wording', target: id(1) }),
   make('assertion', 42, { text: 'Second wording', target: id(1) }, { version: 2 }),
-  make('evaluation', 60, { assertion: id(42), assertionVersion: 1, agrees: true }),
-  make('evaluation', 61, { assertion: id(42), assertionVersion: 2, agrees: true }),
-  make('evaluation', 62, { assertion: id(42), assertionVersion: 2, agrees: false }, { created: '2026-01-02' }),
-  make('evaluation', 63, { assertion: id(42), assertionVersion: 2, agrees: true }, { author: 'person/ben' }),
-  link(27, 3, 41), link(28, 9, 21),
+  make('evaluation', 60, { target: id(42), targetVersion: 1, agrees: true }),
+  make('evaluation', 61, { target: id(42), targetVersion: 2, agrees: true }),
+  make('evaluation', 62, { target: id(42), targetVersion: 2, agrees: false }, { created: '2026-01-02' }),
+  make('evaluation', 63, { target: id(42), targetVersion: 2, agrees: true }, { author: 'person/ben' }),
+  make('evaluation', 64, { target: id(21), targetVersion: 1, agrees: false }),
   make('phrase', 80, { use: 'label', text: 'old wording', from: ['evidence'], to: ['belief'], color: { hue: 10, strength: 1 } }),
   make('phrase', 80, { use: 'label', text: 'any wording', from: ['evidence'], to: ['belief'], color: { hue: 20, strength: 1 } }, { version: 2 }),
 ]
@@ -39,10 +42,9 @@ test('the fixture itself is valid', () => assert.deepEqual(problemsIn(entries), 
 
 test('a neighbourhood holds what belongs to its question and nothing else', async () => {
   const hood = (await store.neighbourhood(id(1)))!
-  assert.deepEqual(sorted(hood.nodes), [1, 2, 3, 4, 5, 6, 9])
-  assert.deepEqual(sorted(hood.relationships), [20, 21, 22, 23, 24, 26])
+  assert.deepEqual(sorted(hood.nodes), [1, 2, 3, 4, 5, 6, 9, 10, 11, 12])
+  assert.deepEqual(sorted(hood.relationships), [20, 21, 22, 23, 24, 26, 27, 28, 29])
   assert.deepEqual([...hood.assertions].map(([about, all]) => [about, all.length]), [[id(1), 1], [id(21), 1]])
-  assert.deepEqual([...hood.reasons], [[id(21), 1]])
 })
 
 test('only questions have a neighbourhood', async () => {
@@ -50,16 +52,11 @@ test('only questions have a neighbourhood', async () => {
   assert.equal(await store.neighbourhood(id(99)), undefined)
 })
 
-test('assertions on links and on other assertions are found', async () => {
+test('a link has its ends, the assertions about it and the verdicts on it', async () => {
   const around = (await store.around(id(21)))!
-  assert.deepEqual([around.itself!.from.id, sorted(around.links.map((l) => l.from))], [id(3), [9]])
+  assert.deepEqual([around.itself!.from.id, around.itself!.to.id, around.links], [id(3), id(2), []])
   assert.equal(around.discussion[0].assertion.text, 'Too strong')
-  assert.equal(around.discussion[0].replies[0].assertion.text, 'Not at all')
-  assert.deepEqual(sorted(around.discussion[0].replies[0].reasons.map((l) => l.from)), [3])
-})
-
-test('links to an assertion are found from the assertion', async () => {
-  assert.deepEqual(sorted((await store.around(id(41)))!.links.map((l) => l.from)), [3])
+  assert.deepEqual(around.verdicts, { agree: 0, disagree: 1 })
 })
 
 test('the latest version wins, and evaluations of earlier ones do not count', async () => {
@@ -84,17 +81,20 @@ test('broken records are reported', () => {
   assert.equal(broken(make('question', 90, { text: 'Not a question' })), 1)
   assert.equal(broken(link(90, 2, 99)), 1)
   assert.equal(broken(link(90, 2, 60)), 1)
-  assert.equal(broken(link(90, 21, 2)), 1, 'a link can lead to a link, but not start at one')
-  assert.equal(broken(link(90, 41, 21)), 0)
+  assert.equal(broken(link(90, 3, 21)), 1, 'a reason for a link would be hidden')
+  assert.equal(broken(link(90, 3, 40)), 1, 'a reason for an assertion would be hidden')
+  assert.equal(broken(link(90, 40, 2)), 1)
+  assert.equal(broken(make('assertion', 90, { text: 'x', target: id(40) })), 1, 'an assertion about an assertion would be hidden')
   assert.equal(broken(make('assertion', 90, { text: 'Too strong', target: id(21) })), 1, 'the same judgement twice')
   const phrase = (fields: object) => broken(make('phrase', 90, { use: 'assertion', text: 'x', about: ['belief'], color: { hue: 0, strength: 0 }, ...fields }))
   assert.equal(phrase({}), 0)
   assert.equal(phrase({ about: ['evaluation'] }), 1)
+  assert.equal(phrase({ use: 'label', about: undefined, from: ['belief'], to: ['relationship'] }), 1)
   assert.equal(phrase({ color: { hue: 360, strength: 0 } }), 1)
   assert.equal(phrase({ use: 'label', about: undefined, from: ['belief'], to: ['belief'], text: 'any wording' }), 1, 'the same phrase twice')
   assert.equal(broken(make('assertion', 90, { text: 'x', target: id(60) })), 1)
-  assert.equal(broken(make('evaluation', 90, { assertion: id(42), assertionVersion: 3, agrees: true })), 1)
+  assert.equal(broken(make('evaluation', 90, { target: id(42), targetVersion: 3, agrees: true })), 1)
+  assert.equal(broken(make('evaluation', 90, { target: id(2), targetVersion: 1, agrees: true })), 1, 'beliefs are judged with assertions')
   assert.equal(broken(make('belief', 90, { text: 'x', topic: 'y' })), 1)
   assert.equal(broken(make('belief', 2, { text: 'x' }, { version: 3 })), 1)
-  assert.equal(problemsIn([make('assertion', 1, { text: 'a', target: id(2) }), make('assertion', 2, { text: 'b', target: id(1) })]).length, 2)
 })

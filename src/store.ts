@@ -1,28 +1,28 @@
 // What the app may ask for. Every answer is about one record's surroundings, so a database can
 // give it from a few index lookups, however many records there are in total.
-import { phraseKey, type Assertion, type Entry, type Evaluation, type Phrase, type Primitive, type Question, type Relationship } from './model.ts'
+import { phraseKey, type Assertion, type Card, type Entry, type Evaluation, type Phrase, type Question, type Relationship } from './model.ts'
 
-/** A question, its beliefs, what is linked to them, and the questions linked to that. */
+/** A question, its beliefs, whatever leads to them through other beliefs, and the questions linked to all that. */
 export type Neighbourhood = {
   question: Question
-  nodes: Primitive[]
+  nodes: Card[]
   relationships: Relationship[]
   /** The assertions about each node or relationship. Those without any are left out. */
   assertions: Map<string, Assertion[]>
-  /** How many reasons are given for each relationship. They are read there and not drawn. */
-  reasons: Map<string, number>
 }
 
-export type Link = { relationship: Relationship; from: Primitive; to: Primitive | Link }
-export type Discussed = { assertion: Assertion; agree: number; disagree: number; reasons: Link[]; replies: Discussed[] }
+export type Link = { relationship: Relationship; from: Card; to: Card }
+export type Verdicts = { agree: number; disagree: number }
+export type Discussed = Verdicts & { assertion: Assertion }
 
 /** One record with everything directly attached to it. */
 export type Around = {
-  record: Primitive | Relationship
-  /** Everything linked to the record. For a relationship, these are the reasons given for it. */
+  record: Card | Assertion | Relationship
   links: Link[]
   /** The two ends, if the record is a relationship. */
   itself?: Link
+  /** How people judge the record, if it is an assertion or relationship. */
+  verdicts?: Verdicts
   discussion: Discussed[]
 }
 
@@ -49,17 +49,14 @@ export class MemoryStore implements Store {
     for (const e of this.latest.values()) {
       if (e.type === 'relationship') { add(this.links, e.from, e); add(this.links, e.to, e) }
       if (e.type === 'assertion') add(this.about, e.target, e)
-      if (e.type === 'evaluation') add(this.evaluations, e.assertion, e)
+      if (e.type === 'evaluation') add(this.evaluations, e.target, e)
     }
   }
 
-  private node = (id: string) => this.latest.get(id) as Primitive
+  private node = (id: string) => this.latest.get(id) as Card
   private linksOf = (id: string) => this.links.get(id) ?? []
   private linkedTo = (id: string) => this.linksOf(id).map((r) => this.node(r.from === id ? r.to : r.from))
-  private link = (relationship: Relationship): Link => {
-    const to = this.latest.get(relationship.to) as Primitive | Relationship
-    return { relationship, from: this.node(relationship.from), to: to.type === 'relationship' ? this.link(to) : to }
-  }
+  private link = (relationship: Relationship): Link => ({ relationship, from: this.node(relationship.from), to: this.node(relationship.to) })
 
   async searchQuestions(text: string, limit: number) {
     const words = text.toLowerCase().split(/\s+/).filter(Boolean)
@@ -74,14 +71,18 @@ export class MemoryStore implements Store {
   async neighbourhood(questionId: string): Promise<Neighbourhood | undefined> {
     const question = this.latest.get(questionId)
     if (question?.type !== 'question') return undefined
-    const nodes = new Map<string, Primitive>([[question.id, question]])
-    // Assertions and the reasons for links are read on the record they are about, so they are counted here and not drawn.
-    const take = (found: (Primitive | Relationship)[]) => (found.filter((n) => n.type !== 'relationship') as Primitive[]).filter((n) => n.type !== 'assertion' && !nodes.has(n.id) && nodes.set(n.id, n))
+    const nodes = new Map<string, Card>([[question.id, question]])
+    const take = (found: Card[]) => found.filter((n) => !nodes.has(n.id) && nodes.set(n.id, n))
 
-    const first = take(this.linkedTo(question.id))
-    const second = take(first.filter((n) => n.type === 'belief').flatMap((b) => this.linkedTo(b.id)))
-    const outer = [...first.filter((n) => n.type === 'evidence'), ...second.filter((n) => n.type !== 'question')]
-    take(outer.flatMap((n) => this.linkedTo(n.id)).filter((n) => n.type === 'question'))
+    // Beliefs lead on to what argues for or against them, which is often another belief. Evidence and other questions end the way,
+    // and so does a belief that answers another question: what leads to it is shown with that question.
+    const leadsOn = (n: Card) => n.type === 'belief' && this.linkedTo(n.id).every((m) => m.type !== 'question' || m.id === question.id)
+    let ring = take(this.linkedTo(question.id))
+    const reached = [...ring]
+    for (let first = true; ring.length; first = false) {
+      reached.push(...(ring = take(ring.filter((n) => n.type === 'belief' && (first || leadsOn(n))).flatMap((b) => this.linkedTo(b.id)))))
+    }
+    take(reached.filter((n) => n.type === 'evidence').flatMap((n) => this.linkedTo(n.id)).filter((n) => n.type === 'question'))
 
     const relationships = new Map<string, Relationship>()
     for (const id of nodes.keys()) for (const r of this.linksOf(id)) if (nodes.has(r.from) && nodes.has(r.to)) relationships.set(r.id, r)
@@ -90,9 +91,7 @@ export class MemoryStore implements Store {
       const about = this.about.get(id)
       if (about) assertions.set(id, about)
     }
-    const reasons = new Map<string, number>()
-    for (const id of relationships.keys()) if (this.linksOf(id).length) reasons.set(id, this.linksOf(id).length)
-    return { question, nodes: [...nodes.values()], relationships: [...relationships.values()], assertions, reasons }
+    return { question, nodes: [...nodes.values()], relationships: [...relationships.values()], assertions }
   }
 
   async around(id: string): Promise<Around | undefined> {
@@ -102,19 +101,20 @@ export class MemoryStore implements Store {
       record,
       links: this.linksOf(id).map(this.link),
       itself: record.type === 'relationship' ? this.link(record) : undefined,
-      discussion: this.discussionOf(id),
+      verdicts: record.type === 'relationship' || record.type === 'assertion' ? this.verdictsOn(record) : undefined,
+      discussion: (this.about.get(id) ?? []).map((assertion) => ({ assertion, ...this.verdictsOn(assertion) })),
     }
   }
 
   async phrases() { return this.phrased }
 
-  private discussionOf = (id: string): Discussed[] => (this.about.get(id) ?? []).map((assertion) => {
+  private verdictsOn = (record: Assertion | Relationship): Verdicts => {
     // Someone who evaluates twice has changed their mind, so only the last one counts.
     const verdicts = new Map<string, Evaluation>()
-    for (const e of this.evaluations.get(assertion.id) ?? []) {
-      if (e.assertionVersion === assertion.version && e.created >= (verdicts.get(e.author)?.created ?? '')) verdicts.set(e.author, e)
+    for (const e of this.evaluations.get(record.id) ?? []) {
+      if (e.targetVersion === record.version && e.created >= (verdicts.get(e.author)?.created ?? '')) verdicts.set(e.author, e)
     }
     const agree = [...verdicts.values()].filter((e) => e.agrees).length
-    return { assertion, agree, disagree: verdicts.size - agree, reasons: this.linksOf(assertion.id).map(this.link), replies: this.discussionOf(assertion.id) }
-  })
+    return { agree, disagree: verdicts.size - agree }
+  }
 }

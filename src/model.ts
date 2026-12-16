@@ -17,10 +17,10 @@ export type Evidence = Base & { type: 'evidence'; text: string; source: { title:
 /** A judgement of exactly one other record, worded so that it could be made about any topic. Best taken from the phrases. */
 export type Assertion = Base & { type: 'assertion'; text: string; target: string }
 /** Reads as a sentence: from, label, to. The label is for people, and best taken from the phrases. No code may depend on its wording.
- * It can lead to another relationship or an assertion, to give a reason for it. */
+ * It only connects questions, beliefs and evidence, so that everything it says can be drawn as a card or a line. */
 export type Relationship = Base & { type: 'relationship'; from: string; to: string; label: string }
-/** One author's verdict on one version of an assertion, so that it never carries over to a later wording. */
-export type Evaluation = Base & { type: 'evaluation'; assertion: string; assertionVersion: number; agrees: boolean }
+/** One author's verdict on one version of an assertion or relationship, so that it never carries over to a later wording. */
+export type Evaluation = Base & { type: 'evaluation'; target: string; targetVersion: number; agrees: boolean }
 
 /**
  * Where a phrase sits among all others: those that mean nearly the same have nearly the same colour. `hue` is in degrees,
@@ -30,10 +30,13 @@ export type Color = { hue: number; strength: number }
 /** A wording offered for assertions about, or for labels between, the given types of record. */
 export type Phrase = Base & { type: 'phrase'; text: string; color: Color } & (
   | { use: 'assertion'; about: Target[] }
-  | { use: 'label'; from: Primitive['type'][]; to: Target[] })
-export type Target = Primitive['type'] | 'relationship'
+  | { use: 'label'; from: Card['type'][]; to: Card['type'][] })
+/** What an assertion can be about. */
+export type Target = Card['type'] | 'relationship'
 
-export type Primitive = Question | Belief | Evidence | Assertion
+/** What is drawn as a card. */
+export type Card = Question | Belief | Evidence
+export type Primitive = Card | Assertion
 export type Entry = Primitive | Relationship | Evaluation | Phrase
 
 const FIELDS: Record<Entry['type'], { required: string[]; optional?: string[] }> = {
@@ -42,12 +45,12 @@ const FIELDS: Record<Entry['type'], { required: string[]; optional?: string[] }>
   evidence: { required: ['text', 'source'], optional: ['quote'] },
   assertion: { required: ['text', 'target'] },
   relationship: { required: ['from', 'to', 'label'] },
-  evaluation: { required: ['assertion', 'assertionVersion', 'agrees'] },
+  evaluation: { required: ['target', 'targetVersion', 'agrees'] },
   phrase: { required: ['use', 'text', 'color'], optional: ['about', 'from', 'to'] },
 }
 const BASE = ['type', 'id', 'version', 'author', 'created']
-const PRIMITIVES = ['question', 'belief', 'evidence', 'assertion']
-const TARGETS = [...PRIMITIVES, 'relationship']
+const CARDS = ['question', 'belief', 'evidence']
+const TARGETS = [...CARDS, 'relationship']
 const UUID_V7 = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 
 /** What a phrase is found by. */
@@ -84,10 +87,13 @@ export function problemsIn(entries: Entry[]): string[] {
       if (!e.source?.title) say('the source needs a title')
       if (e.source?.url !== undefined && !/^https?:\/\//.test(e.source.url)) say('the source\'s url must start with http:// or https://')
     }
+    // A reason for an assertion or a link would only show once that is opened. README.md says what to write instead.
     if (e.type === 'assertion' && !TARGETS.includes(typeOf(e.target)!)) say(`can't be about ${typeOf(e.target) ?? 'something missing'}`)
     if (e.type === 'relationship') {
-      if (!PRIMITIVES.includes(typeOf(e.from)!)) say(`can't start at ${typeOf(e.from) ?? 'something missing'}`)
-      if (!TARGETS.includes(typeOf(e.to)!)) say(`can't lead to ${typeOf(e.to) ?? 'something missing'}`)
+      const ends = (end: string) => ['relationship', 'assertion'].includes(typeOf(end)!)
+        ? ' (write what it skips as a belief, or link the reason to the record it judges)' : ''
+      if (!CARDS.includes(typeOf(e.from)!)) say(`can't start at ${typeOf(e.from) ?? 'something missing'}${ends(e.from)}`)
+      if (!CARDS.includes(typeOf(e.to)!)) say(`can't lead to ${typeOf(e.to) ?? 'something missing'}${ends(e.to)}`)
       if (e.from === e.to) say('can\'t connect a record to itself')
     }
     if (e.type === 'phrase') {
@@ -95,24 +101,16 @@ export function problemsIn(entries: Entry[]): string[] {
       if (!(hue >= 0 && hue < 360 && strength >= 0 && strength <= 1)) say('the color needs a hue from 0 to 360 and a strength from 0 to 1')
       const types = (found: unknown, allowed: string[]) => Array.isArray(found) && found.length > 0 && found.every((t) => allowed.includes(t))
       const fits = e.use === 'assertion' ? types(e.about, TARGETS) && !has.from && !has.to
-        : e.use === 'label' && types(e.from, PRIMITIVES) && types(e.to, TARGETS) && !has.about
+        : e.use === 'label' && types(e.from, CARDS) && types(e.to, CARDS) && !has.about
       if (!fits) say('must be an assertion "about" some types, or a label "from" some types "to" others')
     }
     if (e.type === 'evaluation') {
-      if (typeOf(e.assertion) !== 'assertion') say('only assertions can be evaluated')
-      else if (!versions.get(e.assertion)!.some((a) => a.version === e.assertionVersion)) say('evaluates a version that doesn\'t exist')
+      if (!['assertion', 'relationship'].includes(typeOf(e.target)!)) say('only assertions and relationships can be evaluated')
+      else if (!versions.get(e.target)!.some((a) => a.version === e.targetVersion)) say('evaluates a version that doesn\'t exist')
     }
   }
 
-  // Assertions and relationships can be about each other, but must in the end lead to something that is neither.
   const latest = new Map([...versions].map(([id, all]) => [id, all.reduce((a, b) => (b.version > a.version ? b : a))]))
-  const next = (e?: Entry) => (e?.type === 'assertion' ? e.target : e?.type === 'relationship' ? e.to : undefined)
-  for (const [id, e] of latest) {
-    const seen = new Set<string>()
-    let at: string | undefined = id
-    while (at && !seen.has(at)) { seen.add(at); at = next(latest.get(at)) }
-    if (at) problems.push(`${e.type} ${id}: leads round in a circle`)
-  }
 
   // The same judgement twice would split the evaluations, and the same phrase twice could have two colours.
   const taken = new Set<string>()

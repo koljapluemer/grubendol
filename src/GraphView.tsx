@@ -4,44 +4,50 @@ import {
   BaseEdge, Controls, EdgeLabelRenderer, Handle, MarkerType, Position, ReactFlow, useNodesInitialized, useNodesState, useReactFlow,
   type Edge, type EdgeProps, type Node, type NodeProps,
 } from '@xyflow/react'
-import type { Assertion, Primitive, Relationship } from './model.ts'
+import type { Assertion, Card as Record, Relationship } from './model.ts'
 import type { Neighbourhood } from './store.ts'
 import { radial, type Layout } from './layout.ts'
 import type { Route } from './route.ts'
 import { useTint } from './tint.ts'
 
-type CardNode = Node<{ record: Primitive; middle: boolean; assertions: Assertion[] }, 'card'>
-type LinkEdge = Edge<{ attached: number; tint?: string; route?: Route; look: string }, 'link'>
+type CardNode = Node<{ record: Record; middle: boolean; assertions: Assertion[] }, 'card'>
+type LinkEdge = Edge<{ assertions: Assertion[]; tint?: string; route?: Route; look: string }, 'link'>
 
 function Card({ data: { record, middle, assertions } }: NodeProps<CardNode>) {
-  const tint = useTint()
   return <article className={`card ${record.type} ${middle ? 'middle' : ''}`}>
     <button>{record.text}</button>
     {record.type === 'evidence' && <p className="quiet">{record.source.title}</p>}
-    {assertions.length > 0 && <p className="dots" role="img" aria-label={`Assertions: ${assertions.map((a) => a.text).join('. ')}`} title={assertions.map((a) => a.text).join('\n')}>
-      {assertions.map((a) => <i key={a.id} style={{ background: tint('assertion', a.text) }} />)}
-    </p>}
+    <Dots assertions={assertions} />
     {/* React Flow needs these to attach links. Where a link really ends is worked out in route.ts. */}
     <Handle type="source" position={Position.Top} isConnectable={false} />
     <Handle type="target" position={Position.Top} isConnectable={false} />
   </article>
 }
 
+/** Each dot is an assertion about a card or link, in that assertion's colour. */
+function Dots({ assertions }: { assertions: Assertion[] }) {
+  const tint = useTint()
+  if (!assertions.length) return null
+  return <span className="dots" role="img" aria-label={`Assertions: ${assertions.map((a) => a.text).join('. ')}`} title={assertions.map((a) => a.text).join('\n')}>
+    {assertions.map((a) => <i key={a.id} style={{ background: tint('assertion', a.text) }} />)}
+  </span>
+}
+
 /** A link's label is a badge on top of all links, so that it's clear which one it belongs to. */
 function Link({ id, label, markerEnd, data }: EdgeProps<LinkEdge>) {
-  const { route, tint, attached, look } = data!
-  if (!route) return <EdgeLabelRenderer><Badge id={id} label={label} attached={attached} look={look} /></EdgeLabelRenderer>
+  const { route, tint, assertions, look } = data!
+  if (!route) return <EdgeLabelRenderer><Badge id={id} label={label} assertions={assertions} look={look} /></EdgeLabelRenderer>
   const { start, control, end, label: middle } = route
   return <>
     <BaseEdge id={id} path={`M${start.x} ${start.y}Q${control.x} ${control.y} ${end.x} ${end.y}`} markerEnd={markerEnd} interactionWidth={16} style={{ stroke: tint }} />
     <EdgeLabelRenderer>
-      <Badge id={id} label={label} attached={attached} look={look} style={{ color: tint, transform: `translate(-50%, -50%) translate(${middle.x}px, ${middle.y}px)` }} />
+      <Badge id={id} label={label} assertions={assertions} look={look} style={{ color: tint, transform: `translate(-50%, -50%) translate(${middle.x}px, ${middle.y}px)` }} />
     </EdgeLabelRenderer>
   </>
 }
 
-const Badge = ({ id, label, attached, look, style }: { id: string; label: ReactNode; attached: number; look: string; style?: CSSProperties }) =>
-  <div className={`badge ${look}`} data-link={id} style={style}>{label}{attached > 0 && <b>{attached}</b>}</div>
+const Badge = ({ id, label, assertions, look, style }: { id: string; label: ReactNode; assertions: Assertion[]; look: string; style?: CSSProperties }) =>
+  <div className={`badge ${look}`} data-link={id} style={style}>{label}<Dots assertions={assertions} /></div>
 
 const nodeTypes = { card: Card }
 const edgeTypes = { link: Link }
@@ -95,7 +101,7 @@ export function GraphView({ hood, selected, onOpen, onClose }: {
   const tint = useTint()
   const edges = hood.relationships.map((r): LinkEdge => ({
     id: r.id, type: 'link', source: r.from, target: r.to, label: r.label, className: `${look(r.id)} ${weight(r)}`, focusable: false,
-    data: { attached: (hood.assertions.get(r.id)?.length ?? 0) + (hood.reasons.get(r.id) ?? 0), tint: tint('label', r.label),
+    data: { assertions: hood.assertions.get(r.id) ?? [], tint: tint('label', r.label),
       route: layout?.routes.get(r.id), look: `${look(r.id)} ${weight(r)}` },
     markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18, color: tint('label', r.label) },
   }))
