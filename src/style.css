@@ -83,3 +83,33 @@ blockquote footer { color: var(--quiet); font-size: 13px; }
 .focused .line:not(.near) { opacity: .08; }
 .focused .line.near { opacity: 1; }
 .focused .slot:not(.near) { opacity: .35; }
+
+/* ---- Layout lab (dev only, see lab.ts) */
+main.free { display: block; padding: 0; }
+.stage { position: relative; min-width: 100%; }
+.stage .slot { position: absolute; margin: 0; }
+.stage .lines { inset: auto; left: 0; top: 0; }
+.measuring .slot { visibility: hidden; }
+.measuring .details { display: none; }
+.lab-error { position: fixed; top: 120px; left: 24px; color: var(--against); }
+.lab { position: fixed; right: 12px; bottom: 12px; z-index: 5; width: 340px; max-height: calc(100vh - 24px); overflow: auto; padding: 10px 12px;
+  background: var(--card); border: 1px solid var(--ink); border-radius: 8px; box-shadow: 0 6px 20px #0003; font-size: 12px; }
+.lab:has(table) { width: min(1100px, calc(100vw - 24px)); }
+.lab header { display: flex; justify-content: space-between; position: static; padding: 0; border: 0; background: none; }
+.lab.folded .body { display: none; }
+.lab.folded header button { rotate: 180deg; }
+.lab.busy { cursor: progress; opacity: .8; }
+.lab label { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.lab label span { color: var(--quiet); }
+.lab select { font: inherit; max-width: 200px; }
+.lab .metrics { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; }
+.lab .metrics dt { color: var(--quiet); }
+.lab .metrics dd { margin: 0; font-size: 15px; font-weight: 600; }
+.lab .buttons { display: flex; gap: 8px; margin-top: 10px; }
+.lab .buttons button { padding: 3px 8px; border: 1px solid var(--edge); border-radius: 5px; }
+.lab table { border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.lab th, .lab td { padding: 2px 6px; text-align: right; border-bottom: 1px solid var(--edge); }
+.lab tbody th { text-align: left; font-weight: normal; }
+.lab td { cursor: pointer; }
+.lab td:hover { text-decoration: underline; }
+.lab td.best { font-weight: 700; color: var(--for); }

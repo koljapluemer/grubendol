@@ -2,6 +2,8 @@
 // Cards are ordinary HTML that the page scrolls. The lines between them are one SVG behind.
 import './style.css'
 import { Graph, VERBS, type Assertion, type Node, type NodeType } from './model.ts'
+import { elk, radial, type Box, type Edge, type Params, type Placed, type Rect } from './layouts.ts'
+import * as lab from './lab.ts'
 
 const graph = new Graph(import.meta.glob('../data/*.yaml', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>)
 if (graph.problems.length) console.error(graph.problems.join('\n'))
@@ -9,12 +11,15 @@ if (graph.problems.length) console.error(graph.problems.join('\n'))
 const COLUMNS: NodeType[] = ['question', 'belief', 'evidence', 'thing']
 const cases = [...new Set([...graph.nodes.values()].map((n) => n.file))]
 const rootOf = (file: string) => [...graph.nodes.values()].find((n) => n.file === file && n.type === 'question')!
+const CORE = ['case', 'open', 'things', 'nonotes']
 const params = new URLSearchParams(location.hash.slice(1))
 const state = {
   file: cases.find((f) => f.includes(`/${params.get('case')}.`)) ?? cases[0],
   /** The open card or line. */
   open: params.get('open') ?? undefined,
   show: { things: params.has('things'), notes: !params.has('nonotes') },
+  /** Layout lab params (dev only, see lab.ts): everything in the URL that isn't one of the above. */
+  lab: Object.fromEntries([...params].filter(([k]) => !CORE.includes(k))) as Params,
 }
 
 const header = document.querySelector<HTMLElement>('#header')!
@@ -152,6 +157,11 @@ function drawHeader() {
 let redraw = () => {}
 function draw() {
   const { columns, lines } = visible()
+  main.classList.toggle('free', layoutName() !== 'columns')
+  if (layoutName() !== 'columns') {
+    redraw = () => {}
+    return drawFree(columns.flat(), lines)
+  }
   const hosted = new Set<string>()
   const notesFor = (n: Node) => {
     if (!state.show.notes) return ''
@@ -247,6 +257,7 @@ function update(keep?: string) {
   if (state.open) query.set('open', state.open)
   if (state.show.things) query.set('things', '')
   if (!state.show.notes) query.set('nonotes', '')
+  for (const [k, v] of Object.entries(state.lab)) query.set(k, v)
   history.replaceState(null, '', `#${query}`)
   drawHeader()
   draw()
@@ -257,6 +268,7 @@ function update(keep?: string) {
     scrollBy(0, after - before)
     redraw()
   }
+  if (layoutName() === 'columns') measureColumns()
 }
 
 header.addEventListener('click', (e) => {
@@ -291,5 +303,119 @@ main.addEventListener('mouseleave', () => state.open || emphasise())
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.open) { const id = state.open; state.open = undefined; update(id) } })
 addEventListener('resize', () => redraw())
 addEventListener('scroll', () => redraw(), { passive: true })
+
+// ---- Free layouts, for the layout lab (lab.ts). The cards are the same; ELK or the radial layout says where they go.
+
+const layoutName = () => (import.meta.env.DEV ? state.lab.layout ?? 'columns' : 'columns')
+const WIDTHS = { normal: { question: 210, belief: 290, evidence: 400, thing: 190 }, compact: { question: 180, belief: 220, evidence: 260, thing: 160 } }
+let placed: { key: string; result: Promise<Placed> } | undefined
+let settled: Promise<lab.Metrics | undefined> = Promise.resolve(undefined)
+
+function drawFree(nodes: Node[], lines: Assertion[]) {
+  const cards = state.lab.cards === 'compact' ? 'compact' : 'normal'
+  const hosted = new Set<string>()
+  const notesFor = (n: Node) => {
+    if (!state.show.notes) return ''
+    const about = [...graph.notesOn(n.id), ...graph.from(n.id).flatMap((a) => graph.notesOn(a.id))].filter((a) => !hosted.has(a.id))
+    about.forEach((a) => hosted.add(a.id))
+    return about.map((a) => note(a, n.id)).join('')
+  }
+  main.innerHTML = `<div class="stage measuring" style="zoom: ${Number(state.lab.zoom ?? 1)}"><svg class="lines" aria-hidden="true"></svg>
+    ${nodes.map((n) => `<div class="slot" data-slot="${n.id}" data-type="${n.type}" style="width: ${WIDTHS[cards][n.type]}px">${card(n)}${notesFor(n)}</div>`).join('')}</div>`
+  const stage = main.querySelector<HTMLElement>('.stage')!
+  const edges: Edge[] = lines.flatMap((a) => a.to.filter((t) => nodes.some((n) => n.id === t)).map((t) => ({ id: `${a.id} → ${t}`, line: a.id, from: a.from!, to: t, verb: a.verb ?? '', kind: kindOf(a) })))
+
+  // Sizes are measured with every card closed, so opening one doesn't move the others.
+  const key = JSON.stringify([state.file, state.show, Object.entries(state.lab).filter(([k]) => !lab.VIEW_ONLY.includes(k)).sort()])
+  if (placed?.key !== key) {
+    stage.style.zoom = '1'
+    const boxes: Box[] = nodes.map((n) => {
+      const el = stage.querySelector<HTMLElement>(`[data-slot="${CSS.escape(n.id)}"]`)!
+      return { id: n.id, type: n.type, w: el.offsetWidth, h: el.offsetHeight }
+    })
+    stage.style.zoom = state.lab.zoom ?? '1'
+    const result = layoutName() === 'radial' ? Promise.resolve(radial(boxes, edges, state.lab)) : elk(boxes, edges, state.lab)
+    placed = { key, result }
+  }
+  const mine = placed
+  settled = mine.result.then((p) => (placed === mine && main.contains(stage) ? applyFree(stage, p, edges) : undefined))
+  settled.catch((e) => { console.error(e); stage.insertAdjacentHTML('afterbegin', `<p class="lab-error">Layout failed: ${esc(e)}</p>`) })
+}
+
+function applyFree(stage: HTMLElement, p: Placed, edges: Edge[]) {
+  stage.classList.remove('measuring')
+  stage.style.width = `${p.width}px`
+  stage.style.height = `${p.height}px`
+  for (const el of stage.querySelectorAll<HTMLElement>('.slot')) {
+    const r = p.nodes.get(el.dataset.slot!)!
+    el.style.left = `${r.x}px`
+    el.style.top = `${r.y}px`
+  }
+  const svg = stage.querySelector<SVGSVGElement>('.lines')!
+  svg.setAttribute('width', String(p.width))
+  svg.setAttribute('height', String(p.height))
+  svg.innerHTML = edges.filter((e) => p.paths.has(e.id)).map((e) => `<g class="line ${e.kind}" data-line="${esc(e.line)}" data-ends="${esc(e.from)} ${esc(e.to)}">
+    <path class="hit" d="${p.paths.get(e.id)}"/><path d="${p.paths.get(e.id)}"/></g>`).join('')
+  for (const g of svg.querySelectorAll<SVGGElement>('.line')) {
+    if (!graph.notesOn(g.dataset.line!).length) continue
+    const path = g.querySelector('path')!
+    const m = path.getPointAtLength(path.getTotalLength() / 2)
+    g.insertAdjacentHTML('beforeend', `<circle cx="${m.x}" cy="${m.y}" r="5"/>`)
+  }
+  emphasise(state.open)
+  const open = state.open ? graph.assertions.get(state.open) : undefined
+  const path = open && svg.querySelector<SVGPathElement>(`[data-line="${CSS.escape(open.id)}"] path`)
+  if (open && path) {
+    const el = popup(open)
+    const m = path.getPointAtLength(path.getTotalLength() / 2)
+    el.style.left = `${m.x - 180}px`
+    el.style.top = `${m.y + 12}px`
+    stage.append(el)
+  }
+  const metrics = { ...lab.measure(svg, p.nodes, p.width, p.height), ms: p.ms }
+  lab.report(metrics)
+  return metrics
+}
+
+/** The same numbers for the columns, from where the cards are on screen now. */
+function measureColumns() {
+  const svg = main.querySelector<SVGSVGElement>('.lines')
+  if (!svg || !import.meta.env.DEV) return (settled = Promise.resolve(undefined))
+  const frame = svg.getBoundingClientRect()
+  const rects = new Map<string, Rect>([...main.querySelectorAll<HTMLElement>('.slot')].map((s) => {
+    const r = s.getBoundingClientRect()
+    return [s.dataset.slot!, { x: r.left - frame.left, y: r.top - frame.top, w: r.width, h: r.height }]
+  }))
+  const metrics = lab.measure(svg, rects, main.scrollWidth, Math.max(...[...main.querySelectorAll<HTMLElement>('.column')].map((c) => c.offsetHeight)))
+  lab.report(metrics)
+  return (settled = Promise.resolve(metrics))
+}
+
+function mountLab() {
+  // A pasted lab URL applies without a reload. Our own changes use replaceState, which doesn't fire this.
+  addEventListener('hashchange', () => {
+    const p = new URLSearchParams(location.hash.slice(1))
+    state.file = cases.find((f) => f.includes(`/${p.get('case')}.`)) ?? state.file
+    state.open = p.get('open') ?? undefined
+    state.show = { things: p.has('things'), notes: !p.has('nonotes') }
+    state.lab = Object.fromEntries([...p].filter(([k]) => !CORE.includes(k)))
+    update()
+  })
+  lab.mount({
+    cases: cases.map((file) => ({ file, name: rootOf(file).text })),
+    current: () => ({ file: state.file, params: { layout: 'columns', ...state.lab } }),
+    async show(file, params) {
+      state.file = file
+      state.open = undefined
+      state.lab = Object.fromEntries(Object.entries(params).filter(([k, v]) => !(k === 'layout' && v === 'columns')))
+      scrollTo(0, 0)
+      update()
+      await document.fonts.ready
+      return (await settled) ?? { crossings: NaN, throughCards: NaN, ink: NaN, area: NaN, longest: NaN }
+    },
+  })
+}
+
 update()
 document.fonts.ready.then(() => redraw())
+if (import.meta.env.DEV) mountLab()
