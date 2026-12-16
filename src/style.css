@@ -36,7 +36,9 @@ main { position: relative; flex: 1; min-height: 0; }
 
 .react-flow { --xy-background-color: var(--page); --xy-edge-stroke: var(--line); }
 .react-flow.measuring { visibility: hidden; }
-.react-flow__node { transition: opacity .15s; }
+.react-flow:not(.measuring) { animation: appear .2s ease-out; }
+@keyframes appear { from { opacity: 0; } }
+.react-flow__node, .react-flow__edge { transition: opacity .15s; }
 .react-flow__handle { top: 50%; opacity: 0; pointer-events: none; }
 .react-flow__edge { cursor: pointer; }
 .react-flow__edge.main { --xy-edge-stroke-width: 2.5; }

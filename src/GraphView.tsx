@@ -1,5 +1,5 @@
 // Draws one question's neighbourhood. React Flow does the drawing, zooming and panning, layout.ts says where cards go.
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import {
   BaseEdge, Controls, EdgeLabelRenderer, Handle, MarkerType, Position, ReactFlow, useNodesInitialized, useNodesState, useReactFlow,
   type Edge, type EdgeProps, type Node, type NodeProps,
@@ -46,8 +46,28 @@ function Link({ id, label, markerEnd, data }: EdgeProps<LinkEdge>) {
   </>
 }
 
-const Badge = ({ id, label, assertions, look, style }: { id: string; label: ReactNode; assertions: Assertion[]; look: string; style?: CSSProperties }) =>
-  <div className={`badge ${look}`} data-link={id} style={style}>{label}<Dots assertions={assertions} /></div>
+/** Labels are drawn outside their link, so they report hovering themselves. Otherwise moving onto a label would count as leaving the link. */
+const Hover = createContext<(id?: string) => void>(() => {})
+
+function Badge({ id, label, assertions, look, style }: { id: string; label: ReactNode; assertions: Assertion[]; look: string; style?: CSSProperties }) {
+  const hover = useContext(Hover)
+  return <div className={`badge ${look}`} data-link={id} style={style} onMouseEnter={() => hover(id)} onMouseLeave={() => hover()}>
+    {label}<Dots assertions={assertions} />
+  </div>
+}
+
+/** What the pointer rests on, a moment late. A pointer that only passes over a card, or through the gap between two,
+ *  then doesn't light up and dim the whole graph each time. */
+function useHovered(): [string | undefined, (id?: string) => void] {
+  const [hovered, setHovered] = useState<string>()
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const hover = useCallback((id?: string) => {
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setHovered(id), id ? 60 : 150)
+  }, [])
+  useEffect(() => () => clearTimeout(timer.current), [])
+  return [hovered, hover]
+}
 
 const nodeTypes = { card: Card }
 const edgeTypes = { link: Link }
@@ -61,7 +81,8 @@ export function GraphView({ hood, selected, onOpen, onClose }: {
   })))
   const [layout, setLayout] = useState<Layout>()
   const view = useRef<HTMLDivElement>(null)
-  const [hovered, setHovered] = useState<string>()
+  const [hovered, hover] = useHovered()
+  const [shown, setShown] = useState(false)
   const { getInternalNode, fitView } = useReactFlow()
 
   // Cards and labels are as large as their text, so they are drawn invisibly first and placed once their sizes are known.
@@ -78,7 +99,13 @@ export function GraphView({ hood, selected, onOpen, onClose }: {
     }).then((l) => { if (current) setLayout(l) }, (e) => console.error('Layout failed', e))
     return () => { current = false }
   }, [measured, hood, getInternalNode])
-  useEffect(() => { if (layout) requestAnimationFrame(() => void fitView({ padding: '32px' })) }, [layout, fitView])
+  // The graph stays hidden until the view fits it, so that it doesn't first show for a moment at the wrong place and size.
+  useEffect(() => {
+    if (!layout) return
+    let current = true
+    const frame = requestAnimationFrame(() => void fitView({ padding: '32px' }).then(() => { if (current) setShown(true) }))
+    return () => { current = false; cancelAnimationFrame(frame) }
+  }, [layout, fitView])
 
   // Whatever is hovered or open stands out together with what it is linked to.
   const focus = hovered ?? selected
@@ -105,14 +132,14 @@ export function GraphView({ hood, selected, onOpen, onClose }: {
       route: layout?.routes.get(r.id), look: `${look(r.id)} ${weight(r)}` },
     markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18, color: tint('label', r.label) },
   }))
-  return <ReactFlow<CardNode, LinkEdge> ref={view} className={layout ? '' : 'measuring'}
+  return <Hover.Provider value={hover}><ReactFlow<CardNode, LinkEdge> ref={view} className={shown ? '' : 'measuring'}
     nodes={nodes.map((n) => ({ ...n, position: layout?.boxes.get(n.id) ?? n.position, className: `${look(n.id)} ${n.id === selected ? 'open' : ''}` }))} edges={edges}
     nodeTypes={nodeTypes} edgeTypes={edgeTypes} onNodesChange={onNodesChange}
     onNodeClick={(_, n) => onOpen(n.id, n.data.record.type === 'question')} onEdgeClick={(_, e) => onOpen(e.id, false)} onPaneClick={onClose}
-    onNodeMouseEnter={(_, n) => setHovered(n.id)} onNodeMouseLeave={() => setHovered(undefined)}
-    onEdgeMouseEnter={(_, e) => setHovered(e.id)} onEdgeMouseLeave={() => setHovered(undefined)}
+    onNodeMouseEnter={(_, n) => hover(n.id)} onNodeMouseLeave={() => hover()}
+    onEdgeMouseEnter={(_, e) => hover(e.id)} onEdgeMouseLeave={() => hover()}
     nodesDraggable={false} nodesConnectable={false} nodesFocusable={false} elementsSelectable={false}
     minZoom={0.02} maxZoom={2}>
     <Controls showInteractive={false} />
-  </ReactFlow>
+  </ReactFlow></Hover.Provider>
 }
