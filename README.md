@@ -18,6 +18,7 @@ A graph of what people know, believe and dispute, for any topic. It should stay 
 
 - **Belief or assertion?** Questions, beliefs and evidence are about the world. Assertions are about the records. If you could say it about a record on a completely different topic, it's an assertion. If not, it's a belief or evidence, however much it sounds like a comment.
 - **Every question, belief and piece of evidence stands on its own.** There are no topics or folders, so nothing else gives it context. Write "cows fed Bovaer", not "the cows in this trial".
+- **A useful belief is neither too high-level nor too myopic.** "Small studies can mislead" is true of almost everything and settles nothing. "Cow 14 gave less milk on Tuesday" matters to nobody beyond one case. Don't add either kind, and never add a belief just to connect two topics. Two standard assertions mark beliefs that slipped through.
 - **Labels are for people.** From, label and to should read as a sentence: "A faulty contact *answers* Why does the resistance drop?" Any wording is allowed, and no code may depend on it.
 - **Reasons are beliefs or evidence too.** They are linked to the relationship or assertion they are a reason for: "A superconductor has zero resistance" *explains why* another relationship holds. So each is written once, and can have evidence of its own.
 - **Use a phrase if one fits.** Only the same wording can be counted and compared across topics. Any other wording is allowed, and is drawn in grey. `npm run check` lists those, because one that comes up often should become a phrase.
