@@ -6,8 +6,8 @@ import { boxAround, centerOf, cross, HIT, overlap, route, runsBehind, touches, t
 export const SIDES = ['right', 'left', 'bottom', 'top'] as const
 export type Side = typeof SIDES[number]
 
-/** Stubs grow up to twice their size as the view zooms out, so that they can still be seen and hit. */
-export const stubScale = (zoom: number) => Math.min(2, Math.max(1, 0.7 / zoom))
+/** Stubs and the buttons that open cards grow up to twice their size as the view zooms out, so that they can still be seen and hit. */
+export const controlScale = (zoom: number) => Math.min(2, Math.max(1, 0.7 / zoom))
 /** Room for a stub at its largest, and how far it then is from its card. That is twice what style.css says. */
 const STUB = { width: 64, height: 44 }
 const AWAY = 24

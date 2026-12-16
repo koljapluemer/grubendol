@@ -1,5 +1,6 @@
 // What a card, a link's label and a stub look like. Opening a card or label adds only what the graph doesn't show already.
 import { createContext, useContext, type CSSProperties, type ReactNode } from 'react'
+import { ChevronDown, ChevronUp, ExternalLink, Minus, Plus } from 'lucide-react'
 import { BaseEdge, EdgeLabelRenderer, Handle, Position, type Edge, type EdgeProps, type Node, type NodeProps } from '@xyflow/react'
 import type { Assertion, Card as Record, Relationship } from './model.ts'
 import type { Verdicts } from './store.ts'
@@ -13,17 +14,16 @@ export type Stub = { side: Side; more: number; unfolded: boolean }
 export type CardNode = Node<Judged & { record: Record; middle: boolean; height?: number; stub?: Stub }, 'card'>
 export type LinkEdge = Edge<Judged & { record: Relationship; tint?: string; route?: Route; look: string }, 'link'>
 
-type Graph = { hover: (id?: string) => void; unfold: (id: string) => void; fold: (id: string) => void; verdicts: Map<string, Verdicts> }
-export const GraphContext = createContext<Graph>({ hover() {}, unfold() {}, fold() {}, verdicts: new Map() })
+type Graph = { hover: (id?: string) => void; toggle: (id: string) => void; unfold: (id: string) => void; fold: (id: string) => void; verdicts: Map<string, Verdicts> }
+export const GraphContext = createContext<Graph>({ hover() {}, toggle() {}, unfold() {}, fold() {}, verdicts: new Map() })
 
 export function Card({ data: { record, middle, assertions, open, stub, height } }: NodeProps<CardNode>) {
   const source = record.type === 'evidence' ? record.source : undefined
-  // Other questions move to the middle instead of opening.
-  const opens = middle || record.type !== 'question'
   return <article className={`card ${record.type} ${middle ? 'middle' : ''}`}>
-    <button aria-expanded={opens ? open : undefined}>{record.text}</button>
+    {/* Other questions move to the middle instead of opening. */}
+    {record.type === 'question' && !middle ? <button>{record.text}</button> : <><Toggle id={record.id} open={open} /><p className="text">{record.text}</p></>}
     {source && <p className="quiet">{open && source.url
-      ? <a href={source.url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{source.title}</a> : source.title}</p>}
+      ? <a href={source.url} target="_blank" rel="noreferrer">{source.title} <ExternalLink size={12} aria-hidden /></a> : source.title}</p>}
     {open ? <Details record={record} assertions={assertions} /> : <Dots assertions={assertions} />}
     {stub && <Stubs id={record.id} stub={stub} height={height} />}
     {/* React Flow needs these to attach links. Where a link really ends is worked out in route.ts. */}
@@ -32,13 +32,20 @@ export function Card({ data: { record, middle, assertions, open, stub, height } 
   </article>
 }
 
+function Toggle({ id, open }: { id: string; open: boolean }) {
+  const { toggle } = useContext(GraphContext)
+  const name = open ? 'Hide details' : 'Show details'
+  const Icon = open ? ChevronUp : ChevronDown
+  return <button className="toggle" aria-expanded={open} aria-label={name} title={name} onClick={() => toggle(id)}><Icon size={16} aria-hidden /></button>
+}
+
 function Stubs({ id, stub: { side, more, unfolded }, height }: { id: string; stub: Stub; height?: number }) {
   const { unfold, fold } = useContext(GraphContext)
   if (!more && !unfolded) return null
   const name = `Show ${more} more linked ${more === 1 ? 'card' : 'cards'}`
   return <span className={`stub ${side}`} style={{ '--height': `${height}px` } as CSSProperties} onClick={(e) => e.stopPropagation()}>
-    {more > 0 && <button aria-label={name} title={name} onClick={() => unfold(id)}>+{more}</button>}
-    {unfolded && <button aria-label="Hide the cards unfolded from here" title="Hide the cards unfolded from here" onClick={() => fold(id)}>−</button>}
+    {more > 0 && <button aria-label={name} title={name} onClick={() => unfold(id)}><Plus size={12} aria-hidden />{more}</button>}
+    {unfolded && <button aria-label="Hide the cards unfolded from here" title="Hide the cards unfolded from here" onClick={() => fold(id)}><Minus size={12} aria-hidden /></button>}
   </span>
 }
 
@@ -59,8 +66,8 @@ function Details({ record, assertions }: { record: Record | Relationship; assert
     const v = verdicts.get(id)
     return v && <span className="quiet">{v.agree} agree, {v.disagree} disagree</span>
   }
-  // Text in here can be selected, so clicking it doesn't close the card and dragging doesn't move the graph.
-  return <div className="details nopan" onClick={(e) => e.stopPropagation()}>
+  // Text in here can be selected, so dragging doesn't move the graph.
+  return <div className="details nopan">
     {record.type === 'evidence' && record.quote && <blockquote>{record.quote}</blockquote>}
     {count(record.id)}
     {assertions.length > 0 && <ul aria-label="Assertions">
@@ -85,9 +92,9 @@ export function Link({ id, label, markerEnd, data }: EdgeProps<LinkEdge>) {
 
 /** Labels are drawn outside their link, so they report hovering themselves. Otherwise moving onto a label would count as leaving the link. */
 function Badge({ id, label, record, assertions, open, look, style }: Judged & { id: string; label: ReactNode; record: Relationship; look: string; style?: CSSProperties }) {
-  const { hover } = useContext(GraphContext)
+  const { hover, toggle } = useContext(GraphContext)
   return <div className={`badge ${look} ${open ? 'open' : ''}`} data-link={id} style={style} onMouseEnter={() => hover(id)} onMouseLeave={() => hover()}>
-    <button aria-expanded={open}>{label}{!open && <Dots assertions={assertions} />}</button>
+    <button aria-expanded={open} title={open ? 'Hide details' : 'Show details'} onClick={() => toggle(id)}>{label}{!open && <Dots assertions={assertions} />}</button>
     {open && <Details record={record} assertions={assertions} />}
   </div>
 }

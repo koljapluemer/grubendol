@@ -42,8 +42,8 @@ What a card is shows in its shape, not only its colour:
 To look around:
 
 - Each dot on a card or on a link's label is an assertion about it, in that assertion's colour. Hover over the dots to read them.
-- Click `+3` to unfold those cards, eight at a time, and `−` to fold them again with everything unfolded from them. They have dashed outlines, because they aren't part of what the question is about. No other card moves.
-- Click a belief, a piece of evidence, a link or the question in the middle to open it in place, and again to close it. Open ones add only what the graph doesn't show: the quote, a link to the source, the assertions in words, how many people agree, and the author. Several can be open at once. If the text is too small to read, the view zooms in, and back out once all are closed.
+- Click `+3` to unfold those cards, eight at a time, and the minus to fold them again with everything unfolded from them. They have dashed outlines, because they aren't part of what the question is about. No other card moves.
+- Click the arrow in a card's corner, or a link's label, to open it in place, and again to close it. Open ones add only what the graph doesn't show: the quote, a link to the source, the assertions in words, how many people agree, and the author. Several can be open at once. If the text is too small to read, the view zooms in, and back out once all are closed.
 - Escape, or a click on the background, closes all that are open.
 - Click a connected question to move it to the middle.
 

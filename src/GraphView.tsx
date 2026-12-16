@@ -7,7 +7,7 @@ import type { Neighbourhood, Store, Surroundings } from './store.ts'
 import { Card, GraphContext, Link, type CardNode, type LinkEdge } from './Card.tsx'
 import { radial, type Layout } from './layout.ts'
 import { boxAround, centerOf, shorten, type Box } from './route.ts'
-import { extend, stubScale, stubSides, without, type Side } from './unfold.ts'
+import { extend, controlScale, stubSides, without, type Side } from './unfold.ts'
 import { useTint } from './tint.ts'
 
 /** What the pointer rests on, a moment late. A pointer that only passes over a card, or through the gap between two,
@@ -90,7 +90,7 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
   const { reveal, back } = useReveal(view)
 
   // Set directly, because drawing everything again on each step of a zoom would be slow.
-  useOnViewportChange({ onChange: useCallback(({ zoom }: Viewport) => view.current?.style.setProperty('--stub-scale', String(stubScale(zoom))), []) })
+  useOnViewportChange({ onChange: useCallback(({ zoom }: Viewport) => view.current?.style.setProperty('--control-scale', String(controlScale(zoom))), []) })
 
   const on = useMemo(() => new Map([...hood.nodes, ...known.nodes.filter((n) => visitors.has(n.id))].map((n) => [n.id, n])), [hood, known, visitors])
   const links = useMemo(() => known.relationships.filter((r) => on.has(r.from) && on.has(r.to)), [known, on])
@@ -234,11 +234,11 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
       markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18, color },
     }
   })
-  return <GraphContext.Provider value={{ hover, unfold, fold, verdicts: known.verdicts }}><ReactFlow<CardNode, LinkEdge>
+  return <GraphContext.Provider value={{ hover, toggle, unfold, fold, verdicts: known.verdicts }}><ReactFlow<CardNode, LinkEdge>
     ref={view} className={shown ? '' : 'measuring'} inert={!shown} nodes={cards} edges={edges}
     nodeTypes={nodeTypes} edgeTypes={edgeTypes} onNodesChange={onNodesChange}
-    onNodeClick={(_, n) => (n.data.record.type === 'question' && n.id !== middle ? onMove(n.id) : toggle(n.id))}
-    onEdgeClick={(_, e) => toggle(e.id)} onPaneClick={closeAll}
+    onNodeClick={(_, n) => { if (n.data.record.type === 'question' && n.id !== middle) onMove(n.id) }}
+    onPaneClick={closeAll}
     onNodeMouseEnter={(_, n) => hover(n.id)} onNodeMouseLeave={() => hover()}
     onEdgeMouseEnter={(_, e) => hover(e.id)} onEdgeMouseLeave={() => hover()}
     nodesDraggable={false} nodesConnectable={false} nodesFocusable={false} elementsSelectable={false}
