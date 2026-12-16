@@ -1,0 +1,4 @@
+node_modules
+dist
+# Full texts of sources, only for checking quotes
+texts
