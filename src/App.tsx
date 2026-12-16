@@ -1,10 +1,9 @@
 // One question at a time. Its id is in the URL, so the browser's back button and shared links work.
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ReactFlowProvider } from '@xyflow/react'
 import type { Phrase, Question } from './model.ts'
 import type { Neighbourhood, Store } from './store.ts'
 import { GraphView } from './GraphView.tsx'
-import { Panel } from './Panel.tsx'
 import { Phrases } from './tint.ts'
 
 const idInUrl = () => location.hash.slice(1)
@@ -13,7 +12,6 @@ export function App({ store }: { store: Store }) {
   const [questionId, setQuestionId] = useState(idInUrl)
   /** undefined while loading, null if there is no such question. */
   const [hood, setHood] = useState<Neighbourhood | null>()
-  const [selected, setSelected] = useState<string>()
   const [phrases, setPhrases] = useState<Map<string, Phrase>>()
   useEffect(() => void store.phrases().then(setPhrases), [store])
 
@@ -25,7 +23,6 @@ export function App({ store }: { store: Store }) {
 
   useEffect(() => {
     let current = true
-    setSelected(undefined)
     setHood(undefined)
     void (async () => {
       const id = questionId || (await store.searchQuestions('', 1))[0]?.id
@@ -35,28 +32,14 @@ export function App({ store }: { store: Store }) {
     return () => { current = false }
   }, [store, questionId])
 
-  useEffect(() => {
-    const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setSelected(undefined) }
-    addEventListener('keydown', close)
-    return () => removeEventListener('keydown', close)
-  }, [])
-
-  const middle = hood?.question.id
-  /** Questions move to the middle. Everything else, and the question already there, opens in the panel. */
-  const open = useCallback((id: string, isQuestion: boolean) => {
-    if (isQuestion && id !== middle) location.hash = id
-    else setSelected(id)
-  }, [middle])
-
   if (!phrases) return null
   return <Phrases value={phrases}>
     <header><Search store={store} /></header>
     <main>
       {hood && <ReactFlowProvider key={hood.question.id}>
-        <GraphView hood={hood} selected={selected} onOpen={open} onClose={() => setSelected(undefined)} />
+        <GraphView store={store} hood={hood} onMove={(id) => { location.hash = id }} />
       </ReactFlowProvider>}
       {hood === null && <p className="empty">There is no question here. Search for one above.</p>}
-      {selected && <Panel store={store} id={selected} onOpen={open} onClose={() => setSelected(undefined)} />}
     </main>
   </Phrases>
 }

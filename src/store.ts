@@ -2,34 +2,30 @@
 // give it from a few index lookups, however many records there are in total.
 import { phraseKey, type Assertion, type Card, type Entry, type Evaluation, type Phrase, type Question, type Relationship } from './model.ts'
 
-/** A question, its beliefs, whatever leads to them through other beliefs, and the questions linked to all that. */
-export type Neighbourhood = {
-  question: Question
+export type Verdicts = { agree: number; disagree: number }
+
+/** Cards with links between them or to others, and how people judge all of those. */
+export type Surroundings = {
   nodes: Card[]
   relationships: Relationship[]
   /** The assertions about each node or relationship. Those without any are left out. */
   assertions: Map<string, Assertion[]>
+  /** How many agree with each of those assertions and relationships. Those nobody evaluated are left out. */
+  verdicts: Map<string, Verdicts>
 }
 
-export type Link = { relationship: Relationship; from: Card; to: Card }
-export type Verdicts = { agree: number; disagree: number }
-export type Discussed = Verdicts & { assertion: Assertion }
-
-/** One record with everything directly attached to it. */
-export type Around = {
-  record: Card | Assertion | Relationship
-  links: Link[]
-  /** The two ends, if the record is a relationship. */
-  itself?: Link
-  /** How people judge the record, if it is an assertion or relationship. */
-  verdicts?: Verdicts
-  discussion: Discussed[]
+/** A question, its beliefs, whatever leads to them through other beliefs, and the questions linked to all that. */
+export type Neighbourhood = Surroundings & {
+  question: Question
+  /** The links from these nodes to others that don't belong here. */
+  beyond: Relationship[]
 }
 
 export interface Store {
   searchQuestions(text: string, limit: number): Promise<Question[]>
   neighbourhood(questionId: string): Promise<Neighbourhood | undefined>
-  around(id: string): Promise<Around | undefined>
+  /** The cards with these ids and all of their links, wherever those lead. */
+  cards(ids: string[]): Promise<Surroundings>
   /** All phrases by `phraseKey`, also under their earlier wordings. */
   phrases(): Promise<Map<string, Phrase>>
 }
@@ -56,7 +52,6 @@ export class MemoryStore implements Store {
   private node = (id: string) => this.latest.get(id) as Card
   private linksOf = (id: string) => this.links.get(id) ?? []
   private linkedTo = (id: string) => this.linksOf(id).map((r) => this.node(r.from === id ? r.to : r.from))
-  private link = (relationship: Relationship): Link => ({ relationship, from: this.node(relationship.from), to: this.node(relationship.to) })
 
   async searchQuestions(text: string, limit: number) {
     const words = text.toLowerCase().split(/\s+/).filter(Boolean)
@@ -84,26 +79,31 @@ export class MemoryStore implements Store {
     }
     take(reached.filter((n) => n.type === 'evidence').flatMap((n) => this.linkedTo(n.id)).filter((n) => n.type === 'question'))
 
-    const relationships = new Map<string, Relationship>()
-    for (const id of nodes.keys()) for (const r of this.linksOf(id)) if (nodes.has(r.from) && nodes.has(r.to)) relationships.set(r.id, r)
-    const assertions = new Map<string, Assertion[]>()
-    for (const id of [...nodes.keys(), ...relationships.keys()]) {
-      const about = this.about.get(id)
-      if (about) assertions.set(id, about)
-    }
-    return { question, nodes: [...nodes.values()], relationships: [...relationships.values()], assertions }
+    const all = this.linksOfAll(nodes.keys())
+    const within = (r: Relationship) => nodes.has(r.from) && nodes.has(r.to)
+    return { question, ...this.judged([...nodes.values()], all.filter(within)), beyond: all.filter((r) => !within(r)) }
   }
 
-  async around(id: string): Promise<Around | undefined> {
-    const record = this.latest.get(id)
-    if (!record || record.type === 'evaluation' || record.type === 'phrase') return undefined
-    return {
-      record,
-      links: this.linksOf(id).map(this.link),
-      itself: record.type === 'relationship' ? this.link(record) : undefined,
-      verdicts: record.type === 'relationship' || record.type === 'assertion' ? this.verdictsOn(record) : undefined,
-      discussion: (this.about.get(id) ?? []).map((assertion) => ({ assertion, ...this.verdictsOn(assertion) })),
+  async cards(ids: string[]) {
+    const nodes = ids.map(this.node).filter((n) => n && ['question', 'belief', 'evidence'].includes(n.type))
+    return this.judged(nodes, this.linksOfAll(nodes.map((n) => n.id)))
+  }
+
+  private linksOfAll = (ids: Iterable<string>) => [...new Set([...ids].flatMap(this.linksOf))]
+
+  private judged(nodes: Card[], relationships: Relationship[]): Surroundings {
+    const assertions = new Map<string, Assertion[]>()
+    const verdicts = new Map<string, Verdicts>()
+    const count = (record: Assertion | Relationship) => {
+      const found = this.verdictsOn(record)
+      if (found.agree + found.disagree) verdicts.set(record.id, found)
     }
+    for (const { id } of [...nodes, ...relationships]) {
+      const about = this.about.get(id)
+      if (about) { assertions.set(id, about); about.forEach(count) }
+    }
+    relationships.forEach(count)
+    return { nodes, relationships, assertions, verdicts }
   }
 
   async phrases() { return this.phrased }

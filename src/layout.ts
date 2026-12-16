@@ -100,7 +100,8 @@ function dice(seed: number) {
   }
 }
 
-export type Layout = { boxes: Map<string, Box>; routes: Map<string, Route> }
+/** `lines` are the links by id, with the size of their labels. */
+export type Layout = { boxes: Map<string, Box>; routes: Map<string, Route>; lines: Map<string, Line> }
 
 /** How many searches to run. The time for each grows with the square of the number of links, so large graphs get fewer or none. */
 const startsFor = (links: number) => Math.min(10, Math.floor(1e5 / links ** 2))
@@ -116,7 +117,8 @@ export async function radial(hood: Neighbourhood, sizeOf: (id: string) => Size, 
   const first = parentsIn(hood)
   const elk = new Elk()
   const boxes = await place(elk, hood, first, sizes)
-  let best = { boxes, ...route(boxes, lines) }
+  const byId = new Map(lines.map((l) => [l.id, l]))
+  let best = { boxes, lines: byId, ...route(boxes, lines) }
   if (!tangle(boxes, lines)) return best
 
   const ringOf = new Map([[middle, 0]])
@@ -145,7 +147,7 @@ export async function radial(hood: Neighbourhood, sizeOf: (id: string) => Size, 
       if (found <= cost) [tree, cost] = [next, found]
     }
     const boxes = await place(elk, hood, tree, sizes)
-    const found = { boxes, ...route(boxes, lines) }
+    const found = { boxes, lines: byId, ...route(boxes, lines) }
     if (found.cost < best.cost) best = found
   }
   return best

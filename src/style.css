@@ -58,40 +58,56 @@ main { position: relative; flex: 1; min-height: 0; }
 .badge.far { opacity: .12; }
 .badge.near { z-index: 1; }
 
+/* Unfolded cards and their labels, until they have a place. */
+.react-flow__node.measuring, .badge.measuring { opacity: 0; pointer-events: none; }
+.badge.open { z-index: 1001; width: 250px; padding: 6px 12px; white-space: normal; border-radius: 10px; opacity: 1; box-shadow: 0 6px 20px #0003; }
+.badge > button { display: block; }
+
 /* What a record is shows in its shape as well as its colour: beliefs are filled and rounded, evidence is a
    square-cornered slip with a bar like a quote's, and questions are pills. Only the one in the middle is solid. */
-.card { width: 260px; padding: 9px 12px; background: var(--card); border: 1px solid var(--edge); }
+.card { position: relative; width: 260px; padding: 9px 12px; background: var(--card); border: 1px solid var(--edge); }
 .card.belief { padding: 11px 14px; background: var(--belief); border: 2px solid var(--accent); border-radius: 12px; font-size: 15px; font-weight: 600; }
 .card.evidence { border-left: 4px solid var(--line); font-size: 13px; }
 .card.question { width: 220px; padding: 7px 16px; background: var(--page); color: var(--quiet); border: 1px solid var(--line); border-radius: 20px; font-size: 13px; }
 .card.question:hover { color: var(--ink); border-color: var(--ink); }
 .card.question.middle { width: 400px; padding: 26px 32px; background: var(--ink); color: var(--page); border: 0; border-radius: 36px;
   font-size: 25px; line-height: 1.25; font-weight: 700; }
-.react-flow__node.open .card { outline: 3px solid var(--accent); outline-offset: 3px; }
 .card .quiet { font-size: 12px; font-weight: 400; }
 /* One dot for each assertion, in its colour. */
 .card .dots { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .card .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
 
-.panel { position: absolute; z-index: 5; top: 12px; right: 12px; width: min(400px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto;
-  padding: 14px 18px; background: var(--card); border: 1px solid var(--ink); border-radius: 8px; box-shadow: 0 6px 20px #0003; }
-.panel .close { float: right; font-size: 20px; line-height: 1; padding: 0 4px; }
-.panel .kind { margin: 0; text-transform: capitalize; }
-.panel h2 { margin: 4px 0 0; font-size: 16px; }
-.panel h3 { margin: 18px 0 0; font-size: 13px; }
-.panel li { margin-top: 10px; }
-.panel .go { display: block; }
-.panel .go.belief { padding: 6px 10px; background: var(--belief); border-radius: 8px; font-weight: 600; }
-.panel .go.evidence { padding-left: 10px; border-left: 4px solid var(--line); }
-.panel .go.question { padding: 5px 12px; color: var(--quiet); border: 1px solid var(--line); border-radius: 16px; }
-.panel .label { display: block; color: var(--quiet); font-size: 13px; }
-.panel .sentence { display: grid; gap: 8px; margin-top: 8px; }
-.panel .sentence b { color: var(--quiet); }
-.panel li button:hover, .panel .sentence button:hover, .panel p button:hover { text-decoration: underline; }
-.panel .meta { margin-top: 18px; }
-/* The line's colour is the assertion's, so similar judgements look alike. */
-.discussion li { padding-left: 10px; border-left: 4px solid var(--edge); border-radius: 2px; }
-.discussion .judgement { font-weight: 600; }
-.discussion .go { margin-top: 6px; font-size: 13px; }
-.panel .discussion .go.belief { font-weight: 400; }
-blockquote { margin: 8px 0 0; padding-left: 10px; border-left: 3px solid var(--edge); }
+/* Cards that were unfolded aren't part of what the question is about. */
+.visitor .card { border-style: dashed; }
+.visitor .card.evidence { border-left-style: solid; }
+
+/* What only shows on an open card or label. */
+.card:has(.details) { box-shadow: 0 6px 20px #0003; }
+.details { margin-top: 8px; font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--ink); cursor: auto; user-select: text; }
+.details ul { display: grid; gap: 6px; margin: 8px 0; }
+.details li { padding-left: 8px; border-left: 4px solid var(--line); border-radius: 2px; }
+.details .quiet { display: block; font-size: 12px; }
+.card.middle .details, .card.middle .details .quiet { color: inherit; }
+blockquote { margin: 0; padding-left: 8px; border-left: 2px solid var(--line); font-style: italic; }
+
+/* How many more cards one is linked to, on a short line beside it. unfold.ts keeps room for it at twice this size. */
+.stub { position: absolute; transform: scale(var(--stub-scale, 1)); display: flex; justify-content: center; width: 44px; height: 22px; font-size: 12px; font-weight: 600; line-height: 20px; color: var(--quiet); cursor: auto; }
+.stub::before { content: ''; position: absolute; border: 0 dashed var(--line); }
+.stub button { position: relative; min-width: 24px; padding: 0 6px; text-align: center; white-space: nowrap; background: var(--page); border: 1px solid var(--line); }
+.stub button:first-child { border-radius: 11px 0 0 11px; }
+.stub button:last-child { border-radius: 0 11px 11px 0; }
+.stub button:only-child { border-radius: 11px; }
+.stub button + button { border-left: 0; }
+.stub button:hover { color: var(--ink); border-color: var(--ink); }
+.stub.right, .stub.left { top: calc(var(--height) / 2 - 11px); }
+.stub.right { transform-origin: -12px 50%; left: calc(100% + 12px); justify-content: flex-start; }
+.stub.left { transform-origin: calc(100% + 12px) 50%; right: calc(100% + 12px); justify-content: flex-end; }
+.stub.top, .stub.bottom { left: calc(50% - 22px); }
+.stub.top { transform-origin: 50% calc(100% + 12px); bottom: calc(100% + 12px); }
+.stub.bottom { transform-origin: 50% -12px; top: calc(100% + 12px); }
+.stub.right::before, .stub.left::before { top: 10px; width: 12px; border-top-width: 1px; }
+.stub.right::before { right: 100%; }
+.stub.left::before { left: 100%; }
+.stub.top::before, .stub.bottom::before { left: 21px; height: 12px; border-left-width: 1px; }
+.stub.top::before { top: 100%; }
+.stub.bottom::before { bottom: 100%; }

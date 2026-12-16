@@ -52,18 +52,22 @@ test('only questions have a neighbourhood', async () => {
   assert.equal(await store.neighbourhood(id(99)), undefined)
 })
 
-test('a link has its ends, the assertions about it and the verdicts on it', async () => {
-  const around = (await store.around(id(21)))!
-  assert.deepEqual([around.itself!.from.id, around.itself!.to.id, around.links], [id(3), id(2), []])
-  assert.equal(around.discussion[0].assertion.text, 'Too strong')
-  assert.deepEqual(around.verdicts, { agree: 0, disagree: 1 })
+test('links that leave a neighbourhood are kept apart from those within it', async () => {
+  assert.deepEqual(sorted((await store.neighbourhood(id(1)))!.beyond), [25])
+})
+
+test('cards come with all of their links, wherever those lead, and with how those are judged', async () => {
+  const { nodes, relationships, assertions, verdicts } = await store.cards([id(3), id(7), id(40), id(99)])
+  assert.deepEqual([sorted(nodes), sorted(relationships)], [[3, 7], [21, 22, 25]])
+  assert.deepEqual(assertions.get(id(21))!.map((a) => a.text), ['Too strong'])
+  assert.deepEqual([...verdicts], [[id(21), { agree: 0, disagree: 1 }]])
 })
 
 test('the latest version wins, and evaluations of earlier ones do not count', async () => {
-  const [d] = (await store.around(id(1)))!.discussion
-  assert.equal(d.assertion.text, 'Second wording')
+  const { assertions, verdicts } = await store.cards([id(1)])
+  assert.deepEqual(assertions.get(id(1))!.map((a) => a.text), ['Second wording'])
   // Ada agreed, then changed their mind. Ben agrees.
-  assert.deepEqual([d.agree, d.disagree], [1, 1])
+  assert.deepEqual(verdicts.get(id(42)), { agree: 1, disagree: 1 })
 })
 
 test('phrases are found by every wording they had, with their latest colour', async () => {

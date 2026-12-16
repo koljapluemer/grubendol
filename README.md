@@ -31,7 +31,7 @@ A graph of what people know, believe and dispute, for any topic. It should stay 
 
 ## The view
 
-One question is always in the middle. Its beliefs are on a ring around it, and what is linked to those on a ring around that, and so on through beliefs. The way ends at evidence, at another question and at a belief that answers another question: what leads to that belief is shown with its own question. Nothing else is left out: zoom and pan to read it all.
+One question is always in the middle. Its beliefs are on a ring around it, and what is linked to those on a ring around that, and so on through beliefs. The way ends at evidence, at another question and at a belief that answers another question: what leads to that belief is shown with its own question. A small `+3` beside a card says that it is linked to three more cards, so nothing is left out silently.
 
 What a card is shows in its shape, not only its colour:
 
@@ -42,8 +42,10 @@ What a card is shows in its shape, not only its colour:
 To look around:
 
 - Each dot on a card or on a link's label is an assertion about it, in that assertion's colour. Hover over the dots to read them.
+- Click `+3` to unfold those cards, eight at a time, and `−` to fold them again with everything unfolded from them. They have dashed outlines, because they aren't part of what the question is about. No other card moves.
+- Click a belief, a piece of evidence, a link or the question in the middle to open it in place, and again to close it. Open ones add only what the graph doesn't show: the quote, a link to the source, the assertions in words, how many people agree, and the author. Several can be open at once. If the text is too small to read, the view zooms in, and back out once all are closed.
+- Escape, or a click on the background, closes all that are open.
 - Click a connected question to move it to the middle.
-- Click anything else, including a link's line or label, or the question in the middle, to see its source, relationships, assertions and how many people agree.
 
 ## Code
 
@@ -53,8 +55,9 @@ To look around:
 | `src/store.ts` | What the app may ask for, answered from memory for now |
 | `src/layout.ts` | Places the cards with ELK's radial algorithm, in the order that tangles the links least |
 | `src/route.ts` | Bends the links around cards and finds room for their labels |
-| `src/GraphView.tsx` | Draws the graph with React Flow |
-| `src/Panel.tsx` | Shows one record in full |
+| `src/unfold.ts` | Finds room for unfolded cards without moving the others |
+| `src/GraphView.tsx` | Draws the graph with React Flow, and keeps track of what is open and unfolded |
+| `src/Card.tsx` | What cards and links look like, closed and open |
 | `src/tint.ts` | Turns the phrases' colours into CSS |
 | `data/phrases.jsonl` | The phrases, one per line |
 | `data/seed.jsonl` | Example records on several topics, one per line |
