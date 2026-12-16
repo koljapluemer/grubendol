@@ -12,6 +12,7 @@ type Base = {
 }
 
 export type Question = Base & { type: 'question'; text: string }
+/** The text starts with "~ ", which marks it as something somebody could say, not necessarily a fact. */
 export type Belief = Base & { type: 'belief'; text: string }
 /** `visual` names a file in src/visuals/, which draws what the source shows. */
 export type Evidence = Base & { type: 'evidence'; text: string; source: { title: string; url?: string }; quote?: string; visual?: string }
@@ -84,6 +85,7 @@ export function problemsIn(entries: Entry[]): string[] {
     if (Number.isNaN(Date.parse(e.created))) say('"created" must be a date')
 
     if (e.type === 'question' && !e.text?.endsWith('?')) say('must end with a question mark')
+    if (e.type === 'belief' && !/^~ \S/.test(e.text ?? '')) say('must start with "~ "')
     if (e.type === 'evidence') {
       if (!e.source?.title) say('the source needs a title')
       if (e.source?.url !== undefined && !/^https?:\/\//.test(e.source.url)) say('the source\'s url must start with http:// or https://')

@@ -11,15 +11,15 @@ const link = (n: number, from: number, to: number) => make('relationship', n, { 
 
 const entries: Entry[] = [
   make('question', 1, { text: 'Why is the sky blue?' }),
-  make('belief', 2, { text: 'Air scatters blue light more' }),
+  make('belief', 2, { text: '~ air scatters blue light more' }),
   make('evidence', 3, { text: 'Sunsets are red', source }),
   make('question', 4, { text: 'Why are sunsets red?' }),
   make('evidence', 5, { text: 'The sky is blue on every continent', source }),
   make('question', 6, { text: 'Why do things have colours?' }),
-  make('belief', 7, { text: 'Answers only the wider question' }),
+  make('belief', 7, { text: '~ answers only the wider question' }),
   make('question', 8, { text: 'Is anyone out there?' }),
-  make('belief', 9, { text: 'Is needed by the scattering belief' }),
-  make('belief', 10, { text: 'Is needed by the belief that is needed' }),
+  make('belief', 9, { text: '~ is needed by the scattering belief' }),
+  make('belief', 10, { text: '~ is needed by the belief that is needed' }),
   make('evidence', 11, { text: 'Speaks only to the belief furthest out', source }),
   make('question', 12, { text: 'Is that evidence any good?' }),
   link(20, 2, 1), link(21, 3, 2), link(22, 4, 3), link(23, 5, 1), link(24, 1, 6), link(25, 7, 6), link(26, 2, 9),
@@ -89,6 +89,7 @@ test('the broad questions leave out links that most people reject', async () => 
 test('broken records are reported', () => {
   const broken = (e: Entry) => problemsIn([...entries, e]).length
   assert.equal(broken(make('question', 90, { text: 'Not a question' })), 1)
+  assert.equal(broken(make('belief', 90, { text: 'looks like a fact' })), 1)
   assert.equal(broken(link(90, 2, 99)), 1)
   assert.equal(broken(link(90, 2, 60)), 1)
   assert.equal(broken(link(90, 3, 21)), 1, 'a reason for a link would be hidden')
@@ -105,6 +106,6 @@ test('broken records are reported', () => {
   assert.equal(broken(make('assertion', 90, { text: 'x', target: id(60) })), 1)
   assert.equal(broken(make('evaluation', 90, { target: id(42), targetVersion: 3, agrees: true })), 1)
   assert.equal(broken(make('evaluation', 90, { target: id(2), targetVersion: 1, agrees: true })), 1, 'beliefs are judged with assertions')
-  assert.equal(broken(make('belief', 90, { text: 'x', topic: 'y' })), 1)
-  assert.equal(broken(make('belief', 2, { text: 'x' }, { version: 3 })), 1)
+  assert.equal(broken(make('belief', 90, { text: '~ x', topic: 'y' })), 1)
+  assert.equal(broken(make('belief', 2, { text: '~ x' }, { version: 3 })), 1)
 })
