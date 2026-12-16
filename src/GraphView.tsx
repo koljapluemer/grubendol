@@ -4,7 +4,7 @@ import {
   BaseEdge, Controls, Handle, MarkerType, Position, ReactFlow, useInternalNode, useNodesInitialized, useNodesState, useReactFlow,
   type Edge, type EdgeProps, type InternalNode, type Node, type NodeProps,
 } from '@xyflow/react'
-import type { Primitive } from './model.ts'
+import type { Primitive, Relationship } from './model.ts'
 import type { Neighbourhood } from './store.ts'
 import { radial, type Point } from './layout.ts'
 
@@ -82,8 +82,16 @@ export function GraphView({ hood, selected, onOpen, onClose }: {
   }, [hood, focus])
   const look = (id: string) => (near.size ? (near.has(id) ? 'near' : 'far') : '')
 
+  // A belief's link to the question in the middle stands out, and links to other questions step back.
+  const typeOf = useMemo(() => new Map(hood.nodes.map((n) => [n.id, n.type])), [hood])
+  const weight = ({ from, to }: Relationship) => {
+    const others = [from, to].filter((id) => id !== hood.question.id).map((id) => typeOf.get(id))
+    if (others.includes('question')) return 'aside'
+    return others.length === 1 && others[0] === 'belief' ? 'main' : ''
+  }
+
   const edges = hood.relationships.map((r): LinkEdge => ({
-    id: r.id, type: 'link', source: r.from, target: r.to, label: r.label, className: look(r.id), focusable: false,
+    id: r.id, type: 'link', source: r.from, target: r.to, label: r.label, className: `${look(r.id)} ${weight(r)}`, focusable: false,
     data: { assertions: hood.assertions.get(r.id) ?? 0 }, markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18 },
   }))
   return <ReactFlow<CardNode, LinkEdge> className={places ? '' : 'measuring'}

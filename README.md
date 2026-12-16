@@ -26,6 +26,14 @@ A graph of what people know, believe and dispute, for any topic. It should stay 
 
 One question is always in the middle. Its beliefs are on a ring around it, and what is linked to those on a ring around that. Nothing is left out: zoom and pan to read it all.
 
+What a card is shows in its shape, not only its colour:
+
+- The question in the middle is large and solid. Other questions are small outlined pills with dashed links.
+- Beliefs are filled, rounded and bold. Those linked to the question in the middle have a heavier link to it.
+- Evidence is a plain slip with square corners, a bar on its left and its source underneath.
+
+To look around:
+
 - Click a connected question to move it to the middle.
 - Click anything else, including a link or the question in the middle, to see its source, relationships and assertions. A number after a link's label says how many assertions are about that link.
 
