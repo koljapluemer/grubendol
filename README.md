@@ -1,5 +1,9 @@
 # Belief graph
 
+[![Is climate change happening? A temperature spiral on an evidence card runs from blue to red, next to the belief it argues for](docs/media/climate-change.webp)](docs/media/climate-change.mp4)
+
+[Watch the screencast](docs/media/climate-change.mp4) (26 seconds, no sound)
+
 A graph of what people know, believe and dispute, for any topic. It should stay readable for humans and, one day, hold all of human knowledge.
 
 `npm install`, then `npm run dev` for the graph, `npm run check` for the records and `npm test` for the code. Needs Node 23.6 or later.
