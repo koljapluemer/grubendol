@@ -1,7 +1,8 @@
-// One question at a time. Its id is in the URL, so the browser's back button and shared links work.
+// The broad questions to start from, or one question at a time. Its id is in the URL, so the browser's back button and shared links work.
 import { useEffect, useState } from 'react'
 import { ReactFlowProvider } from '@xyflow/react'
 import type { Phrase, Question } from './model.ts'
+import type { EntryPoint } from './entry.ts'
 import type { Neighbourhood, Store } from './store.ts'
 import { GraphView } from './GraphView.tsx'
 import { Phrases } from './tint.ts'
@@ -24,24 +25,48 @@ export function App({ store }: { store: Store }) {
   useEffect(() => {
     let current = true
     setHood(undefined)
-    void (async () => {
-      const id = questionId || (await store.searchQuestions('', 1))[0]?.id
-      const found = id ? await store.neighbourhood(id) : undefined
-      if (current) setHood(found ?? null)
-    })()
+    if (questionId) void store.neighbourhood(questionId).then((found) => { if (current) setHood(found ?? null) })
     return () => { current = false }
   }, [store, questionId])
 
   if (!phrases) return null
   return <Phrases value={phrases}>
-    <header><Search store={store} /></header>
+    <header><a className="home" href="#">Start</a><Search store={store} /></header>
     <main>
+      {!questionId && <Start store={store} />}
       {hood && <ReactFlowProvider key={hood.question.id}>
         <GraphView store={store} hood={hood} onMove={(id) => { location.hash = id }} />
       </ReactFlowProvider>}
       {hood === null && <p className="empty">There is no question here. Search for one above.</p>}
     </main>
   </Phrases>
+}
+
+const BROAD = 12
+
+/** The broad questions, with those that lead into them underneath. */
+function Start({ store }: { store: Store }) {
+  const [found, setFound] = useState<EntryPoint[]>()
+  useEffect(() => {
+    let current = true
+    void store.entryPoints(BROAD).then((f) => { if (current) setFound(f) })
+    return () => { current = false }
+  }, [store])
+  if (!found) return null
+  return <div className="start">
+    <h1>Where to start</h1>
+    <p className="quiet">Broad questions: others lead into them. Search above for any other question.</p>
+    {!found.length && <p className="empty">No question leads into another yet.</p>}
+    <ul className="broad">
+      {found.map(({ question, beneath, under }) => <li key={question.id}>
+        <a className="card question middle" href={`#${question.id}`}>{question.text}</a>
+        <p className="quiet">{beneath.length === 1 ? '1 question leads' : `${beneath.length} questions lead`} into this one{beneath.length > under.length ? ', these directly' : ''}</p>
+        <ul className="under">
+          {under.map((q) => <li key={q.id}><a className="card question" href={`#${q.id}`}>{q.text}</a></li>)}
+        </ul>
+      </li>)}
+    </ul>
+  </div>
 }
 
 const SHOWN = 20

@@ -31,7 +31,9 @@ A graph of what people know, believe and dispute, for any topic. It should stay 
 
 ## The view
 
-One question is always in the middle. Its beliefs are on a ring around it, and what is linked to those on a ring around that, and so on through beliefs. The way ends at evidence, at another question and at a belief that answers another question: what leads to that belief is shown with its own question. A small `+3` beside a card says that it is linked to three more cards, so nothing is left out silently.
+Without a question chosen, the page shows the broad questions: those other questions lead into, and that lead into nothing broader. Only the direction of links between questions counts, and links most people reject don't. `docs/roadmap/entry-points.md` says how robust that is and what else could make a good start. So link a narrower question to the broader one it helps answer, or it can only be found by search.
+
+Once a question is chosen, it is in the middle. Its beliefs are on a ring around it, and what is linked to those on a ring around that, and so on through beliefs. The way ends at evidence, at another question and at a belief that answers another question: what leads to that belief is shown with its own question. A small `+3` beside a card says that it is linked to three more cards, so nothing is left out silently.
 
 What a card is shows in its shape, not only its colour:
 
@@ -53,6 +55,7 @@ To look around:
 |---|---|
 | `src/model.ts` | The record types, and what makes records invalid |
 | `src/store.ts` | What the app may ask for, answered from memory for now |
+| `src/entry.ts` | Finds the broad questions to start from |
 | `src/layout.ts` | Places the cards with ELK's radial algorithm, in the order that tangles the links least |
 | `src/route.ts` | Bends the links around cards and finds room for their labels |
 | `src/unfold.ts` | Finds room for unfolded cards without moving the others |

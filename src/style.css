@@ -23,7 +23,10 @@ a { color: inherit; }
 .quiet { color: var(--quiet); font-size: 13px; }
 .empty { padding: 24px; }
 
-header { padding: 10px 16px; border-bottom: 1px solid var(--edge); }
+header { display: flex; align-items: center; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--edge); }
+header .search { flex: 1; }
+.home { font-weight: 600; text-decoration: none; }
+.home:hover { color: var(--accent); }
 main { position: relative; flex: 1; min-height: 0; }
 
 .search { position: relative; max-width: 640px; }
@@ -33,6 +36,17 @@ main { position: relative; flex: 1; min-height: 0; }
 .search li { padding: 6px 8px; }
 .search li button { display: block; width: 100%; }
 .search li:has(button):hover { background: var(--page); }
+
+/* The broad questions, as the cards they open into. */
+.start { height: 100%; overflow: auto; padding: 24px 32px 48px; }
+.start h1 { margin: 0; font-size: 20px; }
+.broad { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); gap: 32px 40px; margin-top: 24px; }
+.broad > li > .quiet { margin: 8px 0 0 32px; }
+.broad .card { display: block; text-decoration: none; }
+.broad .card.middle { width: auto; padding: 20px 28px; font-size: 21px; }
+.broad .card.middle:hover { color: var(--page); background: var(--accent); }
+.under { display: grid; gap: 6px; margin: 8px 0 0 32px; }
+.under .card.question { width: auto; max-width: 360px; }
 
 .react-flow { --xy-background-color: var(--page); --xy-edge-stroke: var(--line); }
 /* Not visibility: React Flow makes each card visible by itself once measured, which would show it inside a hidden graph. */

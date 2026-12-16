@@ -1,6 +1,7 @@
 // Checks the records, and compares quotes with the sources' texts where they are in texts/.
 import { existsSync, readFileSync } from 'node:fs'
 import { parseEntries, phraseKey, problemsIn } from '../src/model.ts'
+import { MemoryStore } from '../src/store.ts'
 
 const entries = ['data/phrases.jsonl', 'data/seed.jsonl'].flatMap((f) => parseEntries(readFileSync(f, 'utf8')))
 const problems = problemsIn(entries)
@@ -26,5 +27,11 @@ console.log(`${compared} quotes compared with their source${missing.size ? `. No
 const known = new Set(entries.flatMap((e) => (e.type === 'phrase' ? [phraseKey(e.use, e.text)] : [])))
 const own = entries.flatMap((e) => (e.type === 'assertion' ? [phraseKey('assertion', e.text)] : e.type === 'relationship' ? [phraseKey('label', e.label)] : [])).filter((k) => !known.has(k))
 if (own.length) console.log(`Not among the phrases:\n  ${[...new Set(own)].join('\n  ')}`)
+// The start page only shows questions that others lead into. Those under none of them can only be found by search.
+const store = new MemoryStore(entries)
+const broad = await store.entryPoints(Infinity)
+const questions = entries.filter((e) => e.type === 'question')
+const under = new Set(broad.flatMap((e) => [e.question.id, ...e.beneath.map((q) => q.id)]))
+console.log(`${broad.length} broad questions to start from. ${new Set(questions.map((q) => q.id)).size - under.size} questions lead into none of them, not even through others, and can only be found by search`)
 if (problems.length) console.error(`\n${problems.join('\n')}`)
 process.exit(problems.length ? 1 : 0)

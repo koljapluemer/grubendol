@@ -1,5 +1,6 @@
 // What the app may ask for. Every answer is about one record's surroundings, so a database can
 // give it from a few index lookups, however many records there are in total.
+import { broadQuestions, type EntryPoint } from './entry.ts'
 import { phraseKey, type Assertion, type Card, type Entry, type Evaluation, type Phrase, type Question, type Relationship } from './model.ts'
 
 export type Verdicts = { agree: number; disagree: number }
@@ -22,6 +23,8 @@ export type Neighbourhood = Surroundings & {
 }
 
 export interface Store {
+  /** Where to start: the broad questions, by the links that most who evaluated them accept. Unlike the rest, this is about all records, so a database would keep it up to date as links are added. */
+  entryPoints(limit: number): Promise<EntryPoint[]>
   searchQuestions(text: string, limit: number): Promise<Question[]>
   neighbourhood(questionId: string): Promise<Neighbourhood | undefined>
   /** The cards with these ids and all of their links, wherever those lead. */
@@ -52,6 +55,13 @@ export class MemoryStore implements Store {
   private node = (id: string) => this.latest.get(id) as Card
   private linksOf = (id: string) => this.links.get(id) ?? []
   private linkedTo = (id: string) => this.linksOf(id).map((r) => this.node(r.from === id ? r.to : r.from))
+
+  async entryPoints(limit: number) {
+    const all = [...this.latest.values()]
+    // One link in the wrong direction would make a narrow question look broad, so those that most people reject don't count.
+    const accepted = (r: Relationship) => { const { agree, disagree } = this.verdictsOn(r); return disagree <= agree }
+    return broadQuestions(all.filter((e) => e.type === 'question'), all.filter((e) => e.type === 'relationship').filter(accepted)).slice(0, limit)
+  }
 
   async searchQuestions(text: string, limit: number) {
     const words = text.toLowerCase().split(/\s+/).filter(Boolean)

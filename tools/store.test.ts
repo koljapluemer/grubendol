@@ -80,6 +80,12 @@ test('questions are found by any of their words, in any order', async () => {
   assert.equal((await store.searchQuestions('', 2)).length, 2)
 })
 
+test('the broad questions leave out links that most people reject', async () => {
+  assert.deepEqual((await store.entryPoints(10)).map((e) => [Number(e.question.id.slice(-12)), e.beneath.length]), [[6, 1]])
+  const rejected = new MemoryStore([...entries, make('evaluation', 90, { target: id(24), targetVersion: 1, agrees: false })])
+  assert.deepEqual(await rejected.entryPoints(10), [])
+})
+
 test('broken records are reported', () => {
   const broken = (e: Entry) => problemsIn([...entries, e]).length
   assert.equal(broken(make('question', 90, { text: 'Not a question' })), 1)
