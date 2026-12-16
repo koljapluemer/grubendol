@@ -26,6 +26,7 @@ A graph of what people know, believe and dispute, for any topic. It should stay 
 - **Use a phrase if one fits.** Only the same wording can be counted and compared across topics. Any other wording is allowed, and is drawn in grey. `npm run check` lists those, because one that comes up often should become a phrase.
 - **Colours say what phrases mean.** Phrases that mean nearly the same have nearly the same `hue`, and weaker ones have less `strength`. Teal is for, red is against, yellow is for limits, blue is for how things are connected, and pale purple is for what kind of evidence something is. Place a new phrase next to its closest relatives. The view picks the lightness.
 - **What kind of evidence something is** is a judgement too: "This is a survey". So people can disagree, and evidence can be of two kinds.
+- **Evidence can show itself.** Its `visual` names a file in `src/visuals/`, and that code draws a square inside the card. "Visuals" below says how to add one. The text still says what the picture shows, so that people can link to it and judge it.
 - **Records never change.** An edit adds the next `version` under the same `id`. Relationships and assertions follow the latest version, but an evaluation only counts for the `targetVersion` it judged.
 - Every record also has an `id` (a UUIDv7, without meaning), an `author` and a `created` date.
 
@@ -39,7 +40,7 @@ What a card is shows in its shape, not only its colour:
 
 - The question in the middle is large and solid. Other questions are small outlined pills with dashed links.
 - Beliefs are filled, rounded and bold. Those linked to the question in the middle have a heavier link to it.
-- Evidence is a plain slip with square corners, a bar on its left and its source underneath.
+- Evidence is a plain slip with square corners, a bar on its left and its source underneath. If it has a visual, that runs in a square on top, and nobody has to open or start anything.
 
 To look around:
 
@@ -61,13 +62,27 @@ To look around:
 | `src/unfold.ts` | Finds room for unfolded cards without moving the others |
 | `src/GraphView.tsx` | Draws the graph with React Flow, and keeps track of what is open and unfolded |
 | `src/Card.tsx` | What cards and links look like, closed and open |
+| `src/Visual.tsx` | The square in a card that a visual runs in |
+| `src/visuals/` | The visuals, one `.tsx` file each, and what they share |
 | `src/tint.ts` | Turns the phrases' colours into CSS |
 | `data/phrases.jsonl` | The phrases, one per line |
 | `data/seed.jsonl` | Example records on several topics, one per line |
+| `data/temperature.json` | The temperature record that two visuals draw |
 
 The app only talks to the `Store` interface, and only ever asks about one record's surroundings. A server with a database can replace `MemoryStore` without changes to the view.
 
 ELK's radial algorithm needs a tree, but evidence often speaks to several beliefs. Each card therefore gets one parent that decides its place, while all of its links are drawn. ELK ignores the links outside that tree, so `src/layout.ts` tries many orders and parents, has ELK place the best few, and keeps the one that is easiest to read. ELK's radial algorithm doesn't route links either, so `src/route.ts` gives each a curve that avoids cards first and other links second. Some crossings can't be avoided. The same records always give the same picture.
+
+## Visuals
+
+A visual is a React component that fills a square. To add one, put `src/visuals/my-visual.tsx` there with the component as its default export, and write `"visual": "my-visual"` in a piece of evidence. Nothing else needs to know about it.
+
+- It makes its point without being touched. Pointing at it or clicking it may add something, but nothing may depend on that.
+- It is told whether it's `playing`, which is false while it's out of view and for people who asked for less motion. It has to make sense while still.
+- It draws real data from the evidence's source. What the card says about the data has a test in `tools/visuals.test.ts`, so that newer data can't quietly make it wrong.
+- The code is part of this site and reviewed like the rest of it. Records only hold its name.
+
+The warming stripes and the climate spiral are Ed Hawkins' ideas. Both draw HadCRUT5, the temperature record of the Met Office (© British Crown Copyright, under the [Open Government Licence](http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)). `node tools/fetch-temperature.ts 5.2.0.0` fetches it again, or another version. The stripes leave out the current year until it is over, and the spiral goes up to the latest month.
 
 ## Quotes
 

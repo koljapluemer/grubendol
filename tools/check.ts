@@ -9,6 +9,9 @@ const problems = problemsIn(entries)
 // texts/index.json says which file holds the text behind which link.
 const texts: Record<string, string> = existsSync('texts/index.json') ? JSON.parse(readFileSync('texts/index.json', 'utf8')) : {}
 const plain = (s: string) => s.normalize('NFKC').replace(/[­​]/g, '').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').toLowerCase()
+for (const e of entries) {
+  if (e.type === 'evidence' && e.visual && !existsSync(`src/visuals/${e.visual}.tsx`)) problems.push(`evidence ${e.id}: there is no src/visuals/${e.visual}.tsx`)
+}
 let compared = 0
 const missing = new Set<string>()
 for (const e of entries) {

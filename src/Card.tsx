@@ -7,6 +7,7 @@ import type { Verdicts } from './store.ts'
 import type { Route } from './route.ts'
 import type { Side } from './unfold.ts'
 import { useTint } from './tint.ts'
+import { Visual } from './Visual.tsx'
 
 type Judged = { assertions: Assertion[]; open: boolean }
 /** How many cards linked to this one aren't shown, and whether some are only shown because it was unfolded. */
@@ -20,6 +21,7 @@ export const GraphContext = createContext<Graph>({ hover() {}, toggle() {}, unfo
 export function Card({ data: { record, middle, assertions, open, stub, height } }: NodeProps<CardNode>) {
   const source = record.type === 'evidence' ? record.source : undefined
   return <article className={`card ${record.type} ${middle ? 'middle' : ''}`}>
+    {record.type === 'evidence' && record.visual && <Visual name={record.visual} />}
     {/* Other questions move to the middle instead of opening. */}
     {record.type === 'question' && !middle ? <button>{record.text}</button> : <><Toggle id={record.id} open={open} /><p className="text">{record.text}</p></>}
     {source && <p className="quiet">{open && source.url

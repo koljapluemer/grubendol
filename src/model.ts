@@ -13,7 +13,8 @@ type Base = {
 
 export type Question = Base & { type: 'question'; text: string }
 export type Belief = Base & { type: 'belief'; text: string }
-export type Evidence = Base & { type: 'evidence'; text: string; source: { title: string; url?: string }; quote?: string }
+/** `visual` names a file in src/visuals/, which draws what the source shows. */
+export type Evidence = Base & { type: 'evidence'; text: string; source: { title: string; url?: string }; quote?: string; visual?: string }
 /** A judgement of exactly one other record, worded so that it could be made about any topic. Best taken from the phrases. */
 export type Assertion = Base & { type: 'assertion'; text: string; target: string }
 /** Reads as a sentence: from, label, to. The label is for people, and best taken from the phrases. No code may depend on its wording.
@@ -42,7 +43,7 @@ export type Entry = Primitive | Relationship | Evaluation | Phrase
 const FIELDS: Record<Entry['type'], { required: string[]; optional?: string[] }> = {
   question: { required: ['text'] },
   belief: { required: ['text'] },
-  evidence: { required: ['text', 'source'], optional: ['quote'] },
+  evidence: { required: ['text', 'source'], optional: ['quote', 'visual'] },
   assertion: { required: ['text', 'target'] },
   relationship: { required: ['from', 'to', 'label'] },
   evaluation: { required: ['target', 'targetVersion', 'agrees'] },
@@ -86,6 +87,7 @@ export function problemsIn(entries: Entry[]): string[] {
     if (e.type === 'evidence') {
       if (!e.source?.title) say('the source needs a title')
       if (e.source?.url !== undefined && !/^https?:\/\//.test(e.source.url)) say('the source\'s url must start with http:// or https://')
+      if (e.visual !== undefined && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.visual)) say('the visual must be a name in lower case with hyphens')
     }
     // A reason for an assertion or a link would only show once that is opened. README.md says what to write instead.
     if (e.type === 'assertion' && !TARGETS.includes(typeOf(e.target)!)) say(`can't be about ${typeOf(e.target) ?? 'something missing'}`)
