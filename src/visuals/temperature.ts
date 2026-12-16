@@ -13,10 +13,10 @@ export const sinceEarly = monthly.map((value, i) => value - early[i % 12])
 
 /** Ed Hawkins' choice for the stripes: blue is below the average of 1961 to 2010 and red is above. The colours are from ColorBrewer. */
 const usual = annualMean(1961, 2010)
-const COLORS = ['#08306b', '#08519c', '#2171b5', '#4292c6', '#6baed6', '#9ecae1', '#c6dbef', '#deebf7',
+export const COLORS = ['#08306b', '#08519c', '#2171b5', '#4292c6', '#6baed6', '#9ecae1', '#c6dbef', '#deebf7',
   '#fee0d2', '#fcbba1', '#fc9272', '#fb6a4a', '#ef3b2c', '#cb181d', '#a50f15', '#67000d']
 /** As far as the most unusual year, in both directions, so that neither side looks stronger than it is. */
-const reach = Math.max(...annual.map((value) => Math.abs(value - usual)))
+export const reach = Math.max(...annual.map((value) => Math.abs(value - usual)))
 /** Leaving out the darkest colours at both ends keeps thin lines visible on the dark square. */
 export const colorOf = (value: number, leaveOut = 0) => {
   const at = Math.floor(((value - usual) / reach + 1) / 2 * COLORS.length)
@@ -24,4 +24,4 @@ export const colorOf = (value: number, leaveOut = 0) => {
 }
 export const fromUsual = (value: number) => value - usual
 /** With a real minus sign, and always with a sign. */
-export const signed = (value: number) => `${value < 0 ? '−' : '+'}${Math.abs(value).toFixed(2)} °C`
+export const signed = (value: number, digits = 2) => `${value < 0 ? '−' : '+'}${Math.abs(value).toFixed(digits)} °C`

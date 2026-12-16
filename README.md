@@ -26,7 +26,7 @@ A graph of what people know, believe and dispute, for any topic. It should stay 
 - **Use a phrase if one fits.** Only the same wording can be counted and compared across topics. Any other wording is allowed, and is drawn in grey. `npm run check` lists those, because one that comes up often should become a phrase.
 - **Colours say what phrases mean.** Phrases that mean nearly the same have nearly the same `hue`, and weaker ones have less `strength`. Teal is for, red is against, yellow is for limits, blue is for how things are connected, and pale purple is for what kind of evidence something is. Place a new phrase next to its closest relatives. The view picks the lightness.
 - **What kind of evidence something is** is a judgement too: "This is a survey". So people can disagree, and evidence can be of two kinds.
-- **Evidence can show itself.** Its `visual` names a file in `src/visuals/`, and that code draws a square inside the card. "Visuals" below says how to add one. The text still says what the picture shows, so that people can link to it and judge it.
+- **Evidence can show itself.** Its `visual` names a file in `src/visuals/`, and that code draws a square inside the card. "Visuals" below says how to add one. The picture stands for itself, so the text is only its title: "Global average temperature, year by year". What to conclude from it belongs in its links, and a particular fact in it is a belief of its own, so that people can dispute either.
 - **Records never change.** An edit adds the next `version` under the same `id`. Relationships and assertions follow the latest version, but an evaluation only counts for the `targetVersion` it judged.
 - Every record also has an `id` (a UUIDv7, without meaning), an `author` and a `created` date.
 
@@ -79,7 +79,8 @@ A visual is a React component that fills a square. To add one, put `src/visuals/
 
 - It makes its point without being touched. Pointing at it or clicking it may add something, but nothing may depend on that.
 - If it's animated, it exports its `duration` in milliseconds and passes `animate` a function that draws how far it is, from 0 to 1. The square keeps the time and adds the buttons to pause, play and restart. It plays again and again, stops while out of view, and shows the finished picture to people who asked for less motion until they press play.
-- It draws real data from the evidence's source. What the card says about the data has a test in `tools/visuals.test.ts`, so that newer data can't quietly make it wrong.
+- It explains its own axes, units and colours, but not what to conclude.
+- It draws real data from the evidence's source. If a belief states a fact that nobody but us read off that data, `tools/visuals.test.ts` tests it, so that newer data can't quietly make it wrong.
 - The code is part of this site and reviewed like the rest of it. Records only hold its name.
 
 The warming stripes and the climate spiral are Ed Hawkins' ideas. Both draw HadCRUT5, the temperature record of the Met Office (© British Crown Copyright, under the [Open Government Licence](http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)). `node tools/fetch-temperature.ts 5.2.0.0` fetches it again, or another version. The stripes leave out the current year until it is over, and the spiral goes up to the latest month.

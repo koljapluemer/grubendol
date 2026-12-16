@@ -100,11 +100,12 @@ a svg { vertical-align: -1px; }
 .card .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
 
 /* A picture with the evidence as its caption. It is dark on any page, because the palest colours would vanish on white. */
-.card:has(.visual) { width: 380px; font-size: 15px; }
+.card:has(.visual) { width: 380px; }
+.card:has(.visual) > .text { font-size: 13px; }
 .visual { position: relative; aspect-ratio: 1; margin: -9px -12px 10px; background: #17181a; overflow: hidden; }
 .visual > svg { display: block; width: 100%; height: 100%; fill: none; }
 .visual text { font-size: 3.6px; font-weight: 600; fill: #e9e9e6; }
-.visual .aside { font-weight: 400; fill: #a0a4aa; }
+.visual .aside, .visual .aside text { font-weight: 400; fill: #a0a4aa; }
 .visual .large { font-size: 9px; font-variant-numeric: tabular-nums; }
 .visual .scale { font-size: 3.2px; paint-order: stroke; stroke: #17181a; stroke-width: 1.2px; }
 .visual .ring { stroke: #5d6168; stroke-width: .3; }
