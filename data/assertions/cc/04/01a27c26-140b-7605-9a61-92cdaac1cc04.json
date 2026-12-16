@@ -1,0 +1,5 @@
+{
+  "type": "assertion",
+  "id": "01a27c26-140b-7605-9a61-92cdaac1cc04",
+  "text": "~ the resistivity of an LK-99 sample reads as zero, within noise, below the jump [[lee-2023-levitation]]"
+}
