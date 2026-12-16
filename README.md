@@ -78,7 +78,7 @@ ELK's radial algorithm needs a tree, but evidence often speaks to several belief
 A visual is a React component that fills a square. To add one, put `src/visuals/my-visual.tsx` there with the component as its default export, and write `"visual": "my-visual"` in a piece of evidence. Nothing else needs to know about it.
 
 - It makes its point without being touched. Pointing at it or clicking it may add something, but nothing may depend on that.
-- It is told whether it's `playing`, which is false while it's out of view and for people who asked for less motion. It has to make sense while still.
+- If it's animated, it exports its `duration` in milliseconds and passes `animate` a function that draws how far it is, from 0 to 1. The square keeps the time and adds the buttons to pause, play and restart. It plays again and again, stops while out of view, and shows the finished picture to people who asked for less motion until they press play.
 - It draws real data from the evidence's source. What the card says about the data has a test in `tools/visuals.test.ts`, so that newer data can't quietly make it wrong.
 - The code is part of this site and reviewed like the rest of it. Records only hold its name.
 
