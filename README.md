@@ -55,7 +55,7 @@ To look around:
 | `src/Panel.tsx` | Shows one record in full |
 | `src/tint.ts` | Turns the phrases' colours into CSS |
 | `data/phrases.jsonl` | The phrases, one per line |
-| `data/seed.jsonl` | Example records on three unrelated topics, one per line |
+| `data/seed.jsonl` | Example records on several topics, one per line |
 
 The app only talks to the `Store` interface, and only ever asks about one record's surroundings. A server with a database can replace `MemoryStore` without changes to the view.
 
