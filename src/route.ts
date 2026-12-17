@@ -97,30 +97,23 @@ function drawn(bow: Bow): Curve {
   return { start, control: bow.control, end, points, bounds: { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y }, length: Math.hypot(end.x - start.x, end.y - start.y) }
 }
 
-/** How much two curves get in each other's way. Running alongside each other is worse than crossing. */
-function clash(a: Curve, b: Curve, joined: boolean) {
-  if (!overlap(a.bounds, b.bounds, CLOSE)) return 0
+/** How often two curves cross. */
+function crossings(a: Curve, b: Curve) {
+  if (!overlap(a.bounds, b.bounds, 0)) return 0
   let cost = 0
   for (let i = 1; i <= STEPS; i++) {
     const p = a.points[i - 1], q = a.points[i]
-    const left = Math.min(p.x, q.x) - CLOSE, right = Math.max(p.x, q.x) + CLOSE, top = Math.min(p.y, q.y) - CLOSE, bottom = Math.max(p.y, q.y) + CLOSE
+    const left = Math.min(p.x, q.x), right = Math.max(p.x, q.x), top = Math.min(p.y, q.y), bottom = Math.max(p.y, q.y)
     const o = b.bounds
     if (o.x > right || o.x + o.width < left || o.y > bottom || o.y + o.height < top) continue
     for (let j = 1; j <= STEPS; j++) {
       const r = b.points[j - 1], s = b.points[j]
       if ((r.x > right && s.x > right) || (r.x < left && s.x < left) || (r.y > bottom && s.y > bottom) || (r.y < top && s.y < top)) continue
       if (cross(p, q, r, s)) cost += 1
-      const [dx, dy, ex, ey] = [q.x - p.x, q.y - p.y, s.x - r.x, s.y - r.y]
-      const [pq, rs] = [Math.hypot(dx, dy), Math.hypot(ex, ey)]
-      const m = mix(p, q, 0.5)
-      const along = ((m.x - r.x) * ex + (m.y - r.y) * ey) / (rs * rs)
-      // Links to the same card have to come together somewhere.
-      if (along >= 0 && along < 1 && Math.abs(side(r, s, m)) / rs < CLOSE && Math.abs(dx * ex + dy * ey) > 0.95 * pq * rs) cost += joined ? 0.3 : 0.6
     }
   }
   return cost
 }
-const CLOSE = 12
 
 /**
  * Bends every link so that it avoids cards and other links as well as it can, and finds room for its label.
@@ -137,17 +130,16 @@ export function route(boxes: Map<string, Box>, lines: Line[], settled = new Map<
     }
     return { c, cost }
   }))
-  const joined = (l: Line, m: Line) => l.from === m.from || l.from === m.to || l.to === m.from || l.to === m.to
   const chosen = options.map((o) => o.reduce((a, b) => (b.cost < a.cost ? b : a)))
   // Each link in turn takes the best bend given all others, until that changes nothing.
-  for (let pass = 0, changed = true; changed && pass < 4; pass++) {
+  for (let pass = 0, changed = true; changed && pass < 2; pass++) {
     changed = false
     lines.forEach((l, i) => {
       let [best, least] = [chosen[i], Infinity]
       for (const option of options[i]) {
         let total = option.cost
         for (let j = 0; j < lines.length && total < least; j++) {
-          if (j !== i) total += clash(option.c, chosen[j].c, joined(l, lines[j]))
+          if (j !== i) total += crossings(option.c, chosen[j].c)
         }
         if (total < least) [best, least] = [option, total]
       }
@@ -158,7 +150,7 @@ export function route(boxes: Map<string, Box>, lines: Line[], settled = new Map<
   let sum = 0
   chosen.forEach(({ c, cost }, i) => {
     sum += cost
-    for (let j = 0; j < i; j++) sum += clash(c, chosen[j].c, joined(lines[i], lines[j]))
+    for (let j = 0; j < i; j++) sum += crossings(c, chosen[j].c)
   })
 
   // Short links have the least room for a label, so they choose first.

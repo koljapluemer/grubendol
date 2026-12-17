@@ -22,7 +22,14 @@ const labelsIn = ({ routes, lines }: Layout) => [...routes].map(([id, r]) => box
 
 const covers = (box: Box, taken: Box[]) => taken.some((b) => overlap(b, box, 2))
 
-/** The side where a stub covers the least, and if possible points away from the middle. */
+/** The side that points away from the middle, where the rings leave room for a stub. */
+const outward = (card: Box, middle: Point): Side => {
+  const { x, y } = centerOf(card)
+  if (Math.abs(x - middle.x) >= Math.abs(y - middle.y)) return x < middle.x ? 'left' : 'right'
+  return y < middle.y ? 'top' : 'bottom'
+}
+
+/** The side where the stub of an unfolded card covers the least, as that card may sit in any gap. */
 function sideFor(card: Box, taken: Box[], routes: Route[], middle: Point): Side {
   const cost = (side: Side) => {
     const box = stubBox(card, side), at = centerOf(box)
@@ -34,15 +41,7 @@ function sideFor(card: Box, taken: Box[], routes: Route[], middle: Point): Side 
 }
 
 /** Where the stubs of these cards go. */
-export function stubSides(layout: Layout, ids: string[], middle: Point): Map<string, Side> {
-  const taken = [...layout.boxes.values(), ...labelsIn(layout)]
-  return new Map(ids.map((id) => {
-    const card = layout.boxes.get(id)!
-    const side = sideFor(card, taken, [...layout.routes.values()], middle)
-    taken.push(stubBox(card, side))
-    return [id, side]
-  }))
-}
+export const stubSides = ({ boxes }: Layout, ids: string[], middle: Point) => new Map(ids.map((id) => [id, outward(boxes.get(id)!, middle)]))
 
 const ANGLES = 24
 const STEP = 40
