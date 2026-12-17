@@ -125,6 +125,7 @@ a svg { vertical-align: -1px; }
 .details ul { display: grid; gap: 6px; margin: 8px 0; }
 .details li { padding-left: 8px; border-left: 4px solid var(--line); border-radius: 2px; }
 .details .quiet { display: block; font-size: 12px; }
+.details .quiet + .quiet { margin-top: 6px; }
 .card.middle .details, .card.middle .details .quiet { color: inherit; }
 blockquote { margin: 0; padding-left: 8px; border-left: 2px solid var(--line); font-style: italic; }
 

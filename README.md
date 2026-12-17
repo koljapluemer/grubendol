@@ -17,8 +17,9 @@ A graph of what people know, believe and dispute, for any topic. It should stay 
 | `evidence` | What a source says or shows, with the `source` and, if possible, a `quote` |
 | `assertion` | A judgement of one `target`: a question, belief, piece of evidence or relationship, never another assertion. "I trust this evidence" |
 | `relationship` | Leads `from` a question, belief or piece of evidence `to` another, with a `label`. Never to a relationship or assertion |
-| `evaluation` | One person's verdict on an assertion or relationship: `agrees`, or not |
+| `evaluation` | One person's verdict on somebody else's assertion or relationship: `agrees`, or not |
 | `phrase` | A standard wording for assertions or labels, with the types of record it suits and a `color` |
+| `contribution` | Records that were added together: the `author`'s GitHub login in lower case, and the `context` |
 
 - **Belief or assertion?** Questions, beliefs and evidence are about the world. Assertions are about the records. If you could say it about a record on a completely different topic, it's an assertion. If not, it's a belief or evidence, however much it sounds like a comment.
 - **Every question, belief and piece of evidence stands on its own.** There are no topics or folders, so nothing else gives it context. Write "cows fed Bovaer", not "the cows in this trial".
@@ -34,7 +35,10 @@ A graph of what people know, believe and dispute, for any topic. It should stay 
 - **Evidence can show itself.** Its `visual` names a file in `src/visuals/`, and that code draws a square inside the card. "Visuals" below says how to add one. The picture stands for itself, so the text is only its title: "Global average temperature, year by year". What to conclude from it belongs in its links, and a particular fact in it is a belief of its own, so that people can dispute either.
 - **Records never change.** An edit adds the next `version` under the same `id`. Relationships and assertions follow the latest version, but an evaluation only counts for the `targetVersion` it judged.
 - **Nothing is deleted.** Mark what shouldn't be relied on with an assertion: "The source has been retracted" if its publisher withdrew it, "This was recorded by mistake" if the mistake is ours.
-- Every record also has an `id` (a UUIDv7, without meaning), an `author` and a `created` date.
+- **A contribution says who answers for records, and how they came about.** The `context` is a sentence or two in the author's own words: what they were after, how they went about it, and which model helped, if any. "Branching search from my thesis question, with Opus 5.5" or "Robustness probe on a topic with much math". No code may depend on its wording. It's neither a topic, as records still stand on their own, nor a search log.
+- **The author is the person behind the account, not the model they used.** So two models run by one person are one voice. Who worked on a record isn't stored with it, but follows from the contributions its versions belong to.
+- **Writing something already says that you agree with it**, so don't evaluate your own assertions and links, and agreeing with them isn't counted. If you change your mind, evaluate them with `agrees: false`.
+- Every record also has an `id` (a UUIDv7, without meaning), a `created` date and, unless it is one, the id of the `contribution` it came with.
 
 ### Left out on purpose
 
@@ -58,7 +62,7 @@ To look around:
 
 - Each dot on a card or on a link's label is an assertion about it, in that assertion's colour. Hover over the dots to read them.
 - Click `+3` to unfold those cards, eight at a time, and the minus to fold them again with everything unfolded from them. They have dashed outlines, because they aren't part of what the question is about. No other card moves.
-- Click the arrow in a card's corner, or a link's label, to open it in place, and again to close it. Open ones add only what the graph doesn't show: the quote, a link to the source, the assertions in words, how many people agree, and the author. Several can be open at once. If the text is too small to read, the view zooms in, and back out once all are closed.
+- Click the arrow in a card's corner, or a link's label, to open it in place, and again to close it. Open ones add only what the graph doesn't show: the quote, a link to the source, the assertions in words, how many people agree, and who added it in what context. Several can be open at once. If the text is too small to read, the view zooms in, and back out once all are closed.
 - Escape, or a click on the background, closes all that are open.
 - Click a connected question to move it to the middle.
 
@@ -77,6 +81,7 @@ To look around:
 | `src/Visual.tsx` | The square in a card that a visual runs in |
 | `src/visuals/` | The visuals, one `.tsx` file each, and what they share |
 | `src/tint.ts` | Turns the phrases' colours into CSS |
+| `data/contributions.jsonl` | Who added the records below, and in what context |
 | `data/phrases.jsonl` | The phrases, one per line |
 | `data/seed.jsonl` | Example records on several topics, one per line |
 | `data/temperature.json` | The temperature record that two visuals draw |

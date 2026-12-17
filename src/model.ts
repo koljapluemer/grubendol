@@ -1,15 +1,18 @@
 // The records everything is made of. README.md explains them in words.
 // Records never change: an edit adds the next version under the same id.
 
-type Base = {
+type Identified = {
   /** Globally unique and without meaning (UUIDv7). */
   id: string
   version: number
-  /** "person/<name>" or "agent/<name>". */
-  author: string
   /** ISO 8601. */
   created: string
 }
+/** Records that were added together, by whom and how that came about. `author` is a GitHub login in lower case.
+ * `context` is for people, and no code may depend on its wording. */
+export type Contribution = Identified & { type: 'contribution'; author: string; context: string }
+/** `contribution` is the id of the one that this version came with. So who worked on a record follows from its versions. */
+type Base = Identified & { contribution: string }
 
 export type Question = Base & { type: 'question'; text: string }
 /** The text starts with "~ ", which marks it as something somebody could say, not necessarily a fact. */
@@ -39,7 +42,7 @@ export type Target = Card['type'] | 'relationship'
 /** What is drawn as a card. */
 export type Card = Question | Belief | Evidence
 export type Primitive = Card | Assertion
-export type Entry = Primitive | Relationship | Evaluation | Phrase
+export type Entry = Primitive | Relationship | Evaluation | Phrase | Contribution
 
 const FIELDS: Record<Entry['type'], { required: string[]; optional?: string[] }> = {
   question: { required: ['text'] },
@@ -49,10 +52,13 @@ const FIELDS: Record<Entry['type'], { required: string[]; optional?: string[] }>
   relationship: { required: ['from', 'to', 'label'] },
   evaluation: { required: ['target', 'targetVersion', 'agrees'] },
   phrase: { required: ['use', 'text', 'color'], optional: ['about', 'from', 'to'] },
+  contribution: { required: ['author', 'context'] },
 }
-const BASE = ['type', 'id', 'version', 'author', 'created']
+const BASE = ['type', 'id', 'version', 'created']
 const CARDS = ['question', 'belief', 'evidence']
 const TARGETS = [...CARDS, 'relationship']
+/** In lower case, because GitHub treats "Ada" and "ada" as the same account. */
+const LOGIN = /^[a-z0-9][a-z0-9-]{0,38}$/
 const UUID_V7 = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 
 /** What a phrase is found by. */
@@ -80,9 +86,14 @@ export function problemsIn(entries: Entry[]): string[] {
     const fields = FIELDS[e.type]
     if (!fields) { say('unknown type'); continue }
     const has = e as unknown as Record<string, unknown>
-    for (const f of [...BASE, ...fields.required]) if (has[f] === undefined || has[f] === '') say(`needs "${f}"`)
-    for (const f of Object.keys(e)) if (![...BASE, ...fields.required, ...(fields.optional ?? [])].includes(f)) say(`unknown field "${f}"`)
+    const required = [...BASE, ...(e.type === 'contribution' ? [] : ['contribution']), ...fields.required]
+    for (const f of required) if (has[f] === undefined || has[f] === '') say(`needs "${f}"`)
+    for (const f of Object.keys(e)) if (![...required, ...(fields.optional ?? [])].includes(f)) say(`unknown field "${f}"`)
     if (Number.isNaN(Date.parse(e.created))) say('"created" must be a date')
+    if (e.type === 'contribution') {
+      if (e.author && !LOGIN.test(e.author)) say('the author must be a GitHub login in lower case')
+      if (versions.get(e.id)!.some((v) => v.type === 'contribution' && v.author !== e.author)) say('an edit can\'t change the author')
+    } else if (e.contribution && typeOf(e.contribution) !== 'contribution') say('"contribution" must be the id of a contribution')
 
     if (e.type === 'question' && !e.text?.endsWith('?')) say('must end with a question mark')
     if (e.type === 'belief' && !/^~ \S/.test(e.text ?? '')) say('must start with "~ "')

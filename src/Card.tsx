@@ -2,7 +2,7 @@
 import { createContext, useContext, type CSSProperties, type ReactNode } from 'react'
 import { ChevronDown, ChevronUp, ExternalLink, Minus, Plus } from 'lucide-react'
 import { BaseEdge, EdgeLabelRenderer, Handle, Position, type Edge, type EdgeProps, type Node, type NodeProps } from '@xyflow/react'
-import type { Assertion, Card as Record, Relationship } from './model.ts'
+import type { Assertion, Card as Record, Contribution, Relationship } from './model.ts'
 import type { Verdicts } from './store.ts'
 import type { Route } from './route.ts'
 import type { Side } from './unfold.ts'
@@ -15,8 +15,8 @@ export type Stub = { side: Side; more: number; unfolded: boolean }
 export type CardNode = Node<Judged & { record: Record; middle: boolean; height?: number; stub?: Stub }, 'card'>
 export type LinkEdge = Edge<Judged & { record: Relationship; tint?: string; route?: Route; look: string }, 'link'>
 
-type Graph = { hover: (id?: string) => void; toggle: (id: string) => void; unfold: (id: string) => void; fold: (id: string) => void; verdicts: Map<string, Verdicts> }
-export const GraphContext = createContext<Graph>({ hover() {}, toggle() {}, unfold() {}, fold() {}, verdicts: new Map() })
+type Graph = { hover: (id?: string) => void; toggle: (id: string) => void; unfold: (id: string) => void; fold: (id: string) => void; verdicts: Map<string, Verdicts>; contributions: Map<string, Contribution[]> }
+export const GraphContext = createContext<Graph>({ hover() {}, toggle() {}, unfold() {}, fold() {}, verdicts: new Map(), contributions: new Map() })
 
 export function Card({ data: { record, middle, assertions, open, stub, height } }: NodeProps<CardNode>) {
   const source = record.type === 'evidence' ? record.source : undefined
@@ -63,7 +63,8 @@ function Dots({ assertions }: { assertions: Assertion[] }) {
 /** What only shows once a card or label is open. The assertions take the place of their dots. */
 function Details({ record, assertions }: { record: Record | Relationship; assertions: Assertion[] }) {
   const tint = useTint()
-  const { verdicts } = useContext(GraphContext)
+  const { verdicts, contributions } = useContext(GraphContext)
+  const own = contributions.get(record.id) ?? []
   const count = (id: string) => {
     const v = verdicts.get(id)
     return v && <span className="quiet">{v.agree} agree, {v.disagree} disagree</span>
@@ -73,10 +74,18 @@ function Details({ record, assertions }: { record: Record | Relationship; assert
     {record.type === 'evidence' && record.quote && <blockquote>{record.quote}</blockquote>}
     {count(record.id)}
     {assertions.length > 0 && <ul aria-label="Assertions">
-      {assertions.map((a) => <li key={a.id} style={{ borderColor: tint('assertion', a.text) }}>{a.text} {count(a.id)}</li>)}
+      {assertions.map((a) => <li key={a.id} style={{ borderColor: tint('assertion', a.text) }}>{a.text} {count(a.id)}
+        {/* Most come with what they judge, and then the line below speaks for both. */}
+        <Contributions of={(contributions.get(a.id) ?? []).filter((c) => !own.includes(c))} /></li>)}
     </ul>}
-    <p className="quiet">By {record.author.replace(/^\w+\//, '')}, {record.created.slice(0, 10)}{record.version > 1 && `, version ${record.version}`}</p>
+    <Contributions of={own} />
+    {record.version > 1 && <span className="quiet">Version {record.version}</span>}
   </div>
+}
+
+/** Who added something, when, and what they were after. */
+function Contributions({ of }: { of: Contribution[] }) {
+  return of.map((c) => <span key={c.id} className="quiet"><a href={`https://github.com/${c.author}`} target="_blank" rel="noreferrer">{c.author}</a>, {c.created.slice(0, 10)}: {c.context}</span>)
 }
 
 /** A link's label is a badge on top of all links, so that it's clear which one it belongs to. */

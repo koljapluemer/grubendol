@@ -4,7 +4,7 @@ import { broadQuestions } from '../src/entry.ts'
 import type { Question, Relationship } from '../src/model.ts'
 
 const id = (n: number) => `00000000-0000-7000-8000-${String(n).padStart(12, '0')}`
-const base = (n: number) => ({ id: id(n), version: 1, author: 'person/ada', created: '2026-01-01' })
+const base = (n: number) => ({ id: id(n), version: 1, contribution: id(0), created: '2026-01-01' })
 const question = (n: number): Question => ({ type: 'question', text: `Question ${n}?`, ...base(n) })
 let next = 1000
 const link = (from: number, to: number, label = 'any wording'): Relationship =>

@@ -154,6 +154,7 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
       nodes: [...new Map([...k.nodes, ...found.nodes].map((n) => [n.id, n])).values()],
       relationships: [...new Map([...k.relationships, ...found.relationships].map((r) => [r.id, r])).values()],
       assertions: merged(k.assertions, found.assertions), verdicts: merged(k.verdicts, found.verdicts),
+      contributions: merged(k.contributions, found.contributions),
     }))
     // Whichever stub showed a card first keeps it, should two be clicked at once.
     setVisitors((v) => new Map([...v, ...found.nodes.filter((n) => !v.has(n.id)).map((n): [string, string] => [n.id, id])]))
@@ -234,7 +235,7 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
       markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18, color },
     }
   })
-  return <GraphContext.Provider value={{ hover, toggle, unfold, fold, verdicts: known.verdicts }}><ReactFlow<CardNode, LinkEdge>
+  return <GraphContext.Provider value={{ hover, toggle, unfold, fold, verdicts: known.verdicts, contributions: known.contributions }}><ReactFlow<CardNode, LinkEdge>
     ref={view} className={shown ? '' : 'measuring'} inert={!shown} nodes={cards} edges={edges}
     nodeTypes={nodeTypes} edgeTypes={edgeTypes} onNodesChange={onNodesChange}
     onNodeClick={(_, n) => { if (n.data.record.type === 'question' && n.id !== middle) onMove(n.id) }}

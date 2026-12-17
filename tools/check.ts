@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { parseEntries, phraseKey, problemsIn } from '../src/model.ts'
 import { MemoryStore } from '../src/store.ts'
 
-const entries = ['data/phrases.jsonl', 'data/seed.jsonl'].flatMap((f) => parseEntries(readFileSync(f, 'utf8')))
+const entries = ['data/contributions.jsonl', 'data/phrases.jsonl', 'data/seed.jsonl'].flatMap((f) => parseEntries(readFileSync(f, 'utf8')))
 const problems = problemsIn(entries)
 
 // texts/index.json says which file holds the text behind which link.

@@ -1,7 +1,7 @@
 // What the app may ask for. Every answer is about one record's surroundings, so a database can
 // give it from a few index lookups, however many records there are in total.
 import { broadQuestions, type EntryPoint } from './entry.ts'
-import { phraseKey, type Assertion, type Card, type Entry, type Evaluation, type Phrase, type Question, type Relationship } from './model.ts'
+import { phraseKey, type Assertion, type Card, type Contribution, type Entry, type Evaluation, type Phrase, type Question, type Relationship } from './model.ts'
 
 export type Verdicts = { agree: number; disagree: number }
 
@@ -11,8 +11,10 @@ export type Surroundings = {
   relationships: Relationship[]
   /** The assertions about each node or relationship. Those without any are left out. */
   assertions: Map<string, Assertion[]>
-  /** How many agree with each of those assertions and relationships. Those nobody evaluated are left out. */
+  /** How many besides the author agree with each of those assertions and relationships. Those nobody evaluated are left out. */
   verdicts: Map<string, Verdicts>
+  /** What each node, relationship and assertion came from and was edited in, oldest first. */
+  contributions: Map<string, Contribution[]>
 }
 
 /** A question, its beliefs, whatever leads to them through other beliefs, and the questions linked to all that. */
@@ -39,11 +41,16 @@ export class MemoryStore implements Store {
   private links = new Map<string, Relationship[]>()
   private about = new Map<string, Assertion[]>()
   private evaluations = new Map<string, Evaluation[]>()
+  private contributions = new Map<string, Contribution[]>()
   private phrased = new Map<string, Phrase>()
 
   constructor(entries: Entry[]) {
     for (const e of entries) if (e.version > (this.latest.get(e.id)?.version ?? 0)) this.latest.set(e.id, e)
     for (const e of entries) if (e.type === 'phrase') this.phrased.set(phraseKey(e.use, e.text), this.latest.get(e.id) as Phrase)
+    for (const e of entries.toSorted((a, b) => a.version - b.version)) if (e.type !== 'contribution') {
+      const before = this.contributions.get(e.id) ?? [], from = this.contributionOf(e)
+      if (!before.includes(from)) this.contributions.set(e.id, [...before, from])
+    }
     const add = <T>(index: Map<string, T[]>, key: string, value: T) => void (index.get(key)?.push(value) ?? index.set(key, [value]))
     for (const e of this.latest.values()) {
       if (e.type === 'relationship') { add(this.links, e.from, e); add(this.links, e.to, e) }
@@ -52,6 +59,7 @@ export class MemoryStore implements Store {
     }
   }
 
+  private contributionOf = (e: Exclude<Entry, Contribution>) => this.latest.get(e.contribution) as Contribution
   private node = (id: string) => this.latest.get(id) as Card
   private linksOf = (id: string) => this.links.get(id) ?? []
   private linkedTo = (id: string) => this.linksOf(id).map((r) => this.node(r.from === id ? r.to : r.from))
@@ -113,7 +121,8 @@ export class MemoryStore implements Store {
       if (about) { assertions.set(id, about); about.forEach(count) }
     }
     relationships.forEach(count)
-    return { nodes, relationships, assertions, verdicts }
+    const contributions = new Map([...nodes, ...relationships, ...[...assertions.values()].flat()].map(({ id }) => [id, this.contributions.get(id)!]))
+    return { nodes, relationships, assertions, verdicts, contributions }
   }
 
   async phrases() { return this.phrased }
@@ -122,8 +131,12 @@ export class MemoryStore implements Store {
     // Someone who evaluates twice has changed their mind, so only the last one counts.
     const verdicts = new Map<string, Evaluation>()
     for (const e of this.evaluations.get(record.id) ?? []) {
-      if (e.targetVersion === record.version && e.created >= (verdicts.get(e.author)?.created ?? '')) verdicts.set(e.author, e)
+      const { author } = this.contributionOf(e)
+      if (e.targetVersion === record.version && e.created >= (verdicts.get(author)?.created ?? '')) verdicts.set(author, e)
     }
+    // Writing something already says that you agree with it. But you can change your mind.
+    const { author } = this.contributionOf(record)
+    if (verdicts.get(author)?.agrees) verdicts.delete(author)
     const agree = [...verdicts.values()].filter((e) => e.agrees).length
     return { agree, disagree: verdicts.size - agree }
   }
