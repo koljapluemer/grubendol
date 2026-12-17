@@ -1,4 +1,5 @@
 // Where the cards go: the question in the middle and everything else on rings around it.
+import { addTo } from './collect.ts'
 import type { Neighbourhood } from './store.ts'
 import { boxAround, centerOf, overlap, type Box, type Point, type Size } from './geometry.ts'
 import { route, tangle, type Line, type Route } from './route.ts'
@@ -44,10 +45,7 @@ export const firstRadius = (middle: Size) => (middle.width + middle.height) / 2 
 /** The ring each card is on, and the angle it is at: each gets a slice as wide as the cards at its outer end need. */
 function slices(middle: string, tree: Tree, sizes: Map<string, Size>) {
   const children = new Map<string, string[]>()
-  for (const [id, parent] of tree) {
-    const key = parent ?? middle
-    children.get(key)?.push(id) ?? children.set(key, [id])
-  }
+  for (const [id, parent] of tree) addTo(children, parent ?? middle, id)
   const widths = new Map<string, number>()
   const widthOf = (id: string): number => {
     const { width, height } = sizes.get(id)!

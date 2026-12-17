@@ -1,7 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { hiddenWith, phraseKey, problemsIn, type Entry } from '../src/model.ts'
+import { hiddenWith, latestOf, phraseKey, type Entry } from '../src/model.ts'
 import { MemoryStore } from '../src/store.ts'
+import { problemsIn } from '../src/validate.ts'
 
 const id = (n: number) => `00000000-0000-7000-8000-${String(n).padStart(12, '0')}`
 const make = (type: Entry['type'], n: number, fields: object, base: object = {}) =>
@@ -155,8 +156,7 @@ test('a version without "withdrawn" brings the record back', async () => {
 })
 
 test('what a withdrawn record hides is named, with the reason', () => {
-  const latest = withdrawing().filter((e) => !(e.id === id(2) && e.version === 1) && !(e.id === id(42) && e.version === 1) && !(e.id === id(80) && e.version === 1))
-  assert.deepEqual([...hiddenWith(latest)].map(([a, b]) => [Number(a.slice(-12)), Number(b.slice(-12))]), [[20, 2], [21, 2], [26, 2], [40, 21]])
+  assert.deepEqual([...hiddenWith(latestOf(withdrawing()))].map(([a, b]) => [Number(a.slice(-12)), Number(b.slice(-12))]), [[20, 2], [21, 2], [26, 2], [40, 21]])
 })
 
 test('a withdrawn phrase is no longer offered, under any of its wordings', async () => {
