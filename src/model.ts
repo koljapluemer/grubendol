@@ -13,17 +13,23 @@ type Identified = {
 export type Contribution = Identified & { type: 'contribution'; author: string; context: string }
 /** `contribution` is the id of the one that this version came with. So who worked on a record follows from its versions. */
 type Base = Identified & { contribution: string }
+/**
+ * A record that doesn't belong in the graph at all, and that no next version could fix, is withdrawn by a version that repeats it
+ * with `withdrawn: true`. A version without it brings it back. `sameAs` names the record it duplicates, which stays.
+ * A false belief or weak evidence isn't withdrawn, but judged and argued against.
+ */
+type Withdrawable = { withdrawn?: true; sameAs?: string }
 
-export type Question = Base & { type: 'question'; text: string }
+export type Question = Base & Withdrawable & { type: 'question'; text: string }
 /** The text starts with "~ ", which marks it as something somebody could say, not necessarily a fact. */
-export type Belief = Base & { type: 'belief'; text: string }
+export type Belief = Base & Withdrawable & { type: 'belief'; text: string }
 /** `visual` names a file in src/visuals/, which draws what the source shows. */
-export type Evidence = Base & { type: 'evidence'; text: string; source: { title: string; url?: string }; quote?: string; visual?: string }
+export type Evidence = Base & Withdrawable & { type: 'evidence'; text: string; source: { title: string; url?: string }; quote?: string; visual?: string }
 /** A judgement of exactly one other record, worded so that it could be made about any topic. Best taken from the phrases. */
-export type Assertion = Base & { type: 'assertion'; text: string; target: string }
+export type Assertion = Base & Withdrawable & { type: 'assertion'; text: string; target: string }
 /** Reads as a sentence: from, label, to. The label is for people, and best taken from the phrases. No code may depend on its wording.
  * It only connects questions, beliefs and evidence, so that everything it says can be drawn as a card or a line. */
-export type Relationship = Base & { type: 'relationship'; from: string; to: string; label: string }
+export type Relationship = Base & Withdrawable & { type: 'relationship'; from: string; to: string; label: string }
 /** One author's verdict on one version of an assertion or relationship, so that it never carries over to a later wording. */
 export type Evaluation = Base & { type: 'evaluation'; target: string; targetVersion: number; agrees: boolean }
 
@@ -33,7 +39,7 @@ export type Evaluation = Base & { type: 'evaluation'; target: string; targetVers
  */
 export type Color = { hue: number; strength: number }
 /** A wording offered for assertions about, or for labels between, the given types of record. */
-export type Phrase = Base & { type: 'phrase'; text: string; color: Color } & (
+export type Phrase = Base & Withdrawable & { type: 'phrase'; text: string; color: Color } & (
   | { use: 'assertion'; about: Target[] }
   | { use: 'label'; from: Card['type'][]; to: Card['type'][] })
 /** What an assertion can be about. */
@@ -44,14 +50,15 @@ export type Card = Question | Belief | Evidence
 export type Primitive = Card | Assertion
 export type Entry = Primitive | Relationship | Evaluation | Phrase | Contribution
 
+const WITHDRAWABLE = ['withdrawn', 'sameAs']
 const FIELDS: Record<Entry['type'], { required: string[]; optional?: string[] }> = {
-  question: { required: ['text'] },
-  belief: { required: ['text'] },
-  evidence: { required: ['text', 'source'], optional: ['quote', 'visual'] },
-  assertion: { required: ['text', 'target'] },
-  relationship: { required: ['from', 'to', 'label'] },
+  question: { required: ['text'], optional: WITHDRAWABLE },
+  belief: { required: ['text'], optional: WITHDRAWABLE },
+  evidence: { required: ['text', 'source'], optional: ['quote', 'visual', ...WITHDRAWABLE] },
+  assertion: { required: ['text', 'target'], optional: WITHDRAWABLE },
+  relationship: { required: ['from', 'to', 'label'], optional: WITHDRAWABLE },
   evaluation: { required: ['target', 'targetVersion', 'agrees'] },
-  phrase: { required: ['use', 'text', 'color'], optional: ['about', 'from', 'to'] },
+  phrase: { required: ['use', 'text', 'color'], optional: ['about', 'from', 'to', ...WITHDRAWABLE] },
   contribution: { required: ['author', 'context'] },
 }
 const BASE = ['type', 'id', 'version', 'created']
@@ -63,6 +70,9 @@ const UUID_V7 = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f
 
 /** What a phrase is found by. */
 export const phraseKey = (use: Phrase['use'], text: string) => `${use} ${text}`
+
+/** Whether the latest version of a record withdraws it. */
+export const isWithdrawn = (e: Entry | undefined) => !!e && 'withdrawn' in e && e.withdrawn === true
 
 /** One record per line. */
 export const parseEntries = (jsonl: string) => jsonl.split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l) as Entry)
@@ -95,6 +105,13 @@ export function problemsIn(entries: Entry[]): string[] {
       if (versions.get(e.id)!.some((v) => v.type === 'contribution' && v.author !== e.author)) say('an edit can\'t change the author')
     } else if (e.contribution && typeOf(e.contribution) !== 'contribution') say('"contribution" must be the id of a contribution')
 
+    if (has.withdrawn !== undefined && has.withdrawn !== true) say('"withdrawn" can only be true, or left out')
+    if (has.withdrawn && e.version === 1) say('can\'t be withdrawn in its first version')
+    if (has.sameAs !== undefined) {
+      if (!has.withdrawn) say('only a withdrawn record can name the one it is the same as')
+      if (has.sameAs === e.id) say('can\'t be the same as itself')
+      else if (typeOf(has.sameAs as string) !== e.type) say(`can only be the same as another ${e.type}`)
+    }
     if (e.type === 'question' && !e.text?.endsWith('?')) say('must end with a question mark')
     if (e.type === 'belief' && !/^~ \S/.test(e.text ?? '')) say('must start with "~ "')
     if (e.type === 'evidence') {
@@ -121,7 +138,11 @@ export function problemsIn(entries: Entry[]): string[] {
     }
     if (e.type === 'evaluation') {
       if (!['assertion', 'relationship'].includes(typeOf(e.target)!)) say('only assertions and relationships can be evaluated')
-      else if (!versions.get(e.target)!.some((a) => a.version === e.targetVersion)) say('evaluates a version that doesn\'t exist')
+      else {
+        const judged = versions.get(e.target)!.find((a) => a.version === e.targetVersion)
+        if (!judged) say('evaluates a version that doesn\'t exist')
+        else if (isWithdrawn(judged)) say('evaluates a version that withdraws its record')
+      }
     }
   }
 
@@ -130,9 +151,30 @@ export function problemsIn(entries: Entry[]): string[] {
   // The same judgement twice would split the evaluations, and the same phrase twice could have two colours.
   const taken = new Set<string>()
   for (const e of latest.values()) {
+    if (isWithdrawn(e)) {
+      const same = (e as { sameAs?: string }).sameAs
+      if (same && same !== e.id && isWithdrawn(latest.get(same))) problems.push(`${e.type} ${e.id}: is the same as ${same}, which is withdrawn too, so name the one that stays`)
+      continue
+    }
     const key = e.type === 'assertion' ? `${e.target} ${e.text}` : e.type === 'phrase' ? phraseKey(e.use, e.text) : undefined
     if (key && taken.has(key)) problems.push(`${e.type} ${e.id}: "${(e as Assertion | Phrase).text}" is already there`)
     if (key) taken.add(key)
   }
   return problems
+}
+
+/**
+ * The records that a withdrawn one takes out of view with it: links to and from it, and assertions about it or about those links.
+ * They aren't wrong, so they are no problem, but someone should point them at the record it is the same as, or withdraw them too.
+ */
+export function hiddenWith(latest: Iterable<Entry>): Map<string, string> {
+  const all = new Map([...latest].map((e) => [e.id, e]))
+  const hidden = new Map<string, string>()
+  const gone = (id: string) => isWithdrawn(all.get(id)) || hidden.has(id)
+  for (const pass of ['relationship', 'assertion'] as const) for (const e of all.values()) {
+    if (e.type !== pass || isWithdrawn(e)) continue
+    const cause = (e.type === 'relationship' ? [e.from, e.to] : [e.target]).find(gone)
+    if (cause) hidden.set(e.id, cause)
+  }
+  return hidden
 }

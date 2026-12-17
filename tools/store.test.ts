@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { phraseKey, problemsIn, type Entry } from '../src/model.ts'
+import { hiddenWith, phraseKey, problemsIn, type Entry } from '../src/model.ts'
 import { MemoryStore } from '../src/store.ts'
 
 const id = (n: number) => `00000000-0000-7000-8000-${String(n).padStart(12, '0')}`
@@ -128,4 +128,50 @@ test('broken records are reported', () => {
   assert.equal(broken(make('contribution', 90, { author: 'ada' })), 1)
   assert.equal(broken(make('belief', 90, { text: '~ x', topic: 'y' })), 1)
   assert.equal(broken(make('belief', 2, { text: '~ x' }, { version: 3 })), 1)
+})
+
+// Belief 2 duplicates belief 9 and is withdrawn, so its links, and the assertion about one of them, go with it.
+const withdrawing = (more: Entry[] = []) => [...entries,
+  make('belief', 2, { text: '~ air scatters blue light more', withdrawn: true, sameAs: id(9) }, { version: 2, contribution: id(102) }), ...more]
+
+test('a withdrawn record leaves the view with its links and the assertions about them', async () => {
+  const store = new MemoryStore(withdrawing())
+  const hood = (await store.neighbourhood(id(1)))!
+  assert.deepEqual(sorted(hood.nodes), [1, 5, 6], 'what only the withdrawn belief led to is gone too')
+  assert.deepEqual(sorted(hood.relationships), [23, 24])
+  assert.equal(hood.assertions.has(id(21)), false)
+  assert.deepEqual(sorted((await store.cards([id(2), id(3)])).nodes), [3])
+})
+
+test('a version without "withdrawn" brings the record back', async () => {
+  const back = make('belief', 2, { text: '~ air scatters blue light more' }, { version: 3 })
+  assert.deepEqual(problemsIn(withdrawing([back])), [])
+  assert.deepEqual(sorted((await new MemoryStore(withdrawing([back])).neighbourhood(id(1)))!.nodes), [1, 2, 3, 4, 5, 6, 9, 10, 11, 12])
+})
+
+test('what a withdrawn record hides is named, with the reason', () => {
+  const latest = withdrawing().filter((e) => !(e.id === id(2) && e.version === 1) && !(e.id === id(42) && e.version === 1) && !(e.id === id(80) && e.version === 1))
+  assert.deepEqual([...hiddenWith(latest)].map(([a, b]) => [Number(a.slice(-12)), Number(b.slice(-12))]), [[20, 2], [21, 2], [26, 2], [40, 21]])
+})
+
+test('a withdrawn phrase is no longer offered, under any of its wordings', async () => {
+  const gone = make('phrase', 80, { use: 'label', text: 'any wording', from: ['evidence'], to: ['belief'], color: { hue: 20, strength: 1 }, withdrawn: true }, { version: 3 })
+  const phrases = await new MemoryStore([...entries, gone]).phrases()
+  assert.equal(phrases.has(phraseKey('label', 'any wording')), false)
+  assert.equal(phrases.has(phraseKey('label', 'old wording')), false)
+})
+
+test('withdrawing is checked', () => {
+  const broken = (e: Entry) => problemsIn(withdrawing([e])).length
+  assert.deepEqual(problemsIn(withdrawing()), [])
+  assert.equal(broken(make('belief', 90, { text: '~ x', withdrawn: true })), 1, 'nothing to withdraw in a first version')
+  assert.equal(broken(make('belief', 7, { text: '~ x', withdrawn: false }, { version: 2 })), 1)
+  assert.equal(broken(make('belief', 7, { text: '~ x', sameAs: id(9) }, { version: 2 })), 1, 'the same as, but still there')
+  assert.equal(broken(make('belief', 7, { text: '~ x', withdrawn: true, sameAs: id(1) }, { version: 2 })), 1, 'a belief is never the same as a question')
+  assert.equal(broken(make('belief', 7, { text: '~ x', withdrawn: true, sameAs: id(7) }, { version: 2 })), 1)
+  assert.equal(broken(make('belief', 7, { text: '~ x', withdrawn: true, sameAs: id(2) }, { version: 2 })), 1, 'the same as one that is withdrawn too')
+  assert.equal(broken(make('evaluation', 90, { target: id(40), targetVersion: 2, agrees: true })), 1)
+  const withdrawnAssertion = make('assertion', 40, { text: 'Too strong', target: id(21), withdrawn: true }, { version: 2 })
+  assert.equal(problemsIn([...entries, withdrawnAssertion, make('assertion', 90, { text: 'Too strong', target: id(21) })]).length, 0, 'a withdrawn judgement no longer takes its place')
+  assert.equal(problemsIn([...entries, withdrawnAssertion, make('evaluation', 90, { target: id(40), targetVersion: 2, agrees: true })]).length, 1, 'a withdrawn version can\'t be judged')
 })

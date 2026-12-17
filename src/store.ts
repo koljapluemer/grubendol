@@ -1,7 +1,7 @@
 // What the app may ask for. Every answer is about one record's surroundings, so a database can
 // give it from a few index lookups, however many records there are in total.
 import { broadQuestions, type EntryPoint } from './entry.ts'
-import { phraseKey, type Assertion, type Card, type Contribution, type Entry, type Evaluation, type Phrase, type Question, type Relationship } from './model.ts'
+import { hiddenWith, isWithdrawn, phraseKey, type Assertion, type Card, type Contribution, type Entry, type Evaluation, type Phrase, type Question, type Relationship } from './model.ts'
 
 export type Verdicts = { agree: number; disagree: number }
 
@@ -46,11 +46,14 @@ export class MemoryStore implements Store {
 
   constructor(entries: Entry[]) {
     for (const e of entries) if (e.version > (this.latest.get(e.id)?.version ?? 0)) this.latest.set(e.id, e)
-    for (const e of entries) if (e.type === 'phrase') this.phrased.set(phraseKey(e.use, e.text), this.latest.get(e.id) as Phrase)
+    for (const e of entries) if (e.type === 'phrase' && !isWithdrawn(this.latest.get(e.id))) this.phrased.set(phraseKey(e.use, e.text), this.latest.get(e.id) as Phrase)
     for (const e of entries.toSorted((a, b) => a.version - b.version)) if (e.type !== 'contribution') {
       const before = this.contributions.get(e.id) ?? [], from = this.contributionOf(e)
       if (!before.includes(from)) this.contributions.set(e.id, [...before, from])
     }
+    // Withdrawn records leave the view, and take their links and the assertions about them along. Their history stays in the records.
+    const hidden = hiddenWith(this.latest.values())
+    for (const [id, e] of this.latest) if (e.type !== 'contribution' && (isWithdrawn(e) || hidden.has(id))) this.latest.delete(id)
     const add = <T>(index: Map<string, T[]>, key: string, value: T) => void (index.get(key)?.push(value) ?? index.set(key, [value]))
     for (const e of this.latest.values()) {
       if (e.type === 'relationship') { add(this.links, e.from, e); add(this.links, e.to, e) }

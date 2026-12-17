@@ -1,6 +1,6 @@
 // Checks the records, and compares quotes with the sources' texts where they are in texts/.
 import { existsSync, readFileSync } from 'node:fs'
-import { parseEntries, phraseKey, problemsIn } from '../src/model.ts'
+import { hiddenWith, parseEntries, phraseKey, problemsIn, type Entry } from '../src/model.ts'
 import { MemoryStore } from '../src/store.ts'
 
 const entries = ['data/contributions.jsonl', 'data/phrases.jsonl', 'data/seed.jsonl'].flatMap((f) => parseEntries(readFileSync(f, 'utf8')))
@@ -30,6 +30,14 @@ console.log(`${compared} quotes compared with their source${missing.size ? `. No
 const known = new Set(entries.flatMap((e) => (e.type === 'phrase' ? [phraseKey(e.use, e.text)] : [])))
 const own = entries.flatMap((e) => (e.type === 'assertion' ? [phraseKey('assertion', e.text)] : e.type === 'relationship' ? [phraseKey('label', e.label)] : [])).filter((k) => !known.has(k))
 if (own.length) console.log(`Not among the phrases:\n  ${[...new Set(own)].join('\n  ')}`)
+// Withdrawing a record hides what hangs on it, which may be somebody else's work. That isn't wrong, but it should be dealt with.
+const latest = new Map<string, Entry>()
+for (const e of entries) if (e.version > (latest.get(e.id)?.version ?? 0)) latest.set(e.id, e)
+const hidden = [...hiddenWith(latest.values())].map(([id, cause]) => {
+  const same = (latest.get(cause) as { sameAs?: string }).sameAs
+  return `${latest.get(id)!.type} ${id}, with ${cause}${same ? `, which is the same as ${same}` : ''}`
+})
+if (hidden.length) console.log(`Hidden with a withdrawn record. Point them at the record it is the same as, or withdraw them too:\n  ${hidden.join('\n  ')}`)
 // The start page only shows questions that others lead into. Those under none of them can only be found by search.
 const store = new MemoryStore(entries)
 const broad = await store.entryPoints(Infinity)
