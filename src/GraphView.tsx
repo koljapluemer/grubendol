@@ -6,8 +6,10 @@ import type { Card as Record, Relationship } from './model.ts'
 import type { Neighbourhood, Store, Surroundings } from './store.ts'
 import { Card, GraphContext, Link, type CardNode, type LinkEdge } from './Card.tsx'
 import { placeOnRings, radial, type Layout } from './layout.ts'
-import { boxAround, centerOf, shorten, type Box } from './route.ts'
-import { extend, controlScale, stubSides, without, type Side } from './unfold.ts'
+import { boxAround, type Box } from './geometry.ts'
+import { shorten } from './route.ts'
+import { controlScale } from './stub.ts'
+import { extend, without } from './unfold.ts'
 import { useTint } from './tint.ts'
 
 /** What the pointer rests on, a moment late. A pointer that only passes over a card, or through the gap between two,
@@ -84,7 +86,6 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
   /** The cards that were unfolded, and which card each was unfolded from. Those unfolded first come first. */
   const [visitors, setVisitors] = useState(new Map<string, string>())
   const [layout, setLayout] = useState<Layout>()
-  const [sides, setSides] = useState(new Map<string, Side>())
   const [open, setOpen] = useState(new Set<string>())
   const view = useRef<HTMLDivElement>(null)
   const [hovered, hover] = useHovered()
@@ -122,7 +123,6 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
     let current = true
     placement().then((place) => radial(hood, nodeSize, labelSize, place)).then((l) => {
       if (!current) return
-      setSides(stubSides(l, [...new Set(hood.beyond.flatMap((r) => [r.from, r.to]))].filter((id) => l.boxes.has(id)), centerOf(l.boxes.get(middle)!)))
       setLayout((now) => now ?? l)
     }, (e) => console.error('Layout failed', e))
     return () => { current = false }
@@ -144,10 +144,9 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
     if (!added.length || added.some((a) => !a.size.height)) return
     const lines = links.filter((r) => !layout.lines.has(r.id)).map(({ id, from, to }) => ({ id, from, to, label: labelSize(id) }))
     const grown = new Map([...open].filter((id) => layout.boxes.has(id)).map((id) => [id, { ...layout.boxes.get(id)!, ...nodeSize(id) }]))
-    const next = extend(layout, added, lines, sides, grown, centerOf(layout.boxes.get(middle)!))
-    setLayout(next.layout)
-    setSides(next.sides)
-    reveal([...new Set(added.flatMap((a) => [a.id, a.from]))].map((id) => next.layout.boxes.get(id)!), false)
+    const next = extend(layout, added, lines, grown)
+    setLayout(next)
+    reveal([...new Set(added.flatMap((a) => [a.id, a.from]))].map((id) => next.boxes.get(id)!), false)
   }, [nodes, visitors, layout])
 
   const unfold = async (id: string) => {
@@ -170,7 +169,6 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
     setVisitors(new Map([...visitors].filter(([v]) => !gone.has(v))))
     setNodes((all) => all.filter((n) => !gone.has(n.id)))
     setLayout((l) => l && without(l, gone))
-    setSides(new Map([...sides].filter(([s]) => !gone.has(s))))
     setOpen(new Set([...open].filter((o) => !gone.has(o))))
     hover()
   }
@@ -215,7 +213,7 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
 
   const unfolded = new Set(visitors.values())
   const cards = nodes.map((n): CardNode => {
-    const box = layout?.boxes.get(n.id), side = sides.get(n.id), isOpen = open.has(n.id)
+    const box = layout?.boxes.get(n.id), side = layout?.sides.get(n.id), isOpen = open.has(n.id)
     return {
       ...n, position: box ?? n.position, zIndex: isOpen ? 1000 : 0,
       className: `${look(n.id)} ${visitors.has(n.id) ? 'visitor' : ''} ${box || !layout ? '' : 'measuring'}`,

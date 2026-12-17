@@ -1,51 +1,34 @@
 // How links run between the cards: as gentle curves that go around other cards, with their labels where there is room.
-// ELK's radial algorithm only places cards. It ignores links outside its tree and doesn't route any, so that is done here.
+// Placing the cards doesn't take the links outside its tree into account, and says nothing about how links run, so that is done here.
+import { boxAround, centerOf, cross, inside, mix, overlap, touches, type Box, type Point, type Size } from './geometry.ts'
 
-export type Point = { x: number; y: number }
-export type Size = { width: number; height: number }
-export type Box = Point & Size
 export type Line = { id: string; from: string; to: string; label: Size }
 /** A quadratic curve from `start` to `end`, bent towards `control`, with the middle of its label at `label`. */
 export type Route = { start: Point; control: Point; end: Point; label: Point }
 
-export const centerOf = (b: Box): Point => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 })
-export const boxAround = (c: Point, { width, height }: Size): Box => ({ x: c.x - width / 2, y: c.y - height / 2, width, height })
-const inside = (p: Point, b: Box, gap = 0) => p.x > b.x - gap && p.x < b.x + b.width + gap && p.y > b.y - gap && p.y < b.y + b.height + gap
-export const overlap = (a: Box, b: Box, gap: number) =>
-  a.x < b.x + b.width + gap && b.x < a.x + a.width + gap && a.y < b.y + b.height + gap && b.y < a.y + a.height + gap
-const mix = (a: Point, b: Point, t: number): Point => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t })
-const side = (a: Point, b: Point, p: Point) => (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)
-export const cross = (a: Point, b: Point, c: Point, d: Point) => side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0
-
-/** Whether the straight line from a to b touches a box. */
-export function touches(a: Point, b: Point, box: Box, gap = 0) {
-  let [enter, leave] = [0, 1]
-  for (const [start, delta, low, high] of [
-    [a.x, b.x - a.x, box.x - gap, box.x + box.width + gap], [a.y, b.y - a.y, box.y - gap, box.y + box.height + gap],
-  ]) {
-    if (!delta) { if (start < low || start > high) return false; continue }
-    const [t, u] = [(low - start) / delta, (high - start) / delta]
-    enter = Math.max(enter, Math.min(t, u))
-    leave = Math.min(leave, Math.max(t, u))
-  }
-  return enter < leave
-}
-
+/** How much worse it is to run behind a card than to cross another link. */
 export const HIT = 5
 
-/** How hard a placement is to read with straight links: how often links cross, and worse, run behind a card. */
-export function tangle(boxes: Map<string, Box>, lines: Pick<Line, 'from' | 'to'>[]) {
-  const ends = lines.map((l) => [centerOf(boxes.get(l.from)!), centerOf(boxes.get(l.to)!)])
+type Ends = Pick<Line, 'from' | 'to'>
+/** A link as a straight line between the middles of its cards. */
+export type Straight = Ends & { a: Point; b: Point }
+export const straight = (boxes: Map<string, Box>, { from, to }: Ends): Straight => ({ from, to, a: centerOf(boxes.get(from)!), b: centerOf(boxes.get(to)!) })
+
+/** How hard one straight link is to read: how often it crosses the first `count` others, and worse, runs behind a card. */
+export function tangleOf({ from, to, a, b }: Straight, boxes: Map<string, Box>, others: Straight[], count = others.length) {
   let cost = 0
-  lines.forEach((l, i) => {
-    const [a, b] = ends[i]
-    for (const [id, box] of boxes) if (id !== l.from && id !== l.to && touches(a, b, box)) cost += HIT
-    for (let j = 0; j < i; j++) {
-      const m = lines[j]
-      if (m.from !== l.from && m.from !== l.to && m.to !== l.from && m.to !== l.to && cross(a, b, ends[j][0], ends[j][1])) cost++
-    }
-  })
+  for (const [id, box] of boxes) if (id !== from && id !== to && touches(a, b, box)) cost += HIT
+  for (let i = 0; i < count; i++) {
+    const o = others[i]
+    if (o.from !== from && o.from !== to && o.to !== from && o.to !== to && cross(a, b, o.a, o.b)) cost++
+  }
   return cost
+}
+
+/** The same for all links of a placement, with each crossing counted once. */
+export function tangle(boxes: Map<string, Box>, lines: Ends[]) {
+  const all = lines.map((l) => straight(boxes, l))
+  return all.reduce((sum, l, i) => sum + tangleOf(l, boxes, all, i), 0)
 }
 
 /** Whether a routed link runs behind a box. */

@@ -1,6 +1,8 @@
 // Where the cards go: the question in the middle and everything else on rings around it.
 import type { Neighbourhood } from './store.ts'
-import { boxAround, centerOf, overlap, route, tangle, type Box, type Line, type Route, type Size } from './route.ts'
+import { boxAround, centerOf, overlap, type Box, type Point, type Size } from './geometry.ts'
+import { route, tangle, type Line, type Route } from './route.ts'
+import { outward, type Side } from './stub.ts'
 
 /**
  * Rings are placed as a tree, but a card can be linked to several others. So each card gets one parent that decides its place,
@@ -103,8 +105,16 @@ function dice(seed: number) {
   }
 }
 
-/** `lines` are the links by id, with the size of their labels. */
-export type Layout = { boxes: Map<string, Box>; routes: Map<string, Route>; lines: Map<string, Line> }
+export type Layout = {
+  /** The middle of the question. */
+  middle: Point
+  boxes: Map<string, Box>
+  /** The links by id, with the size of their labels. */
+  lines: Map<string, Line>
+  routes: Map<string, Route>
+  /** Where the stubs are, for the cards that are linked to more than is shown. */
+  sides: Map<string, Side>
+}
 
 /** How many searches to run. The time for each grows with the square of the number of links, so large graphs get fewer or none. */
 const startsFor = (links: number) => Math.min(5, Math.floor(1e5 / links ** 2))
@@ -119,9 +129,13 @@ export async function radial(hood: Neighbourhood, sizeOf: (id: string) => Size, 
   const middle = hood.question.id
   const first = parentsIn(hood)
   const boxes = await place(middle, first, sizes)
-  const byId = new Map(lines.map((l) => [l.id, l]))
-  let best = { boxes, lines: byId, ...route(boxes, lines) }
-  if (!tangle(boxes, lines)) return best
+  let best = { boxes, ...route(boxes, lines) }
+  const done = (): Layout => {
+    const { boxes, routes } = best, center = centerOf(boxes.get(middle)!)
+    const stubs = new Set(hood.beyond.flatMap((r) => [r.from, r.to]).filter((id) => boxes.has(id)))
+    return { middle: center, boxes, routes, lines: new Map(lines.map((l) => [l.id, l])), sides: new Map([...stubs].map((id) => [id, outward(boxes.get(id)!, center)])) }
+  }
+  if (!tangle(boxes, lines)) return done()
 
   const ringOf = new Map([[middle, 0]])
   for (const [id, parent] of first) ringOf.set(id, parent ? ringOf.get(parent)! + 1 : 2)
@@ -149,8 +163,8 @@ export async function radial(hood: Neighbourhood, sizeOf: (id: string) => Size, 
       if (found <= cost) [tree, cost] = [next, found]
     }
     const boxes = await place(middle, tree, sizes)
-    const found = { boxes, lines: byId, ...route(boxes, lines) }
+    const found = { boxes, ...route(boxes, lines) }
     if (found.cost < best.cost) best = found
   }
-  return best
+  return done()
 }

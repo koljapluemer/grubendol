@@ -2,7 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { placeWithElk } from '../src/elk.ts'
 import { placeOnRings, radial } from '../src/layout.ts'
-import { overlap, route, tangle, type Box } from '../src/route.ts'
+import { overlap, type Box } from '../src/geometry.ts'
+import { route, tangle } from '../src/route.ts'
 import type { Neighbourhood } from '../src/store.ts'
 
 const box = (x: number, y: number): Box => ({ x: x - 50, y: y - 20, width: 100, height: 40 })
@@ -30,7 +31,7 @@ test('labels of links between the same cards do not cover each other', () => {
 for (const place of [placeWithElk, placeOnRings]) test(`every card and link is placed, and always in the same way: ${place.name}`, async () => {
   const nodes = [{ id: 'q', type: 'question' }, ...['a', 'b', 'c', 'd'].map((id) => ({ id, type: 'belief' })), ...['e', 'f', 'g', 'h'].map((id) => ({ id, type: 'evidence' }))]
   const pairs = ['aq', 'bq', 'cq', 'dq', 'ea', 'ec', 'fb', 'fd', 'ga', 'gc', 'hb', 'hd', 'hq']
-  const hood = { question: nodes[0], nodes, relationships: pairs.map((p) => ({ id: p, from: p[0], to: p[1] })) } as unknown as Neighbourhood
+  const hood = { question: nodes[0], nodes, relationships: pairs.map((p) => ({ id: p, from: p[0], to: p[1] })), beyond: [] } as unknown as Neighbourhood
   const run = () => radial(hood, () => ({ width: 200, height: 80 }), () => label, place)
   const { boxes, routes } = await run()
   assert.deepEqual([...boxes.keys()].sort(), nodes.map((n) => n.id).sort())
@@ -42,7 +43,7 @@ for (const place of [placeWithElk, placeOnRings]) test(`every card and link is p
 /** A question with cards that are each linked to the parent given for them. One in seven is as large as a card with a visual. */
 const shaped = (count: number, parentOf: (i: number) => number) => {
   const nodes = Array.from({ length: count }, (_, i) => ({ id: `n${i}`, type: i ? 'belief' : 'question' }))
-  return { question: nodes[0], nodes, relationships: nodes.slice(1).map((n, i) => ({ id: `r${i}`, from: n.id, to: `n${parentOf(i + 1)}` })) } as unknown as Neighbourhood
+  return { question: nodes[0], nodes, relationships: nodes.slice(1).map((n, i) => ({ id: `r${i}`, from: n.id, to: `n${parentOf(i + 1)}` })), beyond: [] } as unknown as Neighbourhood
 }
 const shapes = {
   'a star': shaped(80, () => 0), 'a chain': shaped(12, (i) => i - 1), 'one belief with much evidence': shaped(55, (i) => (i < 5 ? 0 : 1)),

@@ -5,7 +5,7 @@ import { BaseEdge, EdgeLabelRenderer, Handle, Position, type Edge, type EdgeProp
 import type { Assertion, Card as Record, Contribution, Relationship } from './model.ts'
 import type { Verdicts } from './store.ts'
 import type { Route } from './route.ts'
-import type { Side } from './unfold.ts'
+import type { Side } from './stub.ts'
 import { useTint } from './tint.ts'
 import { Visual } from './Visual.tsx'
 
