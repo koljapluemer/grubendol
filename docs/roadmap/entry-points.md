@@ -1,6 +1,6 @@
 # Where to start: entry points
 
-Status: the first kind, broad questions, is built (`src/entry.ts`). The other kinds are ideas. Written 2026-12-16.
+Status: the first kind, broad questions, is built (`src/entry.ts`). The other kinds are ideas. Written 2026-12-16, with the numbers from 2026-12-17.
 
 Someone who opens the graph without a question in mind needs a few doors into it. Hand-picking questions that seem interesting doesn't scale, and topics would bring back the folders the records do without. Luhmann's slip box had the same problem. Its index gave only a few entry points per keyword, and the links between slips did the rest. Here the entry points are worked out from the records, so that they work for any topic.
 
@@ -16,15 +16,15 @@ Only the direction of links between two questions counts. Their wording doesn't,
 
 | Test | Result |
 |---|---|
-| Which questions are found | The Danish farmer and methane (3 beneath), virtual nose (2) and stronger MRI magnets (1) |
-| Questions under one of them | 9 of 14 |
-| Leave out any one link between questions | The same questions, with one fewer beneath. Stronger MRI magnets disappears, because it rests on one link |
-| Add any one link in the wrong direction | No change. It makes a circle, and the broad question is the older one. That this question was also the older one was luck |
+| Which questions are found | Reducing cybersickness (15 beneath), limiting climate change (6), whether climate change is real (2) and stronger MRI magnets (1) |
+| Questions under one of them | 27 of 32 |
+| Leave out any one link between questions | No broad question is lost except stronger MRI magnets, which rests on one link. For 5 of the 26 links, the question that was cut off becomes broad itself |
+| Add the reverse of any one link | It makes a circle, and the oldest question in it stands for it. In 4 of 26 cases, that replaces a broad question with a narrower one or hides it behind another |
 | Add one stray link from a broad question to an unrelated one | The unrelated one takes its place, with everything beneath. This is the weak spot, and why rejected links don't count |
 
 What it depends on:
 
-- **Links between questions.** Only 6 of 260 links in the example records connect two questions. The two LK-99 questions and "What would a superconductor that works at room temperature change?" are about the same thing, but they share a belief rather than a link, so none of them is broad. The kidney question stands alone, so it doesn't show at all. Whoever writes records should link a narrower question to the broader one it helps answer.
+- **Links between questions.** Only 26 of 420 links in the example records connect two questions. The two LK-99 questions and "What would a superconductor that works at room temperature change?" are about the same thing, but they share a belief rather than a link, so none of them is broad. The kidney question stands alone, so it doesn't show at all. Whoever writes records should link a narrower question to the broader one it helps answer.
 - **What authors bothered to write.** A broad question is one that someone broke into parts. That says how much work went into it, not how much it matters.
 - **Evaluations.** Until people evaluate links, one stray link can move an entry point.
 

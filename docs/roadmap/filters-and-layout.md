@@ -1,6 +1,6 @@
 # Filters, and layout that keeps up with them
 
-Status: not started, not a priority. Written 2026-12-16.
+Status: not started, not a priority. Written 2026-12-16, with the times from 2026-12-17.
 
 People should be able to filter a graph, for example to "formal academic sources only" or "hide what only matters within the EU". The cards that are left then need a new layout. Some people will do this often, and many never will.
 
@@ -20,15 +20,15 @@ Build-time layout also has these drawbacks:
 
 | Graph | Time |
 |---|---|
-| The example questions, 3 to 25 cards | up to about 0.6 s, mostly the search |
-| Made up, 60 cards and 112 links | about 1 s |
-| Made up, 300 cards and 562 links | about 2.5 s, with the search skipped |
+| The example questions, 3 to 40 cards | up to about 0.3 s, mostly the search |
+| Made up, 60 cards and 112 links | about 0.5 s |
+| Made up, 300 cards and 562 links | about 1.3 s, with the search skipped |
 
 All of it runs on the page's main thread.
 
 ## Steps
 
-1. **Start a filtered layout from the current one.** Keep the remaining cards in their order and under their parents, let ELK close the gaps, and route the links again. Without the search this should take tens of milliseconds at today's sizes (an estimate, not measured). Cards also stay roughly where people remember them.
+1. **Start a filtered layout from the current one.** Keep the remaining cards in their order and under their parents, close the gaps between them, and route the links again. Without the search this should take tens of milliseconds at today's sizes (an estimate, not measured). Cards also stay roughly where people remember them.
    - A card whose parent is hidden needs a new one.
    - If a filter hides most cards, the old order may no longer be good. Run the full search then, for example when more than half are gone.
 2. **Animate the move**, so that people can follow where cards went.

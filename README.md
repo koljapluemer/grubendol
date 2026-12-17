@@ -71,13 +71,18 @@ To look around:
 
 | File | Does |
 |---|---|
-| `src/model.ts` | The record types, and what makes records invalid |
+| `src/model.ts` | The record types, and which records are withdrawn or hidden |
+| `src/validate.ts` | What makes records invalid |
 | `src/store.ts` | What the app may ask for, answered from memory for now |
 | `src/entry.ts` | Finds the broad questions to start from |
-| `src/layout.ts` | Places the cards with ELK's radial algorithm, in the order that tangles the links least |
+| `src/layout.ts` | Places the cards on rings, in the order that tangles the links least |
+| `src/elk.ts` | Places them with ELK instead, if asked to |
 | `src/route.ts` | Bends the links around cards and finds room for their labels |
 | `src/unfold.ts` | Finds room for unfolded cards without moving the others |
-| `src/GraphView.tsx` | Draws the graph with React Flow, and keeps track of what is open and unfolded |
+| `src/stub.ts` | Where the small `+3` beside a card goes |
+| `src/geometry.ts`, `src/collect.ts` | What the files above share |
+| `src/view.ts` | What is loaded, unfolded, placed and open, and how that changes |
+| `src/GraphView.tsx` | Draws that with React Flow, and measures the cards |
 | `src/Card.tsx` | What cards and links look like, closed and open |
 | `src/Visual.tsx` | The square in a card that a visual runs in |
 | `src/visuals/` | The visuals, one `.tsx` file each, and what they share |
@@ -89,7 +94,9 @@ To look around:
 
 The app only talks to the `Store` interface, and only ever asks about one record's surroundings. A server with a database can replace `MemoryStore` without changes to the view.
 
-ELK's radial algorithm needs a tree, but evidence often speaks to several beliefs. Each card therefore gets one parent that decides its place, while all of its links are drawn. ELK ignores the links outside that tree, so `src/layout.ts` tries many orders and parents, has ELK place the best few, and keeps the one that is easiest to read. ELK's radial algorithm doesn't route links either, so `src/route.ts` gives each a curve that avoids cards first and other links second. Some crossings can't be avoided. The same records always give the same picture.
+Rings are placed as a tree, but evidence often speaks to several beliefs. Each card therefore gets one parent that decides its place, while all of its links are drawn. To keep the links outside that tree from getting tangled, `src/layout.ts` tries many orders and parents, places the best few, and keeps the one that is easiest to read. Then `src/route.ts` gives each link a curve that avoids cards first and other links second. Some crossings can't be avoided. The same records always give the same picture.
+
+`VITE_LAYOUT=elk npm run dev`, or `build`, places the cards with [ELK](https://eclipse.dev/elk/)'s radial algorithm instead. It isn't needed for any graph so far, but is kept to compare with, should our own placement handle a new shape of graph badly. Its 1.5 MB are only loaded if it is used.
 
 ## Visuals
 
