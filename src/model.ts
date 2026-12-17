@@ -148,17 +148,27 @@ export function problemsIn(entries: Entry[]): string[] {
 
   const latest = new Map([...versions].map(([id, all]) => [id, all.reduce((a, b) => (b.version > a.version ? b : a))]))
 
-  // The same judgement twice would split the evaluations, and the same phrase twice could have two colours.
-  const taken = new Set<string>()
+  // The same judgement, link or card twice would split the evaluations and the links, and the same phrase twice could have two colours.
+  // Adding from the same source again, or by a second run of the same search, makes such copies first, so they are caught here.
+  // Copies in other words can't be caught by code: people withdraw them with "sameAs".
+  const taken = new Map<string, string>()
+  const plain = (text: string) => text.normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase()
   for (const e of latest.values()) {
     if (isWithdrawn(e)) {
       const same = (e as { sameAs?: string }).sameAs
       if (same && same !== e.id && isWithdrawn(latest.get(same))) problems.push(`${e.type} ${e.id}: is the same as ${same}, which is withdrawn too, so name the one that stays`)
       continue
     }
-    const key = e.type === 'assertion' ? `${e.target} ${e.text}` : e.type === 'phrase' ? phraseKey(e.use, e.text) : undefined
-    if (key && taken.has(key)) problems.push(`${e.type} ${e.id}: "${(e as Assertion | Phrase).text}" is already there`)
-    if (key) taken.add(key)
+    const key = e.type === 'assertion' ? `${e.target} ${e.text}`
+      : e.type === 'phrase' ? phraseKey(e.use, e.text)
+      : e.type === 'relationship' ? `${e.from} ${e.label} ${e.to}`
+      : e.type === 'question' || e.type === 'belief' ? `${e.type} ${plain(e.text)}`
+      : e.type === 'evidence' ? `evidence ${e.source?.url ?? e.source?.title} ${plain(e.text)}`
+      : undefined
+    if (!key) continue
+    const first = taken.get(key)
+    if (first) problems.push(`${e.type} ${e.id}: is already there as ${first}${e.type === 'phrase' || e.type === 'assertion' ? '' : ', so withdraw one with "sameAs" naming the other'}`)
+    else taken.set(key, e.id)
   }
   return problems
 }
