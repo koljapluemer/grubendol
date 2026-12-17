@@ -64,8 +64,8 @@ function useReveal(view: React.RefObject<HTMLDivElement | null>) {
   return { reveal, back }
 }
 
-/** `VITE_LAYOUT=own` places cards on our own rings instead of with ELK. */
-const placement = async () => import.meta.env.VITE_LAYOUT === 'own' ? placeOnRings : (await import('./elk.ts')).placeWithElk
+/** `VITE_LAYOUT=elk` places cards with ELK instead, to compare on graphs that our own placement handles badly. */
+const placement = async () => import.meta.env.VITE_LAYOUT === 'elk' ? (await import('./elk.ts')).placeWithElk : placeOnRings
 
 const nodeTypes = { card: Card }
 const edgeTypes = { link: Link }

@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { placeWithElk } from '../src/elk.ts'
 import { placeOnRings, radial } from '../src/layout.ts'
-import { route, tangle, type Box } from '../src/route.ts'
+import { overlap, route, tangle, type Box } from '../src/route.ts'
 import type { Neighbourhood } from '../src/store.ts'
 
 const box = (x: number, y: number): Box => ({ x: x - 50, y: y - 20, width: 100, height: 40 })
@@ -38,3 +38,22 @@ for (const place of [placeWithElk, placeOnRings]) test(`every card and link is p
   const again = await run()
   assert.deepEqual([again.boxes, again.routes], [boxes, routes])
 })
+
+/** A question with cards that are each linked to the parent given for them. One in seven is as large as a card with a visual. */
+const shaped = (count: number, parentOf: (i: number) => number) => {
+  const nodes = Array.from({ length: count }, (_, i) => ({ id: `n${i}`, type: i ? 'belief' : 'question' }))
+  return { question: nodes[0], nodes, relationships: nodes.slice(1).map((n, i) => ({ id: `r${i}`, from: n.id, to: `n${parentOf(i + 1)}` })) } as unknown as Neighbourhood
+}
+const shapes = {
+  'a star': shaped(80, () => 0), 'a chain': shaped(12, (i) => i - 1), 'one belief with much evidence': shaped(55, (i) => (i < 5 ? 0 : 1)),
+  'three rings': shaped(120, (i) => (i < 8 ? 0 : i < 40 ? 1 + (i % 7) : 8 + (i % 32))), 'a question alone': shaped(1, () => 0),
+}
+const sizeOf = (id: string) => (Number(id.slice(1)) % 7 === 5 ? { width: 380, height: 450 } : { width: 260, height: 90 })
+for (const [name, hood] of Object.entries(shapes)) {
+  test(`no card covers another: ${name}`, async () => {
+    const boxes = [...(await radial(hood, sizeOf, () => label, placeOnRings)).boxes.values()]
+    assert.equal(boxes.length, hood.nodes.length)
+    boxes.forEach((b, i) => boxes.slice(i + 1).forEach((c) => assert.equal(overlap(b, c, 0), false)))
+  })
+  test(`ELK places every card: ${name}`, async () => assert.equal((await radial(hood, sizeOf, () => label, placeWithElk)).boxes.size, hood.nodes.length))
+}

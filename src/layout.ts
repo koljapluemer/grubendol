@@ -107,7 +107,7 @@ function dice(seed: number) {
 export type Layout = { boxes: Map<string, Box>; routes: Map<string, Route>; lines: Map<string, Line> }
 
 /** How many searches to run. The time for each grows with the square of the number of links, so large graphs get fewer or none. */
-const startsFor = (links: number) => Math.min(10, Math.floor(1e5 / links ** 2))
+const startsFor = (links: number) => Math.min(5, Math.floor(1e5 / links ** 2))
 
 /**
  * Where every card and link goes. The links outside the tree have no say in where cards go, so this tries many trees with
