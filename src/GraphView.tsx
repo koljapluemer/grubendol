@@ -5,7 +5,7 @@ import { Controls, MarkerType, ReactFlow, useNodesInitialized, useNodesState, us
 import type { Card as Record, Relationship } from './model.ts'
 import type { Neighbourhood, Store, Surroundings } from './store.ts'
 import { Card, GraphContext, Link, type CardNode, type LinkEdge } from './Card.tsx'
-import { radial, type Layout } from './layout.ts'
+import { placeOnRings, radial, type Layout } from './layout.ts'
 import { boxAround, centerOf, shorten, type Box } from './route.ts'
 import { extend, controlScale, stubSides, without, type Side } from './unfold.ts'
 import { useTint } from './tint.ts'
@@ -64,6 +64,9 @@ function useReveal(view: React.RefObject<HTMLDivElement | null>) {
   return { reveal, back }
 }
 
+/** `VITE_LAYOUT=own` places cards on our own rings instead of with ELK. */
+const placement = async () => import.meta.env.VITE_LAYOUT === 'own' ? placeOnRings : (await import('./elk.ts')).placeWithElk
+
 const nodeTypes = { card: Card }
 const edgeTypes = { link: Link }
 /** A card can be linked to hundreds of others, so they show a few at a time. */
@@ -117,7 +120,7 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
   useEffect(() => {
     if (!measured) return
     let current = true
-    radial(hood, nodeSize, labelSize).then((l) => {
+    placement().then((place) => radial(hood, nodeSize, labelSize, place)).then((l) => {
       if (!current) return
       setSides(stubSides(l, [...new Set(hood.beyond.flatMap((r) => [r.from, r.to]))].filter((id) => l.boxes.has(id)), centerOf(l.boxes.get(middle)!)))
       setLayout((now) => now ?? l)

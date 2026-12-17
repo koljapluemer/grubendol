@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { radial } from '../src/layout.ts'
+import { placeWithElk } from '../src/elk.ts'
+import { placeOnRings, radial } from '../src/layout.ts'
 import { route, tangle, type Box } from '../src/route.ts'
 import type { Neighbourhood } from '../src/store.ts'
 
@@ -26,11 +27,11 @@ test('labels of links between the same cards do not cover each other', () => {
   assert.equal(Math.abs(l.x - m.x) >= label.width || Math.abs(l.y - m.y) >= label.height, true)
 })
 
-test('every card and link is placed, and always in the same way', async () => {
+for (const place of [placeWithElk, placeOnRings]) test(`every card and link is placed, and always in the same way: ${place.name}`, async () => {
   const nodes = [{ id: 'q', type: 'question' }, ...['a', 'b', 'c', 'd'].map((id) => ({ id, type: 'belief' })), ...['e', 'f', 'g', 'h'].map((id) => ({ id, type: 'evidence' }))]
   const pairs = ['aq', 'bq', 'cq', 'dq', 'ea', 'ec', 'fb', 'fd', 'ga', 'gc', 'hb', 'hd', 'hq']
   const hood = { question: nodes[0], nodes, relationships: pairs.map((p) => ({ id: p, from: p[0], to: p[1] })) } as unknown as Neighbourhood
-  const run = () => radial(hood, () => ({ width: 200, height: 80 }), () => label)
+  const run = () => radial(hood, () => ({ width: 200, height: 80 }), () => label, place)
   const { boxes, routes } = await run()
   assert.deepEqual([...boxes.keys()].sort(), nodes.map((n) => n.id).sort())
   assert.deepEqual([...routes.keys()].sort(), pairs.toSorted())

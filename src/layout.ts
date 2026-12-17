@@ -1,15 +1,10 @@
-// Where the cards go: the question in the middle and everything else on rings around it, placed by ELK.
-import ElkConstructor, { type ElkNode } from 'elkjs/lib/elk.bundled.js'
+// Where the cards go: the question in the middle and everything else on rings around it.
 import type { Neighbourhood } from './store.ts'
-import { centerOf, route, tangle, type Box, type Line, type Route, type Size } from './route.ts'
-
-// elkjs is CommonJS: depending on the bundler the class is the default export or the default of that.
-type ElkClass = new () => { layout(graph: ElkNode): Promise<ElkNode> }
-const Elk = ((ElkConstructor as unknown as { default?: ElkClass }).default ?? ElkConstructor) as ElkClass
+import { boxAround, centerOf, overlap, route, tangle, type Box, type Line, type Route, type Size } from './route.ts'
 
 /**
- * ELK's radial algorithm places trees, but a card can be linked to several others. So each card gets one parent
- * that decides its place, and all of its links are still drawn. A missing parent means the middle, one ring further out.
+ * Rings are placed as a tree, but a card can be linked to several others. So each card gets one parent that decides its place,
+ * and all of its links are still drawn. A missing parent means the middle, one ring further out.
  */
 export function parentsIn({ question, nodes, relationships }: Neighbourhood) {
   const linked = new Map<string, Set<string>>(nodes.map((n) => [n.id, new Set()]))
@@ -38,57 +33,65 @@ export function parentsIn({ question, nodes, relationships }: Neighbourhood) {
 
 /** Each card's parent. The order decides how siblings are arranged around theirs. */
 type Tree = Map<string, string | undefined>
-type Elk = InstanceType<ElkClass>
+/** Gives every card in the tree, and the one in the middle, a place. */
+export type Place = (middle: string, tree: Tree, sizes: Map<string, Size>) => Map<string, Box> | Promise<Map<string, Box>>
 
-/** Room for a link with its label between the middle and the first ring. */
-const LINK = 190
+/** How far out the first ring is at least, with room for a link and its label. */
+export const firstRadius = (middle: Size) => (middle.width + middle.height) / 2 + 190
 
-async function place(elk: Elk, hood: Neighbourhood, tree: Tree, sizes: Map<string, Size>): Promise<Map<string, Box>> {
-  const children: ElkNode[] = hood.nodes.map((n) => ({ id: n.id, ...sizes.get(n.id)! }))
-  const edges: NonNullable<ElkNode['edges']> = []
-  const connect = (from: string, to: string) => void edges.push({ id: `${from}→${to}`, sources: [from], targets: [to] })
-  for (const [id, parent] of tree) {
-    if (parent) { connect(parent, id); continue }
-    const spacer = `spacer ${id}`
-    children.push({ id: spacer, width: 1, height: 1 })
-    connect(hood.question.id, spacer)
-    connect(spacer, id)
-  }
-  const middle = sizes.get(hood.question.id)!
-  const placed = await elk.layout({
-    id: 'root', children, edges,
-    layoutOptions: {
-      'elk.algorithm': 'radial', 'elk.spacing.nodeNode': '40', 'elk.radial.centerOnRoot': 'true',
-      'elk.radial.radius': String(Math.round((middle.width + middle.height) / 2 + LINK)),
-    },
-  })
-  return new Map(placed.children!.filter((c) => sizes.has(c.id)).map((c) => [c.id, { x: c.x!, y: c.y!, width: c.width!, height: c.height! }]))
-}
-
-/** Roughly where ELK would place a tree, but fast enough to try thousands: each card gets a slice as wide as its leaves need. */
-function sketch(middle: string, tree: Tree, sizes: Map<string, Size>, radii: number[]): Map<string, Box> {
+/** The ring each card is on, and the angle it is at: each gets a slice as wide as the cards at its outer end need. */
+function slices(middle: string, tree: Tree, sizes: Map<string, Size>) {
   const children = new Map<string, string[]>()
   for (const [id, parent] of tree) {
     const key = parent ?? middle
     children.get(key)?.push(id) ?? children.set(key, [id])
   }
-  const leaves = new Map<string, number>()
-  const count = (id: string): number => {
-    const n = children.get(id)?.reduce((sum, c) => sum + count(c), 0) ?? 1
-    leaves.set(id, n)
-    return n
+  const widths = new Map<string, number>()
+  const widthOf = (id: string): number => {
+    const { width, height } = sizes.get(id)!
+    const all = children.get(id)?.reduce((sum, c) => sum + widthOf(c), 0) ?? Math.hypot(width, height)
+    widths.set(id, all)
+    return all
   }
-  const slice = (2 * Math.PI) / count(middle)
-  const boxes = new Map<string, Box>()
+  const slice = (2 * Math.PI) / widthOf(middle)
+  const found = new Map<string, { ring: number; angle: number }>()
   const put = (id: string, ring: number, from: number) => {
-    const size = sizes.get(id)!, angle = (from + leaves.get(id)! / 2) * slice, r = radii[ring]
-    boxes.set(id, { x: Math.cos(angle) * r - size.width / 2, y: Math.sin(angle) * r - size.height / 2, ...size })
+    found.set(id, { ring, angle: (from + widths.get(id)! / 2) * slice })
     for (const c of children.get(id) ?? []) {
       put(c, ring + (id === middle && tree.get(c) === undefined ? 2 : 1), from)
-      from += leaves.get(c)!
+      from += widths.get(c)!
     }
   }
   put(middle, 0, 0)
+  return found
+}
+
+const onRing = (angle: number, radius: number, size: Size) => boxAround({ x: Math.cos(angle) * radius, y: Math.sin(angle) * radius }, size)
+
+/** Where cards are if the rings have these radii. Fast enough to try thousands of trees, but cards may overlap. */
+const sketch = (middle: string, tree: Tree, sizes: Map<string, Size>, radii: number[]) =>
+  new Map([...slices(middle, tree, sizes)].map(([id, { ring, angle }]) => [id, onRing(angle, radii[ring], sizes.get(id)!)]))
+
+/** Space between cards on the same ring, and between rings, where links need room for their labels. */
+const SPACE = 40
+const BETWEEN = 130
+
+/** Makes each ring just wide enough that its cards cover neither each other nor those further in. */
+export const placeOnRings: Place = (middle, tree, sizes) => {
+  const rings: { id: string; angle: number }[][] = []
+  for (const [id, { ring, angle }] of slices(middle, tree, sizes)) (rings[ring] ??= []).push({ id, angle })
+  const boxes = new Map([[middle, onRing(0, 0, sizes.get(middle)!)]])
+  let radius = 0
+  for (const ring of rings.slice(1)) {
+    radius += radius ? SPACE : firstRadius(sizes.get(middle)!)
+    for (;; radius += SPACE / 2) {
+      const placed = (ring ?? []).map(({ id, angle }): [string, Box] => [id, onRing(angle, radius, sizes.get(id)!)])
+      const inner = [...boxes.values()]
+      if (placed.some(([, b], i) => inner.some((o) => overlap(b, o, BETWEEN)) || placed.slice(0, i).some(([, o]) => overlap(b, o, SPACE)))) continue
+      for (const [id, b] of placed) boxes.set(id, b)
+      break
+    }
+  }
   return boxes
 }
 
@@ -107,16 +110,15 @@ export type Layout = { boxes: Map<string, Box>; routes: Map<string, Route>; line
 const startsFor = (links: number) => Math.min(10, Math.floor(1e5 / links ** 2))
 
 /**
- * Where every card and link goes. ELK doesn't look at links outside its tree, so this tries many trees with other
- * orders and parents, lets ELK place the most promising ones, and keeps the one that is easiest to read.
+ * Where every card and link goes. The links outside the tree have no say in where cards go, so this tries many trees with
+ * other orders and parents, places the most promising ones, and keeps the one that is easiest to read.
  */
-export async function radial(hood: Neighbourhood, sizeOf: (id: string) => Size, labelSizeOf: (id: string) => Size): Promise<Layout> {
+export async function radial(hood: Neighbourhood, sizeOf: (id: string) => Size, labelSizeOf: (id: string) => Size, place: Place): Promise<Layout> {
   const sizes = new Map(hood.nodes.map((n) => [n.id, sizeOf(n.id)]))
   const lines: Line[] = hood.relationships.map(({ id, from, to }) => ({ id, from, to, label: labelSizeOf(id) }))
   const middle = hood.question.id
   const first = parentsIn(hood)
-  const elk = new Elk()
-  const boxes = await place(elk, hood, first, sizes)
+  const boxes = await place(middle, first, sizes)
   const byId = new Map(lines.map((l) => [l.id, l]))
   let best = { boxes, lines: byId, ...route(boxes, lines) }
   if (!tangle(boxes, lines)) return best
@@ -146,7 +148,7 @@ export async function radial(hood: Neighbourhood, sizeOf: (id: string) => Size, 
       const found = tangle(sketch(middle, next, sizes, radii), lines)
       if (found <= cost) [tree, cost] = [next, found]
     }
-    const boxes = await place(elk, hood, tree, sizes)
+    const boxes = await place(middle, tree, sizes)
     const found = { boxes, lines: byId, ...route(boxes, lines) }
     if (found.cost < best.cost) best = found
   }
