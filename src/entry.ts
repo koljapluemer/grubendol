@@ -1,7 +1,7 @@
 // Where to start when no question is chosen yet: the broad questions, which others lead into.
 // Only the direction of links between questions counts, never their wording, so this works for any topic.
 // docs/roadmap/entry-points.md says why, and what else could make a good start.
-import type { Question, Relationship } from './model.ts'
+import type { Question, Link } from './model.ts'
 
 export type EntryPoint = {
   question: Question
@@ -15,12 +15,12 @@ export type EntryPoint = {
  * The questions that others lead into and that lead into nothing broader, those with the most beneath them first.
  * Questions that lead into each other in a circle are equally broad, and only one of them is given.
  */
-export function broadQuestions(questions: Question[], relationships: Relationship[]): EntryPoint[] {
+export function broadQuestions(questions: Question[], links: Link[]): EntryPoint[] {
   const byId = new Map(questions.map((q) => [q.id, q]))
   const into = new Map<string, Set<string>>()
   const outOf = new Map<string, Set<string>>()
   const add = (index: Map<string, Set<string>>, key: string, value: string) => void (index.get(key)?.add(value) ?? index.set(key, new Set([value])))
-  for (const r of relationships) {
+  for (const r of links) {
     if (r.from === r.to || !byId.has(r.from) || !byId.has(r.to)) continue
     add(into, r.to, r.from)
     add(outOf, r.from, r.to)

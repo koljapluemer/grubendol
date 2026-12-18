@@ -1,14 +1,14 @@
 // What a graph shows at the moment: what is loaded, unfolded, placed and open. Every change gives a new view, and
 // nothing here knows about React or the screen. GraphView.tsx draws it.
-import type { Card, Relationship } from './model.ts'
+import type { Card } from './model.ts'
 import type { Size } from './geometry.ts'
 import type { Layout } from './layout.ts'
-import type { Neighbourhood, Surroundings } from './store.ts'
+import type { Joint, Neighbourhood, Surroundings } from './store.ts'
 import { without } from './unfold.ts'
 
 export type View = {
   hood: Neighbourhood
-  /** Everything loaded so far. Its links also lead to cards that aren't shown. */
+  /** Everything loaded so far. Its joints also lead to cards that aren't shown. */
   known: Surroundings
   /** The cards that were unfolded, and which card each was unfolded from. Those unfolded first come first. */
   visitors: Map<string, string>
@@ -16,17 +16,17 @@ export type View = {
   sizes: Map<string, Size>
   /** Missing until the cards have been measured. Unfolded cards are added once they have been, too. */
   layout?: Layout
-  /** The cards and links whose details are open. */
+  /** The cards and joints whose details are open. */
   open: Set<string>
 }
 
 export const viewOf = (hood: Neighbourhood): View => ({
-  hood, known: { ...hood, relationships: [...hood.relationships, ...hood.beyond] }, visitors: new Map(), sizes: new Map(), open: new Set(),
+  hood, known: { ...hood, joints: [...hood.joints, ...hood.beyond] }, visitors: new Map(), sizes: new Map(), open: new Set(),
 })
 
 export type Contents = {
   cards: Map<string, Card>
-  links: Relationship[]
+  joints: Joint[]
   /** The linked cards that aren't shown, for each card that has any. */
   beyond: Map<string, Set<string>>
 }
@@ -34,10 +34,10 @@ export type Contents = {
 export function contentsOf({ hood, known, visitors }: Pick<View, 'hood' | 'known' | 'visitors'>): Contents {
   const cards = new Map([...hood.nodes, ...known.nodes.filter((n) => visitors.has(n.id))].map((n) => [n.id, n]))
   const beyond = new Map<string, Set<string>>()
-  for (const { from, to } of known.relationships) for (const [here, there] of [[from, to], [to, from]]) {
-    if (cards.has(here) && !cards.has(there)) beyond.set(here, (beyond.get(here) ?? new Set()).add(there))
+  for (const j of known.joints) for (const here of j.cards) if (cards.has(here)) for (const there of j.cards) {
+    if (!cards.has(there)) beyond.set(here, (beyond.get(here) ?? new Set()).add(there))
   }
-  return { cards, links: known.relationships.filter((r) => cards.has(r.from) && cards.has(r.to)), beyond }
+  return { cards, joints: known.joints.filter((j) => j.cards.every((id) => cards.has(id))), beyond }
 }
 
 const merged = <T>(a: Map<string, T>, b: Map<string, T>) => new Map([...a, ...b])
@@ -52,8 +52,9 @@ export function unfold(view: View, from: string, found: Surroundings): View {
   return {
     ...view,
     known: {
-      nodes: joined(known.nodes, found.nodes), relationships: joined(known.relationships, found.relationships),
-      assertions: merged(known.assertions, found.assertions), verdicts: merged(known.verdicts, found.verdicts),
+      nodes: joined(known.nodes, found.nodes), joints: joined(known.joints, found.joints), stated: merged(known.stated, found.stated),
+      evidence: known.evidence.union(found.evidence), judgements: merged(known.judgements, found.judgements), verdicts: merged(known.verdicts, found.verdicts),
+      weights: merged(known.weights, found.weights), ranges: merged(known.ranges, found.ranges),
       contributions: merged(known.contributions, found.contributions),
     },
     // Whichever card showed another first keeps it, should two be unfolded at once.
@@ -65,11 +66,12 @@ export function unfold(view: View, from: string, found: Surroundings): View {
 export function fold(view: View, id: string): View {
   const gone = new Set<string>()
   for (const [visitor, from] of view.visitors) if (from === id || gone.has(from)) gone.add(visitor)
-  const links = view.known.relationships.filter((r) => gone.has(r.from) || gone.has(r.to)).map((r) => r.id)
+  // Plates have a place of their own in the layout, so they have to go as well.
+  const all = gone.union(new Set(view.known.joints.filter((j) => j.cards.some((c) => gone.has(c))).map((j) => j.id)))
   const left = <T>(all: Map<string, T>) => new Map([...all].filter(([key]) => !gone.has(key)))
   return {
-    ...view, visitors: left(view.visitors), sizes: left(view.sizes), layout: view.layout && without(view.layout, gone),
-    open: view.open.difference(new Set([...gone, ...links])),
+    ...view, visitors: left(view.visitors), sizes: left(view.sizes), layout: view.layout && without(view.layout, all),
+    open: view.open.difference(all),
   }
 }
 

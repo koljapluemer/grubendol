@@ -1,7 +1,7 @@
 // Room for the cards that show when one is unfolded, and for their stubs, in a graph that is already laid out.
 // Nothing that is already there moves, so folding brings back the same picture.
 import type { Layout } from './layout.ts'
-import { boxAround, centerOf, overlap, type Box, type Size } from './geometry.ts'
+import { boxAround, centerOf, overlap, type Box, type Point, type Size } from './geometry.ts'
 import { HIT, route, runsBehind, straight, tangleOf, type Line } from './route.ts'
 import { SIDES, stubBox } from './stub.ts'
 
@@ -12,8 +12,8 @@ const GAP = 28
 /** How much further away a card may be to avoid one crossing. */
 const DETOUR = 150
 
-/** A card to add, and the one it was unfolded from. Those with a `stub` need room for that too. */
-export type Added = { id: string; from: string; size: Size; stub: boolean }
+/** Something to add, and the card it was unfolded from or the point it should be near. Those with a `stub` need room for that too. */
+export type Added = { id: string; size: Size; stub: boolean } & ({ from: string } | { near: Point })
 
 /**
  * Places each added card near the one it was unfolded from, where it covers nothing and its links cross little, and
@@ -24,21 +24,23 @@ export function extend(layout: Layout, added: Added[], links: Line[], grown: Map
   const sides = new Map(layout.sides)
   const lines = new Map([...layout.lines, ...links.map((l): [string, Line] => [l.id, l])])
   const stubBoxes = new Map([...sides].map(([id, side]): [string, Box] => [`stub ${id}`, stubBox(boxes.get(id)!, side)]))
-  const labels = [...layout.routes].map(([id, r]) => boxAround(r.label, layout.lines.get(id)!.label))
+  // The legs of plates have no label.
+  const labels = [...layout.routes].filter(([id]) => layout.lines.get(id)!.label.width).map(([id, r]) => boxAround(r.label, layout.lines.get(id)!.label))
   const taken = [...boxes.values(), ...grown.values(), ...labels, ...stubBoxes.values()]
   const behind = (box: Box) => [...layout.routes.values()].filter((r) => runsBehind(r, box)).length
   const freeSides = (card: Box) => SIDES.filter((side) => !taken.some((b) => overlap(b, stubBox(card, side), 2)))
 
-  for (const { id, from, size, stub } of added) {
-    const start = centerOf(boxes.get(from)!)
+  for (const { id, size, stub, ...place } of added) {
+    const start = 'near' in place ? place.near : centerOf(boxes.get(place.from)!)
     const placed = [...lines.values()].filter((l) => boxes.has(l.from) && boxes.has(l.to)).map((l) => straight(boxes, l))
     const ends = links.flatMap((l) => (l.from === id ? [l.to] : l.to === id ? [l.from] : [])).filter((end) => boxes.has(end))
     const tangled = (box: Box) => ends.reduce((sum, end) =>
       sum + tangleOf({ from: id, to: end, a: centerOf(box), b: centerOf(boxes.get(end)!) }, boxes, placed), behind(box) * HIT)
+    const closest = 'near' in place ? 0 : STEP * 3
     let best: Box | undefined
     let least = Infinity
     // There is always room further out, and nothing further out than the cost of the best place can be better.
-    for (let r = STEP * 3; r / DETOUR < least; r += STEP) {
+    for (let r = closest; r / DETOUR < least; r += STEP) {
       for (let i = 0; i < ANGLES; i++) {
         const angle = (2 * Math.PI * i) / ANGLES
         const box = boxAround({ x: start.x + Math.cos(angle) * r, y: start.y + Math.sin(angle) * r }, size)

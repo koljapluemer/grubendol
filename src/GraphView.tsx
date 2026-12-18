@@ -2,12 +2,13 @@
 // layout.ts where cards go, and unfold.ts where those go that are added by unfolding a card.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Controls, MarkerType, ReactFlow, useNodesInitialized, useOnViewportChange, useReactFlow, type OnNodesChange, type Viewport } from '@xyflow/react'
-import type { Relationship } from './model.ts'
-import type { Neighbourhood, Store } from './store.ts'
+import type { Joint, Neighbourhood, Store } from './store.ts'
 import { Card, GraphContext, Link, type CardNode, type LinkEdge } from './Card.tsx'
 import { placeOnRings, radial } from './layout.ts'
-import { boxAround, type Box, type Size } from './geometry.ts'
-import { shorten } from './route.ts'
+import { boxAround, centerOf, type Box, type Size } from './geometry.ts'
+import { halves, shorten } from './route.ts'
+import { isLine, legsOf, lineOf, withHubs } from './hub.ts'
+import { Hyperedges, type Leg, type Plate } from './Hyperedges.tsx'
 import { controlScale } from './stub.ts'
 import { extend } from './unfold.ts'
 import { closeAll, contentsOf, fold, measure, toggle, unfold, viewOf } from './view.ts'
@@ -67,6 +68,29 @@ function useReveal(pane: React.RefObject<HTMLDivElement | null>) {
   return { reveal, back }
 }
 
+/** How far each layer shifts on the screen, in pixels: at most this much from the pointer, and as much again from moving the view. */
+const DEPTH = 5
+
+/** Shifts what floats above the cards a little as the view or the pointer moves, so that it can be told from the ground. */
+function useParallax(pane: React.RefObject<HTMLDivElement | null>) {
+  const now = useRef({ x: 0, y: 0, zoom: 1, left: 0, top: 0 })
+  return useCallback(({ view, pointer }: { view?: Viewport; pointer?: { clientX: number; clientY: number } }) => {
+    const { current: element } = pane
+    if (!element || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const { offsetWidth: width, offsetHeight: height } = element, n = now.current
+    if (view) Object.assign(n, view)
+    if (pointer) {
+      const box = element.getBoundingClientRect()
+      n.left = ((pointer.clientX - box.x) / width - 0.5) * 2
+      n.top = ((pointer.clientY - box.y) / height - 0.5) * 2
+    }
+    // The middle of a graph is at 0, so nothing shifts while that is in the middle of the page.
+    const along = (moved: number, at: number) => ((Math.tanh(moved) - at) * DEPTH) / n.zoom
+    element.style.setProperty('--px', along(n.x / width - 0.5, n.left).toFixed(2))
+    element.style.setProperty('--py', along(n.y / height - 0.5, n.top).toFixed(2))
+  }, [pane])
+}
+
 /** `VITE_LAYOUT=elk` places cards with ELK instead, to compare on graphs that our own placement handles badly. */
 const placement = async () => import.meta.env.VITE_LAYOUT === 'elk' ? (await import('./elk.ts')).placeWithElk : placeOnRings
 
@@ -79,7 +103,7 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
   const middle = hood.question.id
   const [view, setView] = useState(() => viewOf(hood))
   const { known, visitors, sizes, layout, open } = view
-  const { cards, links, beyond } = useMemo(() => contentsOf({ hood, known, visitors }), [hood, known, visitors])
+  const { cards, joints, beyond } = useMemo(() => contentsOf({ hood, known, visitors }), [hood, known, visitors])
   const pane = useRef<HTMLDivElement>(null)
   const [hovered, hover] = useHovered()
   const [shown, setShown] = useState(false)
@@ -87,7 +111,11 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
   const { reveal, back } = useReveal(pane)
 
   // Set directly, because drawing everything again on each step of a zoom would be slow.
-  useOnViewportChange({ onChange: useCallback(({ zoom }: Viewport) => pane.current?.style.setProperty('--control-scale', String(controlScale(zoom))), []) })
+  const shift = useParallax(pane)
+  useOnViewportChange({ onChange: useCallback((to: Viewport) => {
+    pane.current?.style.setProperty('--control-scale', String(controlScale(to.zoom)))
+    shift({ view: to })
+  }, [shift]) })
 
   const labelSize = (id: string) => {
     const badge = pane.current!.querySelector<HTMLElement>(`[data-link="${id}"]`)
@@ -127,13 +155,16 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
     if (!layout) return
     const added = [...visitors].filter(([id]) => !layout.boxes.has(id)).map(([id, from]) => ({ id, from, size: sizeOf(id), stub: beyond.has(id) }))
     if (!added.length || added.some((a) => !a.size.height)) return
-    const lines = links.filter((r) => !layout.lines.has(r.id)).map(({ id, from, to }) => ({ id, from, to, label: labelSize(id) }))
-    const grown = new Map([...open].filter((id) => layout.boxes.has(id)).map((id) => [id, { ...layout.boxes.get(id)!, ...sizeOf(id) }]))
-    const next = extend(layout, added, lines, grown)
+    const fresh = joints.filter((j) => (isLine(j) ? !layout.lines.has(j.id) : !layout.boxes.has(j.id)))
+    const lines = fresh.filter(isLine).map((j) => lineOf(j, labelSize(j.id)))
+    const grown = new Map([...open].filter((id) => cards.has(id) && layout.boxes.has(id)).map((id) => [id, { ...layout.boxes.get(id)!, ...sizeOf(id) }]))
+    const next = withHubs(extend(layout, added, lines, grown), fresh.filter((j) => !isLine(j)), labelSize, grown)
     setView((v) => (v.layout === layout ? { ...v, layout: next } : v))
     reveal([...new Set(added.flatMap((a) => [a.id, a.from]))].map((id) => next.boxes.get(id)!), false)
   }, [sizes, visitors, layout])
 
+  /** The middle of a link's label or a hyperedge's plate. */
+  const plateAt = (id: string) => (cards.has(id) ? undefined : layout?.routes.get(id)?.label ?? (layout?.boxes.has(id) ? centerOf(layout.boxes.get(id)!) : undefined))
   const onUnfold = async (id: string) => {
     const found = await store.cards([...beyond.get(id) ?? []].slice(0, AT_ONCE))
     setView((v) => unfold(v, id, found))
@@ -145,7 +176,7 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
     if (!next.open.size) back()
     // Its full size is only known once it is drawn.
     else if (next.open.has(id)) requestAnimationFrame(() => {
-      const box = layout?.boxes.get(id), label = layout?.routes.get(id)?.label
+      const box = layout?.boxes.get(id), label = plateAt(id)
       const card = pane.current?.querySelector<HTMLElement>(`.react-flow__node[data-id="${id}"]`)
       if (box && card) reveal([{ ...box, height: card.offsetHeight }], true)
       else if (label) reveal([boxAround(label, labelSize(id))], true)
@@ -163,17 +194,17 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
   // Whatever is hovered stands out together with what it is linked to.
   const near = useMemo(() => {
     const found = new Set<string>()
-    for (const r of links) if ([r.id, r.from, r.to].includes(hovered!)) for (const id of [r.id, r.from, r.to]) found.add(id)
+    if (hovered) for (const j of joints) if ([j.id, j.onto, ...(j.onto ? j.from : j.cards)].includes(hovered)) for (const id of [j.id, j.onto, ...(j.onto ? j.from : j.cards)]) if (id) found.add(id)
     if (hovered && cards.has(hovered)) found.add(hovered)
     return found
-  }, [links, cards, hovered])
+  }, [joints, cards, hovered])
   const look = (id: string) => (near.size ? (near.has(id) ? 'near' : 'far') : '')
 
-  // A belief's link to the question in the middle stands out, and links to other questions step back.
-  const weight = ({ from, to }: Relationship) => {
-    const others = [from, to].filter((id) => id !== middle).map((id) => cards.get(id)!.type)
+  // An answer's link to the question in the middle stands out, and links to other questions step back.
+  const weight = (j: Joint) => {
+    const others = j.cards.filter((id) => id !== middle).map((id) => cards.get(id)!.type)
     if (others.includes('question')) return 'aside'
-    return others.length === 1 && others[0] === 'belief' ? 'main' : ''
+    return others.length === 1 && j.record.type === 'hyperedge' ? 'main' : ''
   }
 
   const unfolded = new Set(visitors.values())
@@ -183,33 +214,48 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
       id, type: 'card', position: box ?? { x: 0, y: 0 }, measured: sizes.get(id), zIndex: isOpen ? 1000 : 0,
       className: `${look(id)} ${visitors.has(id) ? 'visitor' : ''} ${box || !layout ? '' : 'measuring'}`,
       data: {
-        record, middle: id === middle, assertions: known.assertions.get(id) ?? [], open: isOpen, height: box?.height,
+        record, middle: id === middle, open: isOpen, height: box?.height,
         stub: side && { side, more: beyond.get(id)?.size ?? 0, unfolded: unfolded.has(id) },
       },
     }
   })
   const boxOf = (id: string) => ({ ...layout!.boxes.get(id)!, ...(open.has(id) ? sizeOf(id) : {}) })
   const tint = useTint()
-  const edges = links.map((r): LinkEdge => {
-    const route = layout?.routes.get(r.id), color = tint('label', r.label), className = `${look(r.id)} ${weight(r)}`
+  const lookOf = (j: Joint) => `${look(j.id)} ${weight(j)}`
+  const routeOf = (id: string, from: Box, to: Box) => { const route = layout?.routes.get(id); return route && shorten(route, from, to) }
+  // Links and answers lie on the ground with the cards, and all other hyperedges float above.
+  const edges = joints.filter((j) => j.layer === 0).map((j): LinkEdge => {
+    const { id, from: [from], to: [to], record } = j, label = record.type === 'link' ? record.label : 'answers'
+    const color = record.type === 'link' ? tint('label', label) : undefined, className = lookOf(j)
     return {
-      id: r.id, type: 'link', source: r.from, target: r.to, label: r.label, className, focusable: false,
-      data: {
-        record: r, assertions: known.assertions.get(r.id) ?? [], open: open.has(r.id), tint: color, look: className,
-        route: route && shorten(route, boxOf(r.from), boxOf(r.to)),
-      },
+      id, type: 'link', source: from, target: to, label, className, focusable: false,
+      data: { joint: j, open: open.has(id), tint: color, look: className, route: layout && routeOf(id, boxOf(from), boxOf(to)) },
       markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18, color },
     }
   })
-  return <GraphContext.Provider value={{ hover, toggle: onToggle, unfold: onUnfold, fold: onFold, verdicts: known.verdicts, contributions: known.contributions }}><ReactFlow<CardNode, LinkEdge>
+  const layers = new Map(joints.map((j) => [j.id, j.layer]))
+  const plates = joints.filter((j) => j.layer > 0).map((j): Plate => {
+    const at = plateAt(j.id), state = { joint: j, at, look: lookOf(j), open: open.has(j.id) }
+    if (!layout || !at) return { ...state, legs: [] }
+    if (isLine(j)) {
+      const { from, to } = lineOf(j, { width: 0, height: 0 }), route = routeOf(j.id, boxOf(from), boxOf(to))!
+      return { ...state, legs: halves(route).map((half, i) => ({ ...half, arrow: i === 1 && j.to.length > 0, foot: 0 })) }
+    }
+    return { ...state, legs: legsOf(j).flatMap(({ id, member }): Leg[] => {
+      const route = routeOf(id, cards.has(member) ? boxOf(member) : layout.boxes.get(member)!, layout.boxes.get(j.id)!)
+      return route ? [{ card: route.start, control: route.control, plate: route.end, arrow: !j.from.includes(member), foot: layers.get(member) ?? 0 }] : []
+    }) }
+  })
+  return <GraphContext.Provider value={{ known, hover, toggle: onToggle, unfold: onUnfold, fold: onFold }}><ReactFlow<CardNode, LinkEdge>
     ref={pane} className={shown ? '' : 'measuring'} inert={!shown} nodes={nodes} edges={edges}
     nodeTypes={nodeTypes} edgeTypes={edgeTypes} onNodesChange={onNodesChange}
     onNodeClick={(_, n) => { if (n.data.record.type === 'question' && n.id !== middle) onMove(n.id) }}
-    onPaneClick={onCloseAll}
+    onPaneClick={onCloseAll} onMouseMove={(e) => shift({ pointer: e })}
     onNodeMouseEnter={(_, n) => hover(n.id)} onNodeMouseLeave={() => hover()}
     onEdgeMouseEnter={(_, e) => hover(e.id)} onEdgeMouseLeave={() => hover()}
     nodesDraggable={false} nodesConnectable={false} nodesFocusable={false} elementsSelectable={false}
     minZoom={0.02} maxZoom={2}>
+    <Hyperedges plates={plates} />
     <Controls showInteractive={false} />
   </ReactFlow></GraphContext.Provider>
 }

@@ -7,7 +7,7 @@
   --edge: light-dark(#d5d6d8, #3c3f44);
   --line: light-dark(#a9acb0, #5d6168);
   --accent: light-dark(#5a4fb0, #aba2f5);
-  --belief: light-dark(#e9e6fa, #322e52);
+  --claim: light-dark(#e9e6fa, #322e52);
   font: 14px/1.4 system-ui, sans-serif;
   color: var(--ink);
   background: var(--page);
@@ -72,16 +72,33 @@ main { position: relative; flex: 1; min-height: 0; }
 .badge.far { opacity: .12; }
 .badge.near { z-index: 1; }
 
+/* What floats above the cards. GraphView.tsx shifts it through --px and --py, and the shadows stay on the ground. */
+.react-flow { --px: 0; --py: 0; }
+.shadows, .legs { position: absolute; overflow: visible; width: 1px; height: 1px; fill: none; pointer-events: none; }
+.shadows { z-index: 1; stroke: light-dark(#0003, #000b); filter: blur(3px); }
+.shadows ellipse { fill: light-dark(#0003, #000b); stroke: none; }
+.legs { z-index: 2; }
+.legs .reach { stroke: transparent; stroke-width: 14; pointer-events: stroke; }
+.shadows g, .legs > g { transition: opacity .15s; }
+.shadows .far, .legs .far { opacity: .12; }
+.plate { z-index: 11; font-weight: 600; box-shadow: 0 1px 0 currentColor, 0 2px 5px #0004; }
+.plate.open { font-weight: 400; }
+
+/* How likely a claim is, from 0 on the left to 1 on the right. */
+.likely { margin-top: 8px; }
+.likely .scale { position: relative; display: block; height: 6px; background: var(--edge); border-radius: 3px; }
+.likely .scale i { position: absolute; top: 0; height: 100%; background: var(--accent); border-radius: 3px; }
+
 /* Unfolded cards and their labels, until they have a place. */
 .react-flow__node.measuring, .badge.measuring { opacity: 0; pointer-events: none; }
 .badge.open { z-index: 1001; width: 250px; padding: 6px 12px; white-space: normal; border-radius: 10px; opacity: 1; box-shadow: 0 6px 20px #0003; }
 .badge > button { display: block; }
 a svg { vertical-align: -1px; }
 
-/* What a record is shows in its shape as well as its colour: beliefs are filled and rounded, evidence is a
+/* What a record is shows in its shape as well as its colour: claims are filled and rounded, evidence is a
    square-cornered slip with a bar like a quote's, and questions are pills. Only the one in the middle is solid. */
 .card { position: relative; width: 260px; padding: 9px 12px; background: var(--card); border: 1px solid var(--edge); }
-.card.belief { padding: 11px 14px; background: var(--belief); border: 2px solid var(--accent); border-radius: 12px; font-size: 15px; font-weight: 600; }
+.card.claim { padding: 11px 14px; background: var(--claim); border: 2px solid var(--accent); border-radius: 12px; font-size: 15px; font-weight: 600; }
 .card.evidence { border-left: 4px solid var(--line); font-size: 13px; }
 .card.question { width: 220px; padding: 7px 16px; background: var(--page); color: var(--quiet); border: 1px solid var(--line); border-radius: 20px; font-size: 13px; }
 .card.question:hover { color: var(--ink); border-color: var(--ink); }
@@ -125,6 +142,7 @@ a svg { vertical-align: -1px; }
 .details ul { display: grid; gap: 6px; margin: 8px 0; }
 .details li { padding-left: 8px; border-left: 4px solid var(--line); border-radius: 2px; }
 .details .quiet { display: block; font-size: 12px; }
+.details section { margin-top: 8px; }
 .details .quiet + .quiet { margin-top: 6px; }
 .card.middle .details, .card.middle .details .quiet { color: inherit; }
 blockquote { margin: 0; padding-left: 8px; border-left: 2px solid var(--line); font-style: italic; }

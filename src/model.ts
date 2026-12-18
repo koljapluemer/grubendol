@@ -16,22 +16,39 @@ type Base = Identified & { contribution: string }
 /**
  * A record that doesn't belong in the graph at all, and that no next version could fix, is withdrawn by a version that repeats it
  * with `withdrawn: true`. A version without it brings it back. `sameAs` names the record it duplicates, which stays.
- * A false belief or weak evidence isn't withdrawn, but judged and argued against.
+ * A false assertion or a weak source isn't withdrawn, but judged and argued against.
  */
 type Withdrawable = { withdrawn?: true; sameAs?: string }
 
+/** The smallest possible reference. `ids` are DOIs, arXiv, PubMed or PMC numbers, or web addresses. Whatever else there is to say about a source is an assertion about it. */
+export type Source = Base & Withdrawable & { type: 'source'; title: string; ids: string[] }
 export type Question = Base & Withdrawable & { type: 'question'; text: string }
-/** The text starts with "~ ", which marks it as something somebody could say, not necessarily a fact. */
-export type Belief = Base & Withdrawable & { type: 'belief'; text: string }
-/** `visual` names a file in src/visuals/, which draws what the source shows. */
-export type Evidence = Base & Withdrawable & { type: 'evidence'; text: string; source: { title: string; url?: string }; quote?: string; visual?: string }
-/** A judgement of exactly one other record, worded so that it could be made about any topic. Best taken from the phrases. */
-export type Assertion = Base & Withdrawable & { type: 'assertion'; text: string; target: string }
-/** Reads as a sentence: from, label, to. The label is for people, and best taken from the phrases. No code may depend on its wording.
- * It only connects questions, beliefs and evidence, so that everything it says can be drawn as a card or a line. */
-export type Relationship = Base & Withdrawable & { type: 'relationship'; from: string; to: string; label: string }
-/** One author's verdict on one version of an assertion or relationship, so that it never carries over to a later wording. */
-export type Evaluation = Base & { type: 'evaluation'; target: string; targetVersion: number; agrees: boolean }
+/** Something somebody could say, not necessarily a fact, which the "~ " at its start marks. With `about`, it judges that one record. */
+export type Assertion = Base & Withdrawable & { type: 'assertion'; text: string; about?: string }
+/** Reads as a sentence: from, label, to. Only for sorting and finding the way, so no code may depend on the label's wording. */
+export type Link = Base & Withdrawable & { type: 'link'; from: string; to: string; label: string }
+
+/**
+ * The only connections with a meaning that code may use. The list may grow slowly, but is never free text.
+ * - `states`: if the source is sound, the assertion is true. Holds what the source says in its own words, or shows.
+ * - `answers`: these are possible answers to the question. It doesn't say that they exclude each other.
+ * - `implies`: if all of `from` are true, so is `to`.
+ * - `contradicts`: if all of `from` are true, `to` is not.
+ * - `at-most-one`: no two of `from` are true together.
+ * - `at-least-one`: one or more of `from` is true.
+ * `to` can also be a source, which is then sound or not, or another hyperedge, which then holds or not.
+ */
+export const KINDS = ['states', 'answers', 'implies', 'contradicts', 'at-most-one', 'at-least-one'] as const
+export type Kind = typeof KINDS[number]
+/** `weight` is how likely the rule is to hold, from 0 to 1, as its author sees it. Others give theirs in an evaluation. */
+export type Hyperedge = Base & Withdrawable & {
+  type: 'hyperedge'; kind: Kind; from: string[]; to?: string; weight?: number
+  /** Only for `states`. `where` is the place in the source, and `visual` names a file in src/visuals/, which draws what the source shows. */
+  where?: string; quote?: string; visual?: string
+}
+/** One author's verdict on one version of a record, so that it never carries over to a later wording: whether they agree with
+ * a link or a judgement, or the weight they give a hyperedge. */
+export type Evaluation = Base & { type: 'evaluation'; target: string; targetVersion: number; agrees?: boolean; weight?: number }
 
 /**
  * Where a phrase sits among all others: those that mean nearly the same have nearly the same colour. `hue` is in degrees,
@@ -42,13 +59,15 @@ export type Color = { hue: number; strength: number }
 export type Phrase = Base & Withdrawable & { type: 'phrase'; text: string; color: Color } & (
   | { use: 'assertion'; about: Target[] }
   | { use: 'label'; from: Card['type'][]; to: Card['type'][] })
-/** What an assertion can be about. */
-export type Target = Card['type'] | 'relationship'
 
 /** What is drawn as a card. */
-export type Card = Question | Belief | Evidence
-export type Primitive = Card | Assertion
-export type Entry = Primitive | Relationship | Evaluation | Phrase | Contribution
+export type Card = Question | Assertion
+/** What an assertion can be about. */
+export type Target = 'source' | 'question' | 'assertion' | 'link' | 'hyperedge'
+export type Entry = Source | Question | Assertion | Link | Hyperedge | Evaluation | Phrase | Contribution
+
+/** Everything a hyperedge connects. */
+export const membersOf = (h: Hyperedge) => (h.to === undefined ? h.from : [...h.from, h.to])
 
 /** What a phrase is found by. */
 export const phraseKey = (use: Phrase['use'], text: string) => `${use} ${text}`
@@ -66,17 +85,24 @@ export function latestOf(entries: Iterable<Entry>): Map<string, Entry> {
   return latest
 }
 
+/** The records that one can't be understood without. */
+export const restsOn = (e: Entry): string[] =>
+  e.type === 'link' ? [e.from, e.to] : e.type === 'hyperedge' ? membersOf(e) : e.type === 'assertion' && e.about ? [e.about] : []
+
 /**
- * Given the latest version of each record, those that a withdrawn one takes out of view with it: links to and from it, and assertions about it or about those links.
+ * Given the latest version of each record, those that a withdrawn one takes out of view with it: what connects it, what judges it, and what builds on those.
  * They aren't wrong, so they are no problem, but someone should point them at the record it is the same as, or withdraw them too.
  */
 export function hiddenWith(all: Map<string, Entry>): Map<string, string> {
   const hidden = new Map<string, string>()
   const gone = (id: string) => isWithdrawn(all.get(id)) || hidden.has(id)
-  for (const pass of ['relationship', 'assertion'] as const) for (const e of all.values()) {
-    if (e.type !== pass || isWithdrawn(e)) continue
-    const cause = (e.type === 'relationship' ? [e.from, e.to] : [e.target]).find(gone)
-    if (cause) hidden.set(e.id, cause)
+  for (let changed = true; changed;) {
+    changed = false
+    for (const e of all.values()) {
+      if (isWithdrawn(e) || hidden.has(e.id)) continue
+      const cause = restsOn(e).find(gone)
+      if (cause) { hidden.set(e.id, cause); changed = true }
+    }
   }
   return hidden
 }

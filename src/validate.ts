@@ -1,20 +1,31 @@
 // What makes records invalid. Only the check and the tests need it, so it isn't part of the page.
-import { isWithdrawn, latestOf, phraseKey, type Entry } from './model.ts'
+import { isWithdrawn, KINDS, latestOf, membersOf, phraseKey, restsOn, type Entry, type Kind } from './model.ts'
+import { identifier } from './source.ts'
 
 const WITHDRAWABLE = ['withdrawn', 'sameAs']
 const FIELDS: Record<Entry['type'], { required: string[]; optional?: string[] }> = {
+  source: { required: ['title', 'ids'], optional: WITHDRAWABLE },
   question: { required: ['text'], optional: WITHDRAWABLE },
-  belief: { required: ['text'], optional: WITHDRAWABLE },
-  evidence: { required: ['text', 'source'], optional: ['quote', 'visual', ...WITHDRAWABLE] },
-  assertion: { required: ['text', 'target'], optional: WITHDRAWABLE },
-  relationship: { required: ['from', 'to', 'label'], optional: WITHDRAWABLE },
-  evaluation: { required: ['target', 'targetVersion', 'agrees'] },
+  assertion: { required: ['text'], optional: ['about', ...WITHDRAWABLE] },
+  link: { required: ['from', 'to', 'label'], optional: WITHDRAWABLE },
+  hyperedge: { required: ['kind', 'from'], optional: ['to', 'weight', 'where', 'quote', 'visual', ...WITHDRAWABLE] },
+  evaluation: { required: ['target', 'targetVersion'], optional: ['agrees', 'weight'] },
   phrase: { required: ['use', 'text', 'color'], optional: ['about', 'from', 'to', ...WITHDRAWABLE] },
   contribution: { required: ['author', 'context'] },
 }
 const BASE = ['type', 'id', 'version', 'created']
-const CARDS = ['question', 'belief', 'evidence']
-const TARGETS = [...CARDS, 'relationship']
+const CARDS = ['question', 'assertion']
+const TARGETS = [...CARDS, 'source', 'link', 'hyperedge']
+/** What each kind of hyperedge leads from and to, and how many it takes at least. */
+const SHAPES: Record<Kind, { from: string; least: number; most?: number; to?: string[] }> = {
+  states: { from: 'source', least: 1, most: 1, to: ['assertion'] },
+  answers: { from: 'assertion', least: 1, to: ['question'] },
+  implies: { from: 'assertion', least: 1, to: ['assertion', 'source', 'hyperedge'] },
+  contradicts: { from: 'assertion', least: 1, to: ['assertion', 'source', 'hyperedge'] },
+  'at-most-one': { from: 'assertion', least: 2 },
+  'at-least-one': { from: 'assertion', least: 2 },
+}
+const isWeight = (w: unknown) => typeof w === 'number' && w >= 0 && w <= 1
 /** In lower case, because GitHub treats "Ada" and "ada" as the same account. */
 const LOGIN = /^[a-z0-9][a-z0-9-]{0,38}$/
 const UUID_V7 = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
@@ -58,20 +69,27 @@ export function problemsIn(entries: Entry[]): string[] {
       else if (typeOf(has.sameAs as string) !== e.type) say(`can only be the same as another ${e.type}`)
     }
     if (e.type === 'question' && !e.text?.endsWith('?')) say('must end with a question mark')
-    if (e.type === 'belief' && !/^~ \S/.test(e.text ?? '')) say('must start with "~ "')
-    if (e.type === 'evidence') {
-      if (!e.source?.title) say('the source needs a title')
-      if (e.source?.url !== undefined && !/^https?:\/\//.test(e.source.url)) say('the source\'s url must start with http:// or https://')
-      if (e.visual !== undefined && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.visual)) say('the visual must be a name in lower case with hyphens')
+    if (e.type === 'assertion') {
+      if (!/^~ \S/.test(e.text ?? '')) say('must start with "~ "')
+      if (e.about !== undefined && !TARGETS.includes(typeOf(e.about)!)) say(`can't be about ${typeOf(e.about) ?? 'something missing'}`)
     }
-    // A reason for an assertion or a link would only show once that is opened. README.md says what to write instead.
-    if (e.type === 'assertion' && !TARGETS.includes(typeOf(e.target)!)) say(`can't be about ${typeOf(e.target) ?? 'something missing'}`)
-    if (e.type === 'relationship') {
-      const ends = (end: string) => ['relationship', 'assertion'].includes(typeOf(end)!)
-        ? ' (write what it skips as a belief, or link the reason to the record it judges)' : ''
-      if (!CARDS.includes(typeOf(e.from)!)) say(`can't start at ${typeOf(e.from) ?? 'something missing'}${ends(e.from)}`)
-      if (!CARDS.includes(typeOf(e.to)!)) say(`can't lead to ${typeOf(e.to) ?? 'something missing'}${ends(e.to)}`)
+    if (e.type === 'source' && !(Array.isArray(e.ids) && e.ids.every((i) => typeof i === 'string' && i.trim()))) say('"ids" must be a list of identifiers, which may be empty')
+    if (e.type === 'link') {
+      if (!CARDS.includes(typeOf(e.from)!)) say(`can't start at ${typeOf(e.from) ?? 'something missing'}`)
+      if (!CARDS.includes(typeOf(e.to)!)) say(`can't lead to ${typeOf(e.to) ?? 'something missing'}`)
       if (e.from === e.to) say('can\'t connect a record to itself')
+    }
+    if (e.type === 'hyperedge') {
+      const shape = KINDS.includes(e.kind) ? SHAPES[e.kind] : undefined
+      if (!shape || !Array.isArray(e.from)) { say(`the kind must be one of ${KINDS.join(', ')}, and "from" a list`); continue }
+      if (e.from.length < shape.least || e.from.length > (shape.most ?? Infinity)) say(`"${e.kind}" needs ${shape.most ? 'exactly' : 'at least'} ${shape.least} in "from"`)
+      for (const id of e.from) if (typeOf(id) !== shape.from) say(`"${e.kind}" can't start at ${typeOf(id) ?? 'something missing'}`)
+      if (!shape.to) { if (e.to !== undefined) say(`"${e.kind}" has no "to"`) }
+      else if (!shape.to.includes(typeOf(e.to!)!)) say(`"${e.kind}" can't lead to ${typeOf(e.to!) ?? 'something missing'}`)
+      if (new Set(membersOf(e)).size < membersOf(e).length) say('can\'t hold the same record twice')
+      if (e.kind === 'answers' ? e.weight !== undefined : !isWeight(e.weight)) say(e.kind === 'answers' ? 'has no weight' : 'needs a weight from 0 to 1')
+      if (e.kind !== 'states' && (e.where ?? e.quote ?? e.visual) !== undefined) say('only "states" can have a place, a quote or a visual')
+      if (e.visual !== undefined && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.visual)) say('the visual must be a name in lower case with hyphens')
     }
     if (e.type === 'phrase') {
       const { hue, strength } = e.color ?? {}
@@ -82,7 +100,10 @@ export function problemsIn(entries: Entry[]): string[] {
       if (!fits) say('must be an assertion "about" some types, or a label "from" some types "to" others')
     }
     if (e.type === 'evaluation') {
-      if (!['assertion', 'relationship'].includes(typeOf(e.target)!)) say('only assertions and relationships can be evaluated')
+      const target = versions.get(e.target)?.[0]
+      if (target?.type === 'hyperedge' ? target.kind === 'answers' || !isWeight(e.weight) || e.agrees !== undefined
+        : target?.type === 'link' || (target?.type === 'assertion' && target.about !== undefined) ? typeof e.agrees !== 'boolean' || e.weight !== undefined : true)
+        say('must give a hyperedge other than "answers" a weight, or say whether it agrees with a link or a judgement')
       else {
         const judged = versions.get(e.target)!.find((a) => a.version === e.targetVersion)
         if (!judged) say('evaluates a version that doesn\'t exist')
@@ -92,6 +113,16 @@ export function problemsIn(entries: Entry[]): string[] {
   }
 
   const latest = latestOf(entries)
+
+  // Whether a rule holds may depend on another rule, but in the end on something that isn't one. The same goes for judgements of judgements.
+  const settled = new Set<string>()
+  for (const start of latest.keys()) for (let path = [start]; path.length;) {
+    const id = path.at(-1)!, e = latest.get(id)
+    const next = e && restsOn(e).find((to) => !settled.has(to))
+    if (!next) { settled.add(id); path.pop(); continue }
+    if (path.includes(next)) { problems.push(`${latest.get(next)?.type} ${next}: rests on itself, through ${path.slice(path.indexOf(next) + 1).join(', ') || 'nothing else'}`); path.forEach((p) => settled.add(p)); break }
+    path.push(next)
+  }
 
   // The same judgement, link or card twice would split the evaluations and the links, and the same phrase twice could have two colours.
   // Adding from the same source again, or by a second run of the same search, makes such copies first, so they are caught here.
@@ -103,15 +134,21 @@ export function problemsIn(entries: Entry[]): string[] {
       if (same && same !== e.id && isWithdrawn(latest.get(same))) problems.push(`${e.type} ${e.id}: is the same as ${same}, which is withdrawn too, so name the one that stays`)
       continue
     }
-    const key = e.type === 'assertion' ? `${e.target} ${e.text}`
+    const key = e.type === 'assertion' ? `${e.about ?? ''} ${plain(e.text)}`
       : e.type === 'phrase' ? phraseKey(e.use, e.text)
-      : e.type === 'relationship' ? `${e.from} ${e.label} ${e.to}`
-      : e.type === 'question' || e.type === 'belief' ? `${e.type} ${plain(e.text)}`
-      : e.type === 'evidence' ? `evidence ${e.source?.url ?? e.source?.title} ${plain(e.text)}`
+      : e.type === 'link' ? `${e.from} ${e.label} ${e.to}`
+      : e.type === 'hyperedge' ? `${e.kind} ${e.from.toSorted().join(' ')} ${e.to ?? ''}${e.kind === 'states' ? ` ${e.where ?? ''} ${e.quote ?? ''}` : ''}`
+      : e.type === 'question' ? `question ${plain(e.text)}`
       : undefined
+    // Every identifier belongs to one source only. A source without any is found by its title.
+    if (e.type === 'source') for (const id of new Set(e.ids.length ? e.ids.map(identifier) : [plain(e.title)])) {
+      const first = taken.get(id)
+      if (first) problems.push(`source ${e.id}: ${id} is already there as ${first}, so withdraw one with "sameAs" naming the other`)
+      else taken.set(id, e.id)
+    }
     if (!key) continue
     const first = taken.get(key)
-    if (first) problems.push(`${e.type} ${e.id}: is already there as ${first}${e.type === 'phrase' || e.type === 'assertion' ? '' : ', so withdraw one with "sameAs" naming the other'}`)
+    if (first) problems.push(`${e.type} ${e.id}: is already there as ${first}${e.type === 'phrase' ? '' : ', so withdraw one with "sameAs" naming the other'}`)
     else taken.set(key, e.id)
   }
   return problems

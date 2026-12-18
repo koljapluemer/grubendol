@@ -2,7 +2,7 @@
 import { createContext, useContext } from 'react'
 import { phraseKey, type Color, type Phrase } from './model.ts'
 
-const css = ({ hue, strength }: Color) => `light-dark(oklch(0.5 ${strength * 0.16} ${hue}), oklch(0.78 ${strength * 0.14} ${hue}))`
+export const css = ({ hue, strength }: Color) => `light-dark(oklch(0.5 ${strength * 0.16} ${hue}), oklch(0.78 ${strength * 0.14} ${hue}))`
 
 export const Phrases = createContext<Map<string, Phrase>>(new Map())
 

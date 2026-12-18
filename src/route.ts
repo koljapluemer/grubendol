@@ -72,6 +72,17 @@ export function shorten(route: Route, from: Box, to: Box): Route {
   return start || end ? { ...cut(route, start, end), label: route.label } : route
 }
 
+/** The two parts of a link, from its ends to its label. Each is given from the card inwards. */
+export function halves(route: Route): { card: Point; control: Point; plate: Point }[] {
+  let t = 0.5, least = Infinity
+  for (let u = 0.1; u < 0.91; u += 0.01) {
+    const p = at(route, u), away = Math.hypot(p.x - route.label.x, p.y - route.label.y)
+    if (away < least) [t, least] = [u, away]
+  }
+  const { start, control, end } = route, plate = at(route, t)
+  return [{ card: start, control: mix(start, control, t), plate }, { card: end, control: mix(control, end, t), plate }]
+}
+
 function drawn(bow: Bow): Curve {
   const { start, end } = bow
   const points = Array.from({ length: STEPS + 1 }, (_, i) => at(bow, i / STEPS))
@@ -138,8 +149,8 @@ export function route(boxes: Map<string, Box>, lines: Line[], settled = new Map<
 
   // Short links have the least room for a label, so they choose first.
   const labels = new Map<number, Box>()
-  lines.forEach((l, i) => { if (settled.has(l.id)) labels.set(i, boxAround(settled.get(l.id)!.label, l.label)) })
-  for (const i of lines.map((_, i) => i).filter((i) => !labels.has(i)).sort((a, b) => chosen[a].c.length - chosen[b].c.length)) {
+  lines.forEach((l, i) => { if (settled.has(l.id) && l.label.width) labels.set(i, boxAround(settled.get(l.id)!.label, l.label)) })
+  for (const i of lines.map((_, i) => i).filter((i) => !labels.has(i) && lines[i].label.width).sort((a, b) => chosen[a].c.length - chosen[b].c.length)) {
     let least = Infinity
     for (let t = 0.14; t < 0.87; t += 0.04) {
       const box = boxAround(at(chosen[i].c, t), lines[i].label)
@@ -156,7 +167,8 @@ export function route(boxes: Map<string, Box>, lines: Line[], settled = new Map<
   const routes = new Map(lines.map((l, i): [string, Route] => {
     if (settled.has(l.id)) return [l.id, settled.get(l.id)!]
     const { start, control, end } = chosen[i].c
-    return [l.id, { start, control, end, label: centerOf(labels.get(i)!) }]
+    const label = labels.get(i)
+    return [l.id, { start, control, end, label: label ? centerOf(label) : at(chosen[i].c, 0.5) }]
   }))
   return { routes, cost: sum }
 }

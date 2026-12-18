@@ -3,19 +3,20 @@ import { addTo } from './collect.ts'
 import type { Neighbourhood } from './store.ts'
 import { boxAround, centerOf, overlap, type Box, type Point, type Size } from './geometry.ts'
 import { route, tangle, type Line, type Route } from './route.ts'
+import { isLine, lineOf, pairsOf, withHubs } from './hub.ts'
 import { outward, type Side } from './stub.ts'
 
 /**
  * Rings are placed as a tree, but a card can be linked to several others. So each card gets one parent that decides its place,
  * and all of its links are still drawn. A missing parent means the middle, one ring further out.
  */
-export function parentsIn({ question, nodes, relationships }: Neighbourhood) {
+export function parentsIn({ question, nodes, joints, evidence }: Neighbourhood) {
   const linked = new Map<string, Set<string>>(nodes.map((n) => [n.id, new Set()]))
-  for (const r of relationships) { linked.get(r.from)!.add(r.to); linked.get(r.to)!.add(r.from) }
+  for (const r of joints.flatMap(pairsOf)) { linked.get(r.from)!.add(r.to); linked.get(r.to)!.add(r.from) }
   const parents = new Map<string, string | undefined>()
   const atMiddle = linked.get(question.id)!
 
-  let ring = nodes.filter((n) => n.type === 'belief' && atMiddle.has(n.id)).map((n) => n.id)
+  let ring = nodes.filter((n) => n.type === 'assertion' && !evidence.has(n.id) && atMiddle.has(n.id)).map((n) => n.id)
   for (const id of ring) parents.set(id, question.id)
   let left = nodes.map((n) => n.id).filter((id) => id !== question.id && !parents.has(id))
   for (let first = true; left.length && (first || ring.length); first = false) {
@@ -123,17 +124,20 @@ const startsFor = (links: number) => Math.min(5, Math.floor(1e5 / links ** 2))
  */
 export async function radial(hood: Neighbourhood, sizeOf: (id: string) => Size, labelSizeOf: (id: string) => Size, place: Place): Promise<Layout> {
   const sizes = new Map(hood.nodes.map((n) => [n.id, sizeOf(n.id)]))
-  const lines: Line[] = hood.relationships.map(({ id, from, to }) => ({ id, from, to, label: labelSizeOf(id) }))
+  const lines = hood.joints.filter(isLine).map((j) => lineOf(j, labelSizeOf(j.id)))
+  const hubs = hood.joints.filter((j) => !isLine(j))
+  // Plates get their place last, but the cards they connect should be close to each other.
+  const pulls = [...lines, ...hubs.flatMap(pairsOf)]
   const middle = hood.question.id
   const first = parentsIn(hood)
   const boxes = await place(middle, first, sizes)
   let best = { boxes, ...route(boxes, lines) }
   const done = (): Layout => {
     const { boxes, routes } = best, center = centerOf(boxes.get(middle)!)
-    const stubs = new Set(hood.beyond.flatMap((r) => [r.from, r.to]).filter((id) => boxes.has(id)))
-    return { middle: center, boxes, routes, lines: new Map(lines.map((l) => [l.id, l])), sides: new Map([...stubs].map((id) => [id, outward(boxes.get(id)!, center)])) }
+    const stubs = new Set(hood.beyond.flatMap((j) => j.cards).filter((id) => boxes.has(id)))
+    return withHubs({ middle: center, boxes, routes, lines: new Map(lines.map((l) => [l.id, l])), sides: new Map([...stubs].map((id) => [id, outward(boxes.get(id)!, center)])) }, hubs, labelSizeOf)
   }
-  if (!tangle(boxes, lines)) return done()
+  if (!tangle(boxes, pulls)) return done()
 
   const ringOf = new Map([[middle, 0]])
   for (const [id, parent] of first) ringOf.set(id, parent ? ringOf.get(parent)! + 1 : 2)
@@ -144,20 +148,20 @@ export async function radial(hood: Neighbourhood, sizeOf: (id: string) => Size, 
   }
   const choices = new Map<string, string[]>()
   for (const [id, parent] of first) if (parent) choices.set(id, [...ringOf.keys()].filter((p) =>
-    ringOf.get(p) === ringOf.get(id)! - 1 && lines.some((l) => (l.from === id && l.to === p) || (l.to === id && l.from === p))))
+    ringOf.get(p) === ringOf.get(id)! - 1 && pulls.some((l) => (l.from === id && l.to === p) || (l.to === id && l.from === p))))
 
   const ids = [...first.keys()]
-  const tries = Math.min(1500, Math.ceil(1e6 / (lines.length * (lines.length / 2 + ids.length))))
-  for (let start = 1; start <= startsFor(lines.length); start++) {
+  const tries = Math.min(1500, Math.ceil(1e6 / (pulls.length * (pulls.length / 2 + ids.length))))
+  for (let start = 1; start <= startsFor(pulls.length); start++) {
     const roll = dice(start)
     let tree = first
-    let cost = tangle(sketch(middle, tree, sizes, radii), lines)
+    let cost = tangle(sketch(middle, tree, sizes, radii), pulls)
     for (let i = 0; i < tries && cost; i++) {
       const id = ids[roll(ids.length)], options = choices.get(id)
       const entries = [...tree].filter(([other]) => other !== id)
       entries.splice(roll(ids.length), 0, [id, options && roll(2) ? options[roll(options.length)] : tree.get(id)])
       const next: Tree = new Map(entries)
-      const found = tangle(sketch(middle, next, sizes, radii), lines)
+      const found = tangle(sketch(middle, next, sizes, radii), pulls)
       if (found <= cost) [tree, cost] = [next, found]
     }
     const boxes = await place(middle, tree, sizes)
