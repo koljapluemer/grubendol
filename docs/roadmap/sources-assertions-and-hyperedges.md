@@ -1,6 +1,6 @@
 # Sources, one kind of claim, and links with a fixed meaning
 
-Status: an idea and a first evaluation of it, nothing built or decided. Written 2026-12-18.
+Status: built as a test on the branch `sources-and-hyperedges`, with all example records converted. Not decided. Written 2026-12-18.
 
 The idea is to make the data model simpler and sturdier at once, so that it holds up against any topic and against many people's agents. It follows on from `weighing-evidence.md`, and would reverse two things the README leaves out on purpose: sources as records, and calculated ratings.
 
@@ -57,3 +57,50 @@ A hypergraph with typed hyperedges is a factor graph, which is what Markov logic
 ### Misc
 
 - Recursive assertions does *not* mean to allow agents to slop irrelevant shit like whether they have read a paper into the graph
+
+## What the test showed
+
+The README on the branch describes the model as built. The open parts were settled like this:
+
+| Open part | Choice |
+|---|---|
+| Who holds a weight | Each person. The author gives the first one, and others give theirs in an evaluation |
+| What a weight measures | How likely the rule is to hold, from 0 to 1 |
+| Soft links beside logical ones | No separate kinds. "Argues for" and "requires" are both `implies`, with different weights |
+| How answers are marked | With a kind of their own, `answers`, which doesn't say that they exclude each other |
+
+### What works
+
+- **Everything fits.** 158 pieces of evidence, 114 beliefs, 421 links and 192 judgements became 103 sources, 468 assertions, 63 links and 477 hyperedges. Nothing had to be left out, and all quotes still match. 126 ways to name a source became 103 sources.
+- **Doubts have a place.** "If only a small part superconducts, the whole can still show resistance" now speaks against the step from superconductor to zero resistance. Before, it could only be linked to one of the two claims.
+- **The view stays readable** at the size of the example questions, up to 41 cards and 65 connections. Layout takes up to 0.6 s.
+- **The ranges can be worked out exactly** for all records in about 0.2 s. At most 6 of the 381 unknowns have to be looked at together.
+- **Repeating one remark does little**, as hoped: ten posts with the same remark for the superconductor move it from 0.00–0.42 to 0.00–0.47.
+
+### What doesn't
+
+| What was tried | Result |
+|---|---|
+| Weights off by up to 0.4 | The top answer changes in 15% of cases, and for LK-99 in 27% |
+| 30% of the rules missing | 20%, and for LK-99 33% |
+| Twenty different middling posts for the superconductor | 0.00–0.42 becomes 0.02–0.99 |
+| The same twenty from a single source | 0.01–0.97, so hardly any better |
+
+- **Many weak reasons still win.** A shared source only helps if it is unsound, and twenty claims that fit together make it look sound. `weighing-evidence.md` suggests letting each further weak reason count for less. That isn't built.
+- **This is no better than the earlier prototype** at coping with wrong weights and missing links. The two weren't tested on the same questions, so this is only a rough comparison.
+- **The result depends on how the rules are turned into numbers.** Three versions were tried. The first two let claims that nothing backs push their conclusions, and gave the superconductor 0.00–0.13 and similar, which looked better for the wrong reason.
+- **Most weights are guesses by rule.** Only the LK-99 ones were looked at by hand.
+- **Values and amounts get a range as well**, such as whether people may sell a kidney. It looks as meaningful as the others and isn't.
+- **Two sources with the same data count as independent.** No kind says otherwise.
+
+### Not tested
+
+- The merged social-media set, with 64 cards and 219 links around one question. It is the real test for the view.
+- More than one person. There are no evaluations yet, so nobody disagrees about any weight.
+- Whether a reader understands the plates and bars.
+
+### Before this goes to main
+
+1. Try the view on the social-media set.
+2. Decide whether ranges are shown at all. The records and the view work without them.
+3. If they are, make further weak reasons count for less, and find a way to leave out questions of values and amounts.
