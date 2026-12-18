@@ -1,0 +1,11 @@
+{
+  "type": "source",
+  "key": "neukom-2019-warm-and-cold-periods",
+  "humanReadableRef": "Neukom et al. (2019)",
+  "findMe": {
+    "canonicalName": "No evidence for globally coherent warm and cold periods over the preindustrial Common Era",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/31341300/",
+    "doi": "10.1038/s41586-019-1401-2"
+  },
+  "rels": {}
+}

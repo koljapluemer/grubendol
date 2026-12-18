@@ -1,0 +1,9 @@
+{
+  "type": "source",
+  "key": "wmo-2026-warmest-years",
+  "humanReadableRef": "World Meteorological Organization (14 January 2026)",
+  "findMe": {
+    "bestlink": "https://wmo.int/media/press-release/wmo-confirms-2025-was-one-of-warmest-years-record"
+  },
+  "rels": {}
+}

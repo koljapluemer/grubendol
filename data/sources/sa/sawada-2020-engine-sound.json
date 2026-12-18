@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "sawada-2020-engine-sound",
+  "humanReadableRef": "Sawada et al. (2020)",
+  "findMe": {
+    "canonicalName": "Effects of synchronised engine sound and vibration presentation on visually induced motion sickness",
+    "doi": "10.1038/s41598-020-64302-y"
+  },
+  "rels": {}
+}

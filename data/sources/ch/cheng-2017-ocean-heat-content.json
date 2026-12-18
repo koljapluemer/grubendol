@@ -1,0 +1,11 @@
+{
+  "type": "source",
+  "key": "cheng-2017-ocean-heat-content",
+  "humanReadableRef": "Cheng et al. (2017)",
+  "findMe": {
+    "canonicalName": "Improved estimates of ocean heat content from 1960 to 2015",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/28345033/",
+    "doi": "10.1126/sciadv.1601545"
+  },
+  "rels": {}
+}

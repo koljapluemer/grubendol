@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "khan-2026-avatar-appearance",
+  "humanReadableRef": "Khan et al. (2026)",
+  "findMe": {
+    "canonicalName": "Influence of Avatar Appearance and Target Distance on Locomotion Method Selection in Virtual Reality",
+    "doi": "10.1109/tvcg.2026.3679092"
+  },
+  "rels": {}
+}

@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "wallace-1996-superior-colliculus",
+  "humanReadableRef": "Wallace, Wilkinson and Stein (1996)",
+  "findMe": {
+    "canonicalName": "Representation and integration of multiple sensory inputs in primate superior colliculus",
+    "doi": "10.1152/jn.1996.76.2.1246"
+  },
+  "rels": {}
+}

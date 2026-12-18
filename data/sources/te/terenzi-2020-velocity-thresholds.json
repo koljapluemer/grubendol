@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "terenzi-2020-velocity-thresholds",
+  "humanReadableRef": "Terenzi and Zaal (2020)",
+  "findMe": {
+    "canonicalName": "Rotational and Translational Velocity and Acceleration Thresholds for the Onset of Cybersickness in Virtual Reality",
+    "doi": "10.2514/6.2020-0171"
+  },
+  "rels": {}
+}

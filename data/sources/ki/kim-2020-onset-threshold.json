@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "kim-2020-onset-threshold",
+  "humanReadableRef": "Kim and Park (2020)",
+  "findMe": {
+    "canonicalName": "The Onset Threshold of Cybersickness in Constant and Accelerating Optical Flow",
+    "doi": "10.3390/app10217808"
+  },
+  "rels": {}
+}

@@ -1,0 +1,11 @@
+{
+  "type": "source",
+  "key": "feldman-2015-radiative-forcing",
+  "humanReadableRef": "Feldman et al. (2015)",
+  "findMe": {
+    "canonicalName": "Observational determination of surface radiative forcing by CO2 from 2000 to 2010",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/25731165/",
+    "doi": "10.1038/nature14240"
+  },
+  "rels": {}
+}

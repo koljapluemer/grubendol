@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "lynas-2021-climate-consensus",
+  "humanReadableRef": "Lynas et al. (2021)",
+  "findMe": {
+    "canonicalName": "Greater than 99% consensus on human caused climate change in the peer-reviewed scientific literature",
+    "doi": "10.1088/1748-9326/ac2966"
+  },
+  "rels": {}
+}

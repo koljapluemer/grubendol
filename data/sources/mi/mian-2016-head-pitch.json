@@ -1,0 +1,11 @@
+{
+  "type": "source",
+  "key": "mian-2016-head-pitch",
+  "humanReadableRef": "Mian et al. (2016)",
+  "findMe": {
+    "canonicalName": "Effect of head pitch and roll orientations on magnetically induced vertigo",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/26614577/",
+    "doi": "10.1113/JP271513"
+  },
+  "rels": {}
+}

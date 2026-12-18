@@ -1,0 +1,11 @@
+{
+  "type": "source",
+  "key": "ghods-2006-iranian-model",
+  "humanReadableRef": "Ghods and Savaj (2006)",
+  "findMe": {
+    "canonicalName": "Iranian model of paid and regulated living-unrelated kidney donation",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/17699338/",
+    "doi": "10.2215/CJN.00700206"
+  },
+  "rels": {}
+}

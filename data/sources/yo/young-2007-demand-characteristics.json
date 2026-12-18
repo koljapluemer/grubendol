@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "young-2007-demand-characteristics",
+  "humanReadableRef": "Young, Adelstein and Ellis (2007)",
+  "findMe": {
+    "canonicalName": "Demand Characteristics in Assessing Motion Sickness in a Virtual Environment: Or Does Taking a Motion Sickness Questionnaire Make You Sick?",
+    "doi": "10.1109/TVCG.2007.1029"
+  },
+  "rels": {}
+}

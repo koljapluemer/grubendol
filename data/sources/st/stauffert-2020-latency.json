@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "stauffert-2020-latency",
+  "humanReadableRef": "Stauffert, Niebling and Latoschik (2020)",
+  "findMe": {
+    "canonicalName": "Latency and Cybersickness: Impact, Causes, and Measures. A Review",
+    "doi": "10.3389/frvir.2020.582204"
+  },
+  "rels": {}
+}

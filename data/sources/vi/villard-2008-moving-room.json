@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "villard-2008-moving-room",
+  "humanReadableRef": "Villard et al. (2008)",
+  "findMe": {
+    "canonicalName": "Postural Instability and Motion Sickness in a Virtual Moving Room",
+    "doi": "10.1518/001872008x250728"
+  },
+  "rels": {}
+}

@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "lee-2023-first-superconductor",
+  "humanReadableRef": "Lee, Kim and Kwon (2023)",
+  "findMe": {
+    "canonicalName": "The First Room-Temperature Ambient-Pressure Superconductor",
+    "freelink": "https://arxiv.org/abs/2307.12008"
+  },
+  "rels": {}
+}

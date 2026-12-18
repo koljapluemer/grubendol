@@ -1,0 +1,11 @@
+{
+  "type": "source",
+  "key": "theysohn-2008-acceptance-of-7t",
+  "humanReadableRef": "Theysohn et al. (2008)",
+  "findMe": {
+    "canonicalName": "Subjective acceptance of 7 Tesla MRI for human imaging",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/18064501/",
+    "doi": "10.1007/s10334-007-0095-x"
+  },
+  "rels": {}
+}

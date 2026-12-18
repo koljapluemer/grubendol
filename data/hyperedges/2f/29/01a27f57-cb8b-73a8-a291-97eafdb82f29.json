@@ -1,0 +1,9 @@
+{
+  "type": "hyperedge",
+  "id": "01a27f57-cb8b-73a8-a291-97eafdb82f29",
+  "kind": "implies",
+  "from": [
+    "01a27f57-cb8a-76bd-861a-91aa8b08f9df"
+  ],
+  "to": "01a27f57-cb56-7d3c-ada4-c4bb9a963e09"
+}

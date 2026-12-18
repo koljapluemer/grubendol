@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "reuten-2023-vibrotactile-cues",
+  "humanReadableRef": "Reuten et al. (2023)",
+  "findMe": {
+    "canonicalName": "The (in)effectiveness of anticipatory vibrotactile cues in mitigating motion sickness",
+    "doi": "10.1007/s00221-023-06596-8"
+  },
+  "rels": {}
+}

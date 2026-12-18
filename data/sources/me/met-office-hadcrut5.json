@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "met-office-hadcrut5",
+  "humanReadableRef": "HadCRUT5 (Met Office)",
+  "findMe": {
+    "canonicalName": "HadCRUT5 temperature record, version 5.2.0.0",
+    "bestlink": "https://www.metoffice.gov.uk/hadobs/hadcrut5/"
+  },
+  "rels": {}
+}

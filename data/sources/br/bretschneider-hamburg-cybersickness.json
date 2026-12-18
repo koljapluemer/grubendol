@@ -1,0 +1,9 @@
+{
+  "type": "source",
+  "key": "bretschneider-hamburg-cybersickness",
+  "humanReadableRef": "Bretschneider et al., University of Hamburg",
+  "findMe": {
+    "bestlink": "https://www.inf.uni-hamburg.de/en/inst/ab/hci/projects/cybersickness.html"
+  },
+  "rels": {}
+}

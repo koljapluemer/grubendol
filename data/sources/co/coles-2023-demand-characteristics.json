@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "coles-2023-demand-characteristics",
+  "humanReadableRef": "Coles, Wyatt and Frank (2023)",
+  "findMe": {
+    "canonicalName": "A meta-analysis of the impact and heterogeneity of explicit demand characteristics",
+    "doi": "10.31234/osf.io/uw85a"
+  },
+  "rels": {}
+}

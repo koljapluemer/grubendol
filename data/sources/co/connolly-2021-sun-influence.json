@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "connolly-2021-sun-influence",
+  "humanReadableRef": "Connolly et al. (2021)",
+  "findMe": {
+    "canonicalName": "How much has the Sun influenced Northern Hemisphere temperature trends? An ongoing debate",
+    "doi": "10.1088/1674-4527/21/6/131"
+  },
+  "rels": {}
+}

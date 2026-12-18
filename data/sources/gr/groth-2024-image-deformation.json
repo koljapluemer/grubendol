@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "groth-2024-image-deformation",
+  "humanReadableRef": "Groth et al. (2024)",
+  "findMe": {
+    "canonicalName": "Cybersickness Reduction via Gaze-Contingent Image Deformation",
+    "doi": "10.1145/3658138"
+  },
+  "rels": {}
+}

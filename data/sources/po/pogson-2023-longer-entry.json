@@ -1,0 +1,11 @@
+{
+  "type": "source",
+  "key": "pogson-2023-longer-entry",
+  "humanReadableRef": "Pogson et al. (2023)",
+  "findMe": {
+    "canonicalName": "Longer duration entry mitigates nystagmus and vertigo in 7-Tesla MRI",
+    "freelink": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10690370/",
+    "doi": "10.3389/fneur.2023.1255105"
+  },
+  "rels": {}
+}

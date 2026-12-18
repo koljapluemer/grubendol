@@ -1,0 +1,11 @@
+{
+  "type": "source",
+  "key": "theysohn-2014-vestibular-effects",
+  "humanReadableRef": "Theysohn et al. (2014)",
+  "findMe": {
+    "canonicalName": "Vestibular effects of a 7 Tesla MRI examination compared to 1.5 T and 0 T in healthy volunteers",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/24658179/",
+    "doi": "10.1371/journal.pone.0092104"
+  },
+  "rels": {}
+}

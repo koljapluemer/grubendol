@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "soon-2023-northern-hemisphere-warming",
+  "humanReadableRef": "Soon et al. (2023)",
+  "findMe": {
+    "canonicalName": "The Detection and Attribution of Northern Hemisphere Land Surface Warming (1850–2018) in Terms of Human and Natural Factors: Challenges of Inadequate Data",
+    "doi": "10.3390/cli11090179"
+  },
+  "rels": {}
+}

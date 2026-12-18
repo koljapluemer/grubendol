@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "liu-2018-redirected-teleportation",
+  "humanReadableRef": "Liu et al. (2018)",
+  "findMe": {
+    "canonicalName": "Increasing Walking in VR using Redirected Teleportation",
+    "doi": "10.1145/3242587.3242601"
+  },
+  "rels": {}
+}

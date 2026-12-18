@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "hausfather-2013-urbanization",
+  "humanReadableRef": "Hausfather et al. (2013)",
+  "findMe": {
+    "canonicalName": "Quantifying the effect of urbanization on U.S. Historical Climatology Network temperature records",
+    "doi": "10.1029/2012JD018509"
+  },
+  "rels": {}
+}

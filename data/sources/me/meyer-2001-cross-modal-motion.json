@@ -1,0 +1,10 @@
+{
+  "type": "source",
+  "key": "meyer-2001-cross-modal-motion",
+  "humanReadableRef": "Meyer and Wuerger (2001)",
+  "findMe": {
+    "canonicalName": "Cross-modal integration of auditory and visual motion signals",
+    "doi": "10.1097/00001756-200108080-00053"
+  },
+  "rels": {}
+}
