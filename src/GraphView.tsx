@@ -69,14 +69,18 @@ function useReveal(pane: React.RefObject<HTMLDivElement | null>) {
 }
 
 /** How far each layer shifts on the screen, in pixels: at most this much from the pointer, and as much again from moving the view. */
-const DEPTH = 5
+const DEPTH = 9
+/** How far the shadow of each layer falls to the right and down, at full size. Zoomed out it shrinks less than the cards do, or it couldn't be seen. */
+const SHADOW = { x: 12, y: 20 }
 
 /** Shifts what floats above the cards a little as the view or the pointer moves, so that it can be told from the ground. */
 function useParallax(pane: React.RefObject<HTMLDivElement | null>) {
   const now = useRef({ x: 0, y: 0, zoom: 1, left: 0, top: 0 })
   return useCallback(({ view, pointer }: { view?: Viewport; pointer?: { clientX: number; clientY: number } }) => {
     const { current: element } = pane
-    if (!element || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!element) return
+    if (view) for (const axis of ['x', 'y'] as const) element.style.setProperty(`--s${axis}`, (SHADOW[axis] / Math.sqrt(view.zoom)).toFixed(2))
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const { offsetWidth: width, offsetHeight: height } = element, n = now.current
     if (view) Object.assign(n, view)
     if (pointer) {
@@ -235,7 +239,7 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
   })
   const layers = new Map(joints.map((j) => [j.id, j.layer]))
   const plates = joints.filter((j) => j.layer > 0).map((j): Plate => {
-    const at = plateAt(j.id), state = { joint: j, at, look: lookOf(j), open: open.has(j.id) }
+    const at = plateAt(j.id), state = { joint: j, at, size: layout?.lines.get(j.id)?.label ?? layout?.boxes.get(j.id) ?? { width: 0, height: 0 }, look: lookOf(j), open: open.has(j.id) }
     if (!layout || !at) return { ...state, legs: [] }
     if (isLine(j)) {
       const { from, to } = lineOf(j, { width: 0, height: 0 }), route = routeOf(j.id, boxOf(from), boxOf(to))!

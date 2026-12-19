@@ -1,5 +1,6 @@
 :root {
-  color-scheme: light dark;
+  /* Only light for now, so that the shadows show. The dark colours are kept for later. */
+  color-scheme: light;
   --page: light-dark(#f7f7f5, #17181a);
   --card: light-dark(#fff, #222427);
   --ink: light-dark(#1b1c1e, #e9e9e6);
@@ -48,7 +49,7 @@ main { position: relative; flex: 1; min-height: 0; }
 .under { display: grid; gap: 6px; margin: 8px 0 0 32px; }
 .under .card.question { width: auto; max-width: 360px; }
 
-.react-flow { --xy-background-color: var(--page); --xy-edge-stroke: var(--line); }
+.react-flow { color-scheme: inherit; --xy-background-color: var(--page); --xy-edge-stroke: var(--line); }
 /* Not visibility: React Flow makes each card visible by itself once measured, which would show it inside a hidden graph. */
 .react-flow.measuring { opacity: 0; }
 .react-flow:not(.measuring) { animation: appear .2s ease-out; }
@@ -72,16 +73,16 @@ main { position: relative; flex: 1; min-height: 0; }
 .badge.far { opacity: .12; }
 .badge.near { z-index: 1; }
 
-/* What floats above the cards. GraphView.tsx shifts it through --px and --py, and the shadows stay on the ground. */
-.react-flow { --px: 0; --py: 0; }
+/* What floats above the cards. GraphView.tsx shifts it through --px and --py, and the shadows, which stay on the ground, through --sx and --sy. */
+.react-flow { --px: 0; --py: 0; --sx: 12; --sy: 20; }
 .shadows, .legs { position: absolute; overflow: visible; width: 1px; height: 1px; fill: none; pointer-events: none; }
-.shadows { z-index: 1; stroke: light-dark(#0003, #000b); filter: blur(3px); }
-.shadows ellipse { fill: light-dark(#0003, #000b); stroke: none; }
+.shadows { z-index: 1; stroke: #000; opacity: .22; filter: blur(2.5px); }
+.shadows rect { fill: #000; stroke: none; }
 .legs { z-index: 2; }
 .legs .reach { stroke: transparent; stroke-width: 14; pointer-events: stroke; }
 .shadows g, .legs > g { transition: opacity .15s; }
 .shadows .far, .legs .far { opacity: .12; }
-.plate { z-index: 11; font-weight: 600; box-shadow: 0 1px 0 currentColor, 0 2px 5px #0004; }
+.plate { z-index: 11; font-weight: 600; box-shadow: 0 1px 0 currentColor, 0 2px 0 currentColor, 0 3px 0 currentColor, 0 4px 0 currentColor; }
 .plate.open { font-weight: 400; }
 
 /* How likely a claim is, from 0 on the left to 1 on the right. */
