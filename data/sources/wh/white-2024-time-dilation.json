@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "white-2024-time-dilation",
+  "humanReadableRef": "White et al. (2024)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Dark Energy Survey Supernova Program: Slow supernovae show cosmological time dilation out to z ~ 1",
+    "freelink": "https://arxiv.org/abs/2406.05050"
+  },
+  "rels": {}
+}

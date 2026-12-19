@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "penzias-wilson-1965",
+  "humanReadableRef": "Penzias & Wilson (1965)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A Measurement of Excess Antenna Temperature at 4080 Mc/s",
+    "doi": "10.1086/148307"
+  },
+  "rels": {}
+}

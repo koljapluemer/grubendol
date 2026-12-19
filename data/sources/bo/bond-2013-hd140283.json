@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "bond-2013-hd140283",
+  "humanReadableRef": "Bond et al. (2013)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "HD 140283: A Star in the Solar Neighborhood that Formed Shortly after the Big Bang",
+    "doi": "10.1088/2041-8205/765/1/L12",
+    "freelink": "https://arxiv.org/abs/1302.3180"
+  },
+  "rels": {}
+}

@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "planck-2018-inflation",
+  "humanReadableRef": "Planck Collaboration (2020), inflation",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Planck 2018 results. X. Constraints on inflation",
+    "doi": "10.1051/0004-6361/201833887",
+    "freelink": "https://arxiv.org/abs/1807.06211"
+  },
+  "rels": {}
+}

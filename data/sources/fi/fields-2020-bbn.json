@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "fields-2020-bbn",
+  "humanReadableRef": "Fields et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Big-Bang Nucleosynthesis after Planck",
+    "doi": "10.1088/1475-7516/2020/03/010",
+    "freelink": "https://arxiv.org/abs/1912.01132"
+  },
+  "rels": {}
+}

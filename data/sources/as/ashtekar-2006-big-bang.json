@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "ashtekar-2006-big-bang",
+  "humanReadableRef": "Ashtekar et al. (2006)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Quantum Nature of the Big Bang",
+    "doi": "10.1103/PhysRevLett.96.141301",
+    "freelink": "https://arxiv.org/abs/gr-qc/0602086"
+  },
+  "rels": {}
+}

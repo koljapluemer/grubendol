@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "fields-2011-lithium",
+  "humanReadableRef": "Fields (2011)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Primordial Lithium Problem",
+    "doi": "10.1146/annurev-nucl-102010-130445",
+    "freelink": "https://arxiv.org/abs/1203.3551"
+  },
+  "rels": {}
+}

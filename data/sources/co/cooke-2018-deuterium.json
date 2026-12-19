@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "cooke-2018-deuterium",
+  "humanReadableRef": "Cooke et al. (2018)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "One Percent Determination of the Primordial Deuterium Abundance",
+    "doi": "10.3847/1538-4357/aaab53",
+    "freelink": "https://arxiv.org/abs/1710.11129"
+  },
+  "rels": {}
+}

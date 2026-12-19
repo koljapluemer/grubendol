@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "guth-1981-inflation",
+  "humanReadableRef": "Guth (1981)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Inflationary universe: A possible solution to the horizon and flatness problems",
+    "doi": "10.1103/PhysRevD.23.347"
+  },
+  "rels": {}
+}

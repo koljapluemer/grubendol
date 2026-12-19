@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "srianand-2000-cmb-past",
+  "humanReadableRef": "Srianand et al. (2000)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The microwave background temperature at the redshift of 2.33771",
+    "doi": "10.1038/35050020",
+    "freelink": "https://arxiv.org/abs/astro-ph/0012222"
+  },
+  "rels": {}
+}

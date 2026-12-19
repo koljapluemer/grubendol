@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "mpg-2013-quantengravitation",
+  "humanReadableRef": "Max-Planck-Gesellschaft (2013), Quantengravitation",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "In Quantenschritten zum Urknall",
+    "freelink": "https://www.mpg.de/7513652/quantengravitation-urknall"
+  },
+  "rels": {}
+}

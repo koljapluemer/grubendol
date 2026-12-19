@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "vilenkin-1982-nothing",
+  "humanReadableRef": "Vilenkin (1982)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Creation of Universes from Nothing",
+    "doi": "10.1016/0370-2693(82)90866-8"
+  },
+  "rels": {}
+}

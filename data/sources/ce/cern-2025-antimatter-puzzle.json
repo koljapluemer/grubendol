@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "cern-2025-antimatter-puzzle",
+  "humanReadableRef": "CERN (2025), matter and antimatter",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "A new piece in the matter–antimatter puzzle",
+    "freelink": "https://home.cern/news/news/physics/new-piece-matter-antimatter-puzzle"
+  },
+  "rels": {}
+}

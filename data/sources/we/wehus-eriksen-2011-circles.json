@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "wehus-eriksen-2011-circles",
+  "humanReadableRef": "Wehus & Eriksen (2011)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A Search for Concentric Circles in the 7 Year Wilkinson Microwave Anisotropy Probe Temperature Sky Maps",
+    "doi": "10.1088/2041-8205/733/2/L29",
+    "freelink": "https://arxiv.org/abs/1012.1268"
+  },
+  "rels": {}
+}

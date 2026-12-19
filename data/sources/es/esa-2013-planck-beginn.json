@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "esa-2013-planck-beginn",
+  "humanReadableRef": "ESA (2013), Planck",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Planck kartiert den Beginn der Zeit",
+    "freelink": "https://www.esa.int/Space_in_Member_States/Germany/Planck_kartiert_den_Beginn_der_Zeit"
+  },
+  "rels": {}
+}

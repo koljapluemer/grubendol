@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "valcin-2020-globular-clusters",
+  "humanReadableRef": "Valcin et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Inferring the age of the universe with globular clusters",
+    "doi": "10.1088/1475-7516/2020/12/002",
+    "freelink": "https://arxiv.org/abs/2007.06594"
+  },
+  "rels": {}
+}

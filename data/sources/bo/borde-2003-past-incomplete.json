@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "borde-2003-past-incomplete",
+  "humanReadableRef": "Borde, Guth & Vilenkin (2003)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Inflationary spacetimes are not past-complete",
+    "doi": "10.1103/PhysRevLett.90.151301",
+    "freelink": "https://arxiv.org/abs/gr-qc/0110012"
+  },
+  "rels": {}
+}

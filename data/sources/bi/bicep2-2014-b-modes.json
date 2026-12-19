@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "bicep2-2014-b-modes",
+  "humanReadableRef": "BICEP2 Collaboration (2014)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Detection of B-Mode Polarization at Degree Angular Scales by BICEP2",
+    "doi": "10.1103/PhysRevLett.112.241101",
+    "freelink": "https://arxiv.org/abs/1403.3985"
+  },
+  "rels": {}
+}

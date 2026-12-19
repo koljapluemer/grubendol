@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "wikipedia-de-urknall",
+  "humanReadableRef": "Wikipedia (de), Urknall",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Urknall",
+    "freelink": "https://de.wikipedia.org/wiki/Urknall"
+  },
+  "rels": {}
+}

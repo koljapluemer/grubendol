@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "blondin-2008-time-dilation",
+  "humanReadableRef": "Blondin et al. (2008)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Time Dilation in Type Ia Supernova Spectra at High Redshift",
+    "doi": "10.1086/589568",
+    "freelink": "https://arxiv.org/abs/0804.3595"
+  },
+  "rels": {}
+}

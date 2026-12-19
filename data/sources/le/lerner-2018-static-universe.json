@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "lerner-2018-static-universe",
+  "humanReadableRef": "Lerner (2018)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Observations contradict galaxy size and surface brightness predictions that are based on the expanding universe hypothesis",
+    "doi": "10.1093/mnras/sty728",
+    "freelink": "https://arxiv.org/abs/1803.08382"
+  },
+  "rels": {}
+}

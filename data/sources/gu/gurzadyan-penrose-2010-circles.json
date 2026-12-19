@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "gurzadyan-penrose-2010-circles",
+  "humanReadableRef": "Gurzadyan & Penrose (2010)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Concentric circles in WMAP data may provide evidence of violent pre-Big-Bang activity",
+    "freelink": "https://arxiv.org/abs/1011.3706"
+  },
+  "rels": {}
+}

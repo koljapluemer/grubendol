@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "bicep-keck-2021-waves",
+  "humanReadableRef": "BICEP/Keck Collaboration (2021)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Improved Constraints on Primordial Gravitational Waves using Planck, WMAP, and BICEP/Keck Observations through the 2018 Observing Season",
+    "doi": "10.1103/PhysRevLett.127.151301",
+    "freelink": "https://arxiv.org/abs/2110.00483"
+  },
+  "rels": {}
+}

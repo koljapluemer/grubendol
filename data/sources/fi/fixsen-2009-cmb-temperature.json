@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "fixsen-2009-cmb-temperature",
+  "humanReadableRef": "Fixsen (2009)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Temperature of the Cosmic Microwave Background",
+    "doi": "10.1088/0004-637X/707/2/916",
+    "freelink": "https://arxiv.org/abs/0911.1955"
+  },
+  "rels": {}
+}

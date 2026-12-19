@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "guth-2014-inflation-planck",
+  "humanReadableRef": "Guth et al. (2014)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Inflationary paradigm after Planck 2013",
+    "doi": "10.1016/j.physletb.2014.03.020",
+    "freelink": "https://arxiv.org/abs/1312.7619"
+  },
+  "rels": {}
+}

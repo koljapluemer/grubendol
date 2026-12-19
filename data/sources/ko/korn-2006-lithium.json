@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "korn-2006-lithium",
+  "humanReadableRef": "Korn et al. (2006)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A probable stellar solution to the cosmological lithium discrepancy",
+    "doi": "10.1038/nature05011",
+    "freelink": "https://arxiv.org/abs/astro-ph/0608201"
+  },
+  "rels": {}
+}

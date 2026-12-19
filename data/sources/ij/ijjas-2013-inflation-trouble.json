@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "ijjas-2013-inflation-trouble",
+  "humanReadableRef": "Ijjas et al. (2013)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Inflationary paradigm in trouble after Planck2013",
+    "doi": "10.1016/j.physletb.2013.05.023",
+    "freelink": "https://arxiv.org/abs/1304.2785"
+  },
+  "rels": {}
+}

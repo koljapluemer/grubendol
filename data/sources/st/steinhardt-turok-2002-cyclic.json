@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "steinhardt-turok-2002-cyclic",
+  "humanReadableRef": "Steinhardt & Turok (2002)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A Cyclic Model of the Universe",
+    "doi": "10.1126/science.1070462",
+    "freelink": "https://arxiv.org/abs/hep-th/0111030"
+  },
+  "rels": {}
+}

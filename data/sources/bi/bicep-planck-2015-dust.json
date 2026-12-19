@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "bicep-planck-2015-dust",
+  "humanReadableRef": "BICEP2/Keck & Planck Collaborations (2015)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Joint Analysis of BICEP2/Keck Array and Planck Data",
+    "doi": "10.1103/PhysRevLett.114.101301",
+    "freelink": "https://arxiv.org/abs/1502.00612"
+  },
+  "rels": {}
+}

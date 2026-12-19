@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "nasa-hubble-constant",
+  "humanReadableRef": "NASA, Hubble constant and Hubble tension",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "The Hubble Constant and Hubble Tension",
+    "freelink": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-constant-and-tension/"
+  },
+  "rels": {}
+}

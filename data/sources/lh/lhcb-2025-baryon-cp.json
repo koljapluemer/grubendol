@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "lhcb-2025-baryon-cp",
+  "humanReadableRef": "LHCb Collaboration (2025)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Observation of charge-parity symmetry breaking in baryon decays",
+    "doi": "10.1038/s41586-025-09119-3",
+    "freelink": "https://arxiv.org/abs/2503.16954"
+  },
+  "rels": {}
+}
