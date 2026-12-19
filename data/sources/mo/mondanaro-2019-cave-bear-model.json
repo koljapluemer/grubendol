@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "mondanaro-2019-cave-bear-model",
+  "humanReadableRef": "Mondanaro et al. (2019)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Additive effects of climate change and human hunting explain population decline and extinction in cave bears",
+    "doi": "10.1111/bor.12380"
+  },
+  "rels": {}
+}

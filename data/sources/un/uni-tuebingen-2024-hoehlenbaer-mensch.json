@@ -1,0 +1,14 @@
+{
+  "type": "source",
+  "key": "uni-tuebingen-2024-hoehlenbaer-mensch",
+  "humanReadableRef": "Universität Tübingen, Pressemitteilung (2024)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "300.000 Jahre gemeinsame konfliktreiche Geschichte von Höhlenbär und Mensch in Europa",
+    "originallink": "https://uni-tuebingen.de/universitaet/aktuelles-und-publikationen/pressemitteilung/300000-jahre-gemeinsame-konfliktreiche-geschichte-von-hoehlenbaer-und-mensch-in-europa/"
+  },
+  "rels": {
+    "toniato-2024-human-bear-germany": "is a press release about"
+  }
+}

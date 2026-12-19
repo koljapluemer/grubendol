@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "terlato-2019-last-cave-bears-italy",
+  "humanReadableRef": "Terlato et al. (2019)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Chronological and Isotopic data support a revision for the timing of cave bear extinction in Mediterranean Europe",
+    "doi": "10.1080/08912963.2018.1448395"
+  },
+  "rels": {}
+}

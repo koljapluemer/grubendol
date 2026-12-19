@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "wojtal-2015-gravettian-bears",
+  "humanReadableRef": "Wojtal et al. (2015)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Gravettian hunting and exploitation of bears in Central Europe",
+    "doi": "10.1016/j.quaint.2014.10.017"
+  },
+  "rels": {}
+}

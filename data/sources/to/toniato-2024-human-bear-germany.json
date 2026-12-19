@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "toniato-2024-human-bear-germany",
+  "humanReadableRef": "Toniato et al. (2024)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A diachronic study of human-bear interactions: An overview of ursid exploitation during the Paleolithic of Germany",
+    "doi": "10.1016/j.quascirev.2024.108601"
+  },
+  "rels": {}
+}
