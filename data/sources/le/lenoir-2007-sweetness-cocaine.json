@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "lenoir-2007-sweetness-cocaine",
+  "humanReadableRef": "Lenoir et al. (2007)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Intense sweetness surpasses cocaine reward",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1931610/"
+  },
+  "rels": {}
+}

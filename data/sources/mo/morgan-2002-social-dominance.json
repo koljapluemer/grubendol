@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "morgan-2002-social-dominance",
+  "humanReadableRef": "Morgan et al. (2002)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Social dominance in monkeys: dopamine D2 receptors and cocaine self-administration",
+    "doi": "10.1038/nn798"
+  },
+  "rels": {}
+}

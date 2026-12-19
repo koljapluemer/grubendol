@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "lewis-2017-development-not-disease",
+  "humanReadableRef": "Lewis (2017)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Addiction and the Brain: Development, Not Disease",
+    "doi": "10.1007/s12152-016-9293-4",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5486526/"
+  },
+  "rels": {}
+}

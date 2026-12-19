@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "wikipedia-rat-park",
+  "humanReadableRef": "Wikipedia: Rat Park",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Rat Park",
+    "bestlink": "https://en.wikipedia.org/wiki/Rat_Park"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "venniro-2018-social-interaction",
+  "humanReadableRef": "Venniro et al. (2018)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Volitional social interaction prevents drug addiction in rat models",
+    "doi": "10.1038/s41593-018-0246-6"
+  },
+  "rels": {}
+}
