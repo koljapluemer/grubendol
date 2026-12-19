@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import type { Data, Phrase, Rating, Stored } from '../src/model.ts'
-import { MemoryStore } from '../src/store.ts'
+import { MemoryStore, MOST } from '../src/store.ts'
 import { problemsIn } from '../src/validate.ts'
 
 const id = (n: number) => `00000000-0000-7000-8000-${String(n).padStart(12, '0')}`
@@ -55,6 +55,18 @@ test('only questions have a neighbourhood', async () => {
 
 test('links that leave a neighbourhood are kept apart from those within it', async () => {
   assert.deepEqual(ids((await store.neighbourhood(id(1)))!.beyond), [25])
+})
+
+test('a question with too many cards starts without its evidence, and without doubts about only that', async () => {
+  const studies = Array.from({ length: MOST }, (_, i) => 100 + i)
+  const more = [...studies.flatMap((n) => [says(n, `~ finding ${n} [[book-1900]]`), edge(n + 100, 'implies', [n], 2)]),
+    says(90, '~ a doubt about one finding'), edge(91, 'contradicts', [90], 200), says(92, '~ a doubt about a step between claims'), edge(93, 'contradicts', [92], 26)]
+  assert.deepEqual(problemsIn(withMore(more)), [])
+  const hood = (await new MemoryStore(withMore(more)).neighbourhood(id(1)))!
+  assert.deepEqual([ids(hood.nodes), hood.evidence.size], [[1, 2, 6, 9, 10, 92], 0])
+  assert.deepEqual(ids(hood.joints), [20, 24, 26, 27, 93])
+  const beyond = ids(hood.beyond)
+  for (const n of [21, 23, 28, 91, ...studies.map((n) => n + 100)]) assert.ok(beyond.includes(n), `${n} is still counted`)
 })
 
 test('cards come with all of their links, wherever those lead', async () => {

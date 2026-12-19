@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import type { Neighbourhood, Surroundings } from '../src/store.ts'
-import { closeAll, contentsOf, fold, measure, toggle, unfold, viewOf, type View } from '../src/view.ts'
+import { closeAll, contentsOf, fold, measure, nextFrom, toggle, unfold, viewOf, type View } from '../src/view.ts'
 
 const card = (id: string) => ({ id, type: id === 'q' ? 'question' : 'assertion' })
 const links = (...pairs: string[]) => pairs.map((p) => ({ id: p, from: [p[0]], to: [p[1]], cards: [...p], layer: 0 }))
@@ -40,6 +40,13 @@ test('a card unfolded from two others at once stays with the first', () => {
 
 test('what loads for a card that was folded away meanwhile is not shown', () => {
   assert.equal(shown(unfold(fold(xy, 'a'), 'x', around('z', 'zx'))), 'qab')
+})
+
+test('a doubt is only unfolded after what it is about, and cards that only work together come together', () => {
+  const doubt = { id: 'd>xa', from: ['d'], to: [], onto: 'xa', cards: ['d', 'x', 'a'], layer: 2 }, both = { id: 'vw>a', from: ['v', 'w'], to: ['a'], cards: ['v', 'w', 'a'], layer: 1 }
+  const view = viewOf({ ...hood, beyond: [doubt, ...links('xa', 'ya'), both] } as unknown as Neighbourhood)
+  assert.deepEqual([1, 2, 3, 4, 9].map((count) => nextFrom(view, 'a', count).join('')), ['x', 'xy', 'xy', 'xyvw', 'xyvwd'])
+  assert.deepEqual(nextFrom(view, 'b', 9), [])
 })
 
 test('cards and links open and close one by one, or all at once', () => {

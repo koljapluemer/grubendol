@@ -65,7 +65,10 @@ A conclusion is an assertion or another hyperedge, which then holds or not. The 
 - **Every question and assertion stands on its own.** There are no topics or folders, so nothing else gives it context. Write "cows fed Bovaer", not "the cows in this trial", and name a source instead of writing "this study".
 - **A useful assertion is neither too high-level nor too myopic.** "~ small studies can mislead" is true of almost everything and settles nothing. "~ cow 14 gave less milk on Tuesday" matters to nobody beyond one case. Don't add either kind, and never add one just to connect two topics.
 - **Labels are for people, kinds are for code.** From, label and to of a link should read as a sentence. Any wording is allowed, and no code may depend on it. If it should count for or against something, it's a hyperedge.
-- **Nothing hides behind anything else.** Everything is a card, a link or a plate, or a source named in a text.
+- **Nothing hides without saying so.** Everything is a card, a link or a plate, or a source named in a text. What isn't shown yet is counted by a small `+3`.
+- **Evidence goes to the nearest claim.** A study that followed teenagers for a year implies "*~ teenagers who use social media more feel worse a year later*", and that claim speaks to the answers. Don't link the study to the answers as well: it would be the same reason, told and counted twice. Only link it straight to an answer if no claim lies between them, or if it says something about that answer that the claim doesn't.
+- **Steps on one scale are a ladder, not rivals.** "*A major cause*" implies "*makes it worse on average*". So only the weakest step answers the question, and each stronger one implies the next weaker one. What speaks for a step goes to the strongest one it reaches, and what speaks against goes to the weakest one it rules out. The rest follows.
+- **Say a doubt once.** If it weakens several steps, look for the claim or step that they share and doubt that.
 - **Put reasons that only work together into one hyperedge.** "*Pure copper sulfide drops at 385 K*" and "*LK-99 with copper sulfide shows the drop*" together imply that copper sulfide causes it. Reasons that work alone each get their own.
 - **If a step can be disputed, write it as an assertion.** "*Reads as zero*" implies "*~ LK-99 has zero resistance*", which "*~ LK-99 is a superconductor*" implies as well. Other evidence can then speak to the step.
 - **A doubt about a step goes to the hyperedge.** "*~ if only a small part superconducts, the whole can still show resistance*" contradicts that a superconducting LK-99 implies zero resistance. It says nothing against either assertion.
@@ -101,6 +104,8 @@ Without a question chosen, the page shows the broad questions: those other quest
 
 Once a question is chosen, it is in the middle. Its answers are on a ring around it, and what is connected to those on a ring around that, and so on through other assertions. The way ends at evidence, at another question and at an assertion that answers another question: what leads to that one is shown with its own question. A small `+3` beside a card says that it is linked to three more cards, so nothing is left out silently.
 
+A question with more than 40 cards starts with its claims only. Its evidence is folded into the `+3` of the claims it speaks to, together with doubts about only that evidence. `MOST` in `src/store.ts` is that limit.
+
 What a card is shows in its shape, not only its colour:
 
 - The question in the middle is large and solid. Other questions are small outlined pills with dashed links.
@@ -111,7 +116,7 @@ What a card is shows in its shape, not only its colour:
 
 To look around:
 
-- Click `+3` to unfold those cards, eight at a time, and the minus to fold them again with everything unfolded from them. They have dashed outlines, because they aren't part of what the question is about. No other card moves.
+- Click `+3` to unfold those cards, about eight at a time and doubts about them last, and the minus to fold them again with everything unfolded from them. They have dashed outlines, because they aren't part of what the question is about. No other card moves.
 - Click the arrow in a card's corner, or a label or plate, to open it in place, and again to close it. Open ones add only what the graph doesn't show: how people rated it, and its history in git. Several can be open at once. If the text is too small to read, the view zooms in, and back out once all are closed.
 - Escape, or a click on the background, closes all that are open.
 - Click a connected question to move it to the middle.

@@ -39,7 +39,7 @@ export type Surroundings = {
   history: Map<string, Change[]>
 }
 
-/** A question, its answers, whatever leads to them through other assertions, and the questions linked to all that. */
+/** A question, its answers, whatever leads to them through other assertions, and the questions linked to all that. Without the evidence if that is more than `MOST`. */
 export type Neighbourhood = Surroundings & {
   question: Question
   /** What connects these nodes to others that don't belong here. */
@@ -59,6 +59,9 @@ export interface Store {
   /** All phrases by their text. */
   phrases(): Promise<Map<string, Phrase>>
 }
+
+/** A question with more cards than this starts without its evidence, which nobody could read all at once. */
+export const MOST = 40
 
 /** Holds all records in memory. Stands in for a server for as long as there are few of them. */
 export class MemoryStore implements Store {
@@ -135,6 +138,12 @@ export class MemoryStore implements Store {
     }
     take(reached.filter((n) => n.type === 'assertion' && !isOpen(n)).flatMap((n) => this.linkedTo(n.id)).filter((n) => n.type === 'question'))
 
+    if (nodes.size > MOST) {
+      // What only speaks to evidence, such as a doubt about it, goes with it.
+      const left = this.connected(question.id, new Set([...nodes.keys()].filter((id) => !this.isEvidence(id))))
+      for (const id of [...nodes.keys()]) if (!left.has(id)) nodes.delete(id)
+    }
+
     const all = this.jointsOfAll(nodes.keys())
     const within = (j: Joint) => j.cards.every((id) => nodes.has(id))
     return { question, ...this.surrounding([...nodes.values()], all.filter(within)), beyond: all.filter((j) => !within(j)) }
@@ -143,6 +152,13 @@ export class MemoryStore implements Store {
   async cards(ids: string[]) {
     const nodes = ids.map(this.node).filter((n) => n && ['question', 'assertion'].includes(n.type))
     return this.surrounding(nodes, this.jointsOfAll(nodes.map((n) => n.id)))
+  }
+
+  /** Those of some cards that can be reached from one of them through the others. */
+  private connected(from: string, among: Set<string>) {
+    const found = new Set([from])
+    for (const id of found) for (const j of this.around(id)) if (j.cards.every((c) => among.has(c))) for (const c of j.cards) found.add(c)
+    return found
   }
 
   private jointsOfAll = (ids: Iterable<string>) => [...new Set([...ids].flatMap(this.around))]

@@ -125,7 +125,7 @@ Five agents got the same instructions and the question "Does social media use ha
 
 ## Steps
 
-1. **A view that copes with a popular question.** For example, show the rival answers first, each with its few strongest pieces of evidence for and against, and unfold the rest. "Strongest" must not become a hidden rating, so say what it is based on. The README promises that the graph shows everything, so this needs a decision.
+1. **A view that copes with a popular question.** Built on 2026-12-19: a question with more than 40 cards starts with its claims, and its evidence is folded into their `+3`. No evidence is picked as the strongest, as that would be a hidden rating.
 2. **Recognise a study under different addresses,** for example by its DOI, and report it in `npm run check`.
 3. **Ask for a size in beliefs about effects:** "by less than a tenth of a standard deviation", not "slightly".
 4. **Add the meanings,** the phrases for repeats and shared data, and the checks for contradictions and gaps.

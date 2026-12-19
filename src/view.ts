@@ -40,6 +40,17 @@ export function contentsOf({ hood, known, visitors }: Pick<View, 'hood' | 'known
   return { cards, joints: known.joints.filter((j) => j.cards.every((id) => cards.has(id))), beyond }
 }
 
+/** Which cards to unfold next from one, about `count` at a time. Each comes with all that its joint needs, and a doubt about a step only after that step, so that none shows up without a link. */
+export function nextFrom(view: Pick<View, 'hood' | 'known' | 'visitors'>, from: string, count: number): string[] {
+  const { cards } = contentsOf(view), next = new Set<string>()
+  for (const j of view.known.joints.filter((j) => j.cards.includes(from)).toSorted((a, b) => a.layer - b.layer)) {
+    const missing = j.cards.filter((id) => !cards.has(id) && !next.has(id))
+    if (next.size && next.size + missing.length > count) break
+    for (const id of missing) next.add(id)
+  }
+  return [...next]
+}
+
 const merged = <T>(a: Map<string, T>, b: Map<string, T>) => new Map([...a, ...b])
 const joined = <T extends { id: string }>(a: T[], b: T[]) => [...new Map([...a, ...b].map((x) => [x.id, x])).values()]
 

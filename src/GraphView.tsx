@@ -11,7 +11,7 @@ import { isLine, legsOf, lineOf, withHubs } from './hub.ts'
 import { Hyperedges, type Leg, type Plate } from './Hyperedges.tsx'
 import { controlScale } from './stub.ts'
 import { extend } from './unfold.ts'
-import { closeAll, contentsOf, fold, measure, toggle, unfold, viewOf } from './view.ts'
+import { closeAll, contentsOf, fold, measure, nextFrom, toggle, unfold, viewOf } from './view.ts'
 import { useTint } from './tint.ts'
 
 /** What the pointer rests on, a moment late. A pointer that only passes over a card, or through the gap between two,
@@ -156,7 +156,7 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
   /** The middle of a link's label or a hyperedge's plate. */
   const plateAt = (id: string) => (cards.has(id) ? undefined : layout?.routes.get(id)?.label ?? (layout?.boxes.has(id) ? centerOf(layout.boxes.get(id)!) : undefined))
   const onUnfold = async (id: string) => {
-    const found = await store.cards([...beyond.get(id) ?? []].slice(0, AT_ONCE))
+    const found = await store.cards(nextFrom(view, id, AT_ONCE))
     setView((v) => unfold(v, id, found))
   }
   const onFold = (id: string) => { setView((v) => fold(v, id)); hover() }
