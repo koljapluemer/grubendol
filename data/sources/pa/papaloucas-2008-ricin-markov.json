@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "papaloucas-2008-ricin-markov",
+  "humanReadableRef": "Papaloucas et al. (2008)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Ricin and the Assassination of Georgi Markov",
+    "doi": "10.3923/pjbs.2008.2370.2371"
+  },
+  "rels": {}
+}
