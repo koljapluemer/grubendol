@@ -2,6 +2,8 @@
   "type": "source",
   "key": "hou-2023-zero-resistance",
   "humanReadableRef": "Hou et al. (2023a)",
+  "isPeerReviewed": false,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Observation of zero resistance above 100° K in Pb₁₀₋ₓCuₓ(PO₄)₆O",
     "freelink": "https://arxiv.org/abs/2308.01192"

@@ -2,6 +2,8 @@
   "type": "source",
   "key": "wuerger-2003-motion-at-threshold",
   "humanReadableRef": "Wuerger, Hofbauer and Meyer (2003)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "The integration of auditory and visual motion signals at threshold",
     "doi": "10.3758/bf03194844"

@@ -2,6 +2,8 @@
   "type": "source",
   "key": "wang-2023-frame-rate",
   "humanReadableRef": "Wang et al. (2023)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Effect of Frame Rate on User Experience, Performance, and Simulator Sickness in Virtual Reality",
     "doi": "10.1109/TVCG.2023.3247057"

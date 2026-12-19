@@ -2,6 +2,8 @@
   "type": "source",
   "key": "kumar-2023-absence-of-superconductivity",
   "humanReadableRef": "Kumar et al. (2023b)",
+  "isPeerReviewed": false,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Absence of superconductivity in LK-99 at ambient conditions",
     "freelink": "https://arxiv.org/abs/2308.03544"

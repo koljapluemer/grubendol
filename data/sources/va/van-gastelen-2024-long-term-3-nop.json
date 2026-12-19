@@ -2,6 +2,8 @@
   "type": "source",
   "key": "van-gastelen-2024-long-term-3-nop",
   "humanReadableRef": "Van Gastelen et al. (2024)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Long-term effects of 3-nitrooxypropanol on methane emission and milk production characteristics in Holstein-Friesian dairy cows",
     "doi": "10.3168/jds.2023-24198"

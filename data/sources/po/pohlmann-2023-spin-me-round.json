@@ -2,6 +2,8 @@
   "type": "source",
   "key": "pohlmann-2023-spin-me-round",
   "humanReadableRef": "Pöhlmann et al. (2023)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "You spin me right round, baby, right round: Examining the Impact of Multi-Sensory Self-Motion Cues on Motion Sickness During a VR Reading Task",
     "doi": "10.1145/3544548.3580966"

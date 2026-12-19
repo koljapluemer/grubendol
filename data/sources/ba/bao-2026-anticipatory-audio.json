@@ -2,6 +2,8 @@
   "type": "source",
   "key": "bao-2026-anticipatory-audio",
   "humanReadableRef": "Bao et al. (2026)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Optical Flow-Based Anticipatory Audio Cues for Cybersickness Mitigation in Passive Navigation VR Environments",
     "doi": "10.1145/3804502"

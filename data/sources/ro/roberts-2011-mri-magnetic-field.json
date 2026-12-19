@@ -2,6 +2,8 @@
   "type": "source",
   "key": "roberts-2011-mri-magnetic-field",
   "humanReadableRef": "Roberts et al. (2011)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "MRI magnetic field stimulates rotational sensors of the brain",
     "bestlink": "https://pubmed.ncbi.nlm.nih.gov/21945276/",

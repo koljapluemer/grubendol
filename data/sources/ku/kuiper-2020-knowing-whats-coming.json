@@ -2,6 +2,8 @@
   "type": "source",
   "key": "kuiper-2020-knowing-whats-coming",
   "humanReadableRef": "Kuiper et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Knowing what's coming: Anticipatory audio cues can mitigate motion sickness",
     "doi": "10.1016/j.apergo.2020.103068"

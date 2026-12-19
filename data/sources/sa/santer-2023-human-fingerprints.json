@@ -2,6 +2,8 @@
   "type": "source",
   "key": "santer-2023-human-fingerprints",
   "humanReadableRef": "Santer et al. (2023)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Exceptional stratospheric contribution to human fingerprints on atmospheric temperature",
     "bestlink": "https://pubmed.ncbi.nlm.nih.gov/37155871/",

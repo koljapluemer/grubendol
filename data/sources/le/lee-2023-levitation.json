@@ -2,6 +2,8 @@
   "type": "source",
   "key": "lee-2023-levitation",
   "humanReadableRef": "Lee et al. (2023)",
+  "isPeerReviewed": false,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Superconductor Pb₁₀₋ₓCuₓ(PO₄)₆O showing levitation at room temperature and atmospheric pressure and mechanism",
     "freelink": "https://arxiv.org/abs/2307.12037"

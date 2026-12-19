@@ -2,6 +2,8 @@
   "type": "source",
   "key": "cheung-1991-labyrinthine-defective",
   "humanReadableRef": "Cheung, Howard and Money (1991)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Visually-induced sickness in normal and bilaterally labyrinthine-defective subjects",
     "bestlink": "https://pubmed.ncbi.nlm.nih.gov/1859339/"

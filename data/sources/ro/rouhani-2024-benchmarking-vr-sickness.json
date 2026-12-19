@@ -2,6 +2,8 @@
   "type": "source",
   "key": "rouhani-2024-benchmarking-vr-sickness",
   "humanReadableRef": "Rouhani et al. (2024)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Towards benchmarking VR sickness: A novel methodological framework for assessing contributing factors and mitigation strategies through rapid VR sickness induction and recovery",
     "doi": "10.1016/j.displa.2024.102807"

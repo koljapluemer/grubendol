@@ -2,6 +2,8 @@
   "type": "source",
   "key": "seno-2012-plausible-sounds",
   "humanReadableRef": "Seno et al. (2012)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Perceptually Plausible Sounds Facilitate Visually Induced Self-Motion Perception (Vection)",
     "doi": "10.1068/p7184"

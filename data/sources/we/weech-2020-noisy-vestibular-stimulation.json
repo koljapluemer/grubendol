@@ -2,6 +2,8 @@
   "type": "source",
   "key": "weech-2020-noisy-vestibular-stimulation",
   "humanReadableRef": "Weech, Wall and Barnett-Cowan (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Reduction of cybersickness during and immediately following noisy galvanic vestibular stimulation",
     "bestlink": "https://pubmed.ncbi.nlm.nih.gov/31938844/",

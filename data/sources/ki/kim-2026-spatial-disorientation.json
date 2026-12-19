@@ -2,6 +2,8 @@
   "type": "source",
   "key": "kim-2026-spatial-disorientation",
   "humanReadableRef": "Kim and Kirollos (2026)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Spatial disorientation and countermeasure training for next-generation aircraft: a review and recommendations",
     "doi": "10.3389/fphys.2026.1830128"

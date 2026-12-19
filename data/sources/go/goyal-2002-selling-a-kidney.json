@@ -2,6 +2,8 @@
   "type": "source",
   "key": "goyal-2002-selling-a-kidney",
   "humanReadableRef": "Goyal et al. (2002)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Economic and health consequences of selling a kidney in India",
     "bestlink": "https://pubmed.ncbi.nlm.nih.gov/12350189/",

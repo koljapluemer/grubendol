@@ -2,6 +2,7 @@
   "type": "source",
   "key": "efsa-2021-bovaer-safety",
   "humanReadableRef": "EFSA (2021)",
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Safety and efficacy of a feed additive consisting of 3-nitrooxypropanol (Bovaer(®) 10) for ruminants for milk production and reproduction (DSM Nutritional Products Ltd)",
     "freelink": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8603004/",

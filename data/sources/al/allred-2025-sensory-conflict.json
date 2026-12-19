@@ -2,6 +2,8 @@
   "type": "source",
   "key": "allred-2025-sensory-conflict",
   "humanReadableRef": "Allred, Gopinath and Clark (2025)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Validating sensory conflict theory and mitigating motion sickness in humans with galvanic vestibular stimulation",
     "bestlink": "https://pubmed.ncbi.nlm.nih.gov/40289181/",

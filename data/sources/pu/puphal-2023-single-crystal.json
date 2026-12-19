@@ -2,6 +2,8 @@
   "type": "source",
   "key": "puphal-2023-single-crystal",
   "humanReadableRef": "Puphal et al. (2023)",
+  "isPeerReviewed": false,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Single crystal synthesis, structure, and magnetism of Pb₁₀₋ₓCuₓ(PO₄)₆O",
     "freelink": "https://arxiv.org/abs/2308.06256"

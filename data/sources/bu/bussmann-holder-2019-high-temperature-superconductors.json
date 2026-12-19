@@ -2,6 +2,8 @@
   "type": "source",
   "key": "bussmann-holder-2019-high-temperature-superconductors",
   "humanReadableRef": "Bussmann-Holder and Keller (2019)",
+  "isPeerReviewed": false,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "High-temperature superconductors: underlying physics and applications",
     "freelink": "https://arxiv.org/abs/1911.02303"

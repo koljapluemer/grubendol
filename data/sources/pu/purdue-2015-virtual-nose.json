@@ -2,6 +2,7 @@
   "type": "source",
   "key": "purdue-2015-virtual-nose",
   "humanReadableRef": "Purdue University on Whittinghill et al. (2015)",
+  "isPeerReviewed": false,
   "findMe": {
     "bestlink": "https://www.purdue.edu/newsroom/releases/2015/Q1/virtual-nose-may-reduce-simulator-sickness-in-video-games.html"
   },

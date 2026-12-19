@@ -2,6 +2,8 @@
   "type": "source",
   "key": "wu-2023-abnormal-resistance",
   "humanReadableRef": "Wu et al. (2023)",
+  "isPeerReviewed": false,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Observation of abnormal resistance-temperature behavior along with diamagnetic transition in Pb₁₀₋ₓCuₓ(PO₄)₆O-based composite",
     "freelink": "https://arxiv.org/abs/2308.05001"

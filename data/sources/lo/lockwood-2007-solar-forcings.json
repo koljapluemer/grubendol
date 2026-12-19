@@ -2,6 +2,8 @@
   "type": "source",
   "key": "lockwood-2007-solar-forcings",
   "humanReadableRef": "Lockwood and Fröhlich (2007)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Recent oppositely directed trends in solar climate forcings and the global mean surface air temperature",
     "doi": "10.1098/rspa.2007.1880"

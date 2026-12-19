@@ -2,6 +2,8 @@
   "type": "source",
   "key": "kumar-2023-synthesis-of-lk-99",
   "humanReadableRef": "Kumar, Karn and Awana (2023a)",
+  "isPeerReviewed": false,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Synthesis of possible room temperature superconductor LK-99:Pb₉Cu(PO₄)₆O",
     "freelink": "https://arxiv.org/abs/2307.16402"

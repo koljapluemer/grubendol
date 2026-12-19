@@ -2,6 +2,8 @@
   "type": "source",
   "key": "zhu-2023-first-order-transition",
   "humanReadableRef": "Zhu et al. (2023)",
+  "isPeerReviewed": false,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "First order transition in Pb₁₀₋ₓCuₓ(PO₄)₆O (0.9<x<1.1) containing Cu₂S",
     "freelink": "https://arxiv.org/abs/2308.04353"

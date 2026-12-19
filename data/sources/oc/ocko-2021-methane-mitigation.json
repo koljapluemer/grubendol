@@ -2,6 +2,8 @@
   "type": "source",
   "key": "ocko-2021-methane-mitigation",
   "humanReadableRef": "Ocko et al. (2021)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Acting rapidly to deploy readily available methane mitigation measures by sector can immediately slow global warming",
     "doi": "10.1088/1748-9326/abf9c8"

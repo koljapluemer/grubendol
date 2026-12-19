@@ -2,6 +2,7 @@
   "type": "source",
   "key": "jeon-2025-autonomous-vehicles",
   "humanReadableRef": "Jeon et al. (2025)",
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Quantifying and Mitigating Motion Sickness in Autonomous Vehicles through Psychoacoustic Modeling and Neurophysiological Insights",
     "doi": "10.61782/fa.2025.0719"

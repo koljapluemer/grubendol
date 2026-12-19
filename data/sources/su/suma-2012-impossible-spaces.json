@@ -2,6 +2,8 @@
   "type": "source",
   "key": "suma-2012-impossible-spaces",
   "humanReadableRef": "Suma et al. (2012)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Impossible Spaces: Maximizing Natural Walking in Virtual Environments with Self-Overlapping Architecture",
     "doi": "10.1109/TVCG.2012.47"

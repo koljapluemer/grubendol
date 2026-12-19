@@ -2,6 +2,8 @@
   "type": "source",
   "key": "tanahashi-2015-auditory-information",
   "humanReadableRef": "Tanahashi et al. (2015)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Effects of auditory information on self-motion perception during simultaneous presentation of visual shearing motion",
     "doi": "10.3389/fpsyg.2015.00749"

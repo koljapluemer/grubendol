@@ -2,6 +2,8 @@
   "type": "source",
   "key": "kebreab-2023-3-nop-meta-analysis",
   "humanReadableRef": "Kebreab et al. (2023)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "A meta-analysis of effects of 3-nitrooxypropanol on methane production, yield, and intensity in dairy cattle",
     "freelink": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9868067/",

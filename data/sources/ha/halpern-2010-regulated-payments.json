@@ -2,6 +2,8 @@
   "type": "source",
   "key": "halpern-2010-regulated-payments",
   "humanReadableRef": "Halpern et al. (2010)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Regulated payments for living kidney donation: an empirical assessment of the ethical concerns",
     "bestlink": "https://pubmed.ncbi.nlm.nih.gov/20231566/",

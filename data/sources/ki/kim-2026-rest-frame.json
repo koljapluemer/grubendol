@@ -2,6 +2,8 @@
   "type": "source",
   "key": "kim-2026-rest-frame",
   "humanReadableRef": "Kim et al. (2026)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "bestlink": "https://axis.korea.ac.kr/publications/2026_TVCG_RestFrame"
   },

@@ -2,6 +2,8 @@
   "type": "source",
   "key": "hou-2023-current-percolation",
   "humanReadableRef": "Hou et al. (2023b)",
+  "isPeerReviewed": false,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Current percolation model for the special resistivity behavior observed in Cu-doped Apatite",
     "freelink": "https://arxiv.org/abs/2308.05778"

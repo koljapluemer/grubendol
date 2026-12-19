@@ -2,6 +2,8 @@
   "type": "source",
   "key": "stanney-2003-what-to-expect",
   "humanReadableRef": "Stanney et al. (2003)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "What to Expect from Immersive Virtual Environment Exposure: Influences of Gender, Body Mass Index, and Past Experience",
     "doi": "10.1518/hfes.45.3.504.27254"

@@ -2,6 +2,8 @@
   "type": "source",
   "key": "hugonnet-2021-glacier-mass-loss",
   "humanReadableRef": "Hugonnet et al. (2021)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Accelerated global glacier mass loss in the early twenty-first century",
     "bestlink": "https://pubmed.ncbi.nlm.nih.gov/33911269/",

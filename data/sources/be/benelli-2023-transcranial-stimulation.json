@@ -2,6 +2,8 @@
   "type": "source",
   "key": "benelli-2023-transcranial-stimulation",
   "humanReadableRef": "Benelli et al. (2023)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Frequency-Dependent Reduction of Cybersickness in Virtual Reality by Transcranial Oscillatory Stimulation of the Vestibular Cortex",
     "doi": "10.1007/s13311-023-01437-6"

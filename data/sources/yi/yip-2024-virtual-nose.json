@@ -2,6 +2,8 @@
   "type": "source",
   "key": "yip-2024-virtual-nose",
   "humanReadableRef": "Yip et al. (2024)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Preregistered test of whether a virtual nose reduces cybersickness",
     "doi": "10.1186/s41235-024-00593-3"

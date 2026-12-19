@@ -2,6 +2,8 @@
   "type": "source",
   "key": "held-2016-compensation-of-donors",
   "humanReadableRef": "Held et al. (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "A Cost-Benefit Analysis of Government Compensation of Kidney Donors",
     "bestlink": "https://pubmed.ncbi.nlm.nih.gov/26474298/",

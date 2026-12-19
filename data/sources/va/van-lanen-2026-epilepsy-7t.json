@@ -2,6 +2,8 @@
   "type": "source",
   "key": "van-lanen-2026-epilepsy-7t",
   "humanReadableRef": "van Lanen et al. (2026)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Value of ultra-high-field MRI in patients with drug-resistant focal epilepsy and negative 3T MRI (EpiUltraStudy): Diagnostic gain of 7T structural analysis",
     "bestlink": "https://pubmed.ncbi.nlm.nih.gov/41105436/",

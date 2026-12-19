@@ -2,6 +2,7 @@
   "type": "source",
   "key": "murziakova-2026-sensory-mismatch",
   "humanReadableRef": "Murziakova et al. (2026)",
+  "isCitable": true,
   "findMe": {
     "canonicalName": "A Conceptual Re-framing of Sensory Mismatch for Cybersickness",
     "doi": "10.1145/3772363.3799349"

@@ -2,6 +2,8 @@
   "type": "source",
   "key": "menne-2010-us-temperature-record",
   "humanReadableRef": "Menne et al. (2010)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "On the reliability of the U.S. surface temperature record",
     "doi": "10.1029/2009JD013094"

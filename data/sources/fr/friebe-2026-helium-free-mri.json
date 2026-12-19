@@ -2,6 +2,7 @@
   "type": "source",
   "key": "friebe-2026-helium-free-mri",
   "humanReadableRef": "Friebe (2026)",
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Helium-free MRI systems: What does that mean for a radiology decision maker?",
     "freelink": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13624213/",

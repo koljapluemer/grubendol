@@ -2,6 +2,8 @@
   "type": "source",
   "key": "auer-2021-flight-simulators",
   "humanReadableRef": "Auer et al. (2021)",
+  "isPeerReviewed": true,
+  "isCitable": true,
   "findMe": {
     "canonicalName": "Comparison Between Virtual Reality and Physical Flight Simulators for Cockpit Familiarization",
     "doi": "10.1145/3473856.3473860"
