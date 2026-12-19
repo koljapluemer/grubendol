@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "buentgen-2015-tree-ring-amplification",
+  "humanReadableRef": "Büntgen et al. (2015)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Tree-Ring Amplification of the Early Nineteenth-Century Summer Cooling in Central Europe",
+    "doi": "10.1175/JCLI-D-14-00673.1"
+  },
+  "rels": {}
+}
