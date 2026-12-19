@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "smithsonian-human-origins-dating",
+  "humanReadableRef": "Smithsonian Human Origins, Dating",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Dating (What does it mean to be human?, Smithsonian National Museum of Natural History)",
+    "bestlink": "https://humanorigins.si.edu/evidence/dating"
+  },
+  "rels": {}
+}

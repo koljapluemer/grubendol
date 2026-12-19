@@ -1,0 +1,14 @@
+{
+  "type": "source",
+  "key": "henke-msh-dacite",
+  "humanReadableRef": "Henke, Mt. St. Helens dacite",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Young-Earth Creationist 'Dating' of a Mt. St. Helens Dacite: The Failure of Austin and Swenson to Recognize Obviously Ancient Minerals",
+    "freelink": "http://www.noanswersingenesis.org.au/mt_st_helens_dacite_kh.htm"
+  },
+  "rels": {
+    "austin-1996-excess-argon": "is a reply to"
+  }
+}
