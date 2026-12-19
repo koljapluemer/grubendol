@@ -4,11 +4,10 @@ import { broadQuestions } from '../src/entry.ts'
 import type { Question, Link } from '../src/model.ts'
 
 const id = (n: number) => `00000000-0000-7000-8000-${String(n).padStart(12, '0')}`
-const base = (n: number) => ({ id: id(n), version: 1, contribution: id(0), created: '2026-01-01' })
-const question = (n: number): Question => ({ type: 'question', text: `Question ${n}?`, ...base(n) })
+const question = (n: number): Question => ({ type: 'question', id: id(n), text: `Question ${n}?` })
 let next = 1000
 const link = (from: number, to: number, label = 'any wording'): Link =>
-  ({ type: 'link', from: id(from), to: id(to), label, ...base(next++) })
+  ({ type: 'link', from: id(from), to: id(to), label, id: id(next++) })
 
 const questions = (...ns: number[]) => ns.map(question)
 const found = (qs: Question[], links: Link[]) =>
@@ -38,8 +37,8 @@ test('a circle that leads on into a broader question is not broad', () => {
   assert.deepEqual(found(questions(1, 2, 3), [link(1, 2), link(2, 1), link(2, 3)]), [[3, 2, [2]]])
 })
 
-// 10 is a claim, so it is not among the questions.
-test('links through claims, links to a question itself, and links to missing questions are left out', () => {
+// 10 is an assertion, so it is not among the questions.
+test('links through assertions, links to a question itself, and links to missing questions are left out', () => {
   const links = [link(10, 1), link(2, 10), link(1, 1), link(2, 99)]
   assert.deepEqual(found(questions(1, 2), links), [])
 })

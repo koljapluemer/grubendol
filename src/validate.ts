@@ -1,155 +1,149 @@
 // What makes records invalid. Only the check and the tests need it, so it isn't part of the page.
-import { isWithdrawn, KINDS, latestOf, membersOf, phraseKey, restsOn, type Entry, type Kind } from './model.ts'
-import { identifier } from './source.ts'
+import { citedIn, FIND_ME, forwarding, idOf, isForward, KEY, KINDS, membersOf, partsOf, phraseKey, restsOn, settled, type Data, type Entry, type Kind } from './model.ts'
+import { isIsbn10, isIsbn13, marksOf } from './source.ts'
 
-const WITHDRAWABLE = ['withdrawn', 'sameAs']
 const FIELDS: Record<Entry['type'], { required: string[]; optional?: string[] }> = {
-  source: { required: ['title', 'ids'], optional: WITHDRAWABLE },
-  question: { required: ['text'], optional: WITHDRAWABLE },
-  assertion: { required: ['text'], optional: ['about', ...WITHDRAWABLE] },
-  link: { required: ['from', 'to', 'label'], optional: WITHDRAWABLE },
-  hyperedge: { required: ['kind', 'from'], optional: ['to', 'weight', 'where', 'quote', 'visual', ...WITHDRAWABLE] },
-  evaluation: { required: ['target', 'targetVersion'], optional: ['agrees', 'weight'] },
-  phrase: { required: ['use', 'text', 'color'], optional: ['about', 'from', 'to', ...WITHDRAWABLE] },
-  contribution: { required: ['author', 'context'] },
+  question: { required: ['id', 'text'] },
+  assertion: { required: ['id', 'text'], optional: ['about'] },
+  link: { required: ['id', 'from', 'to', 'label'] },
+  hyperedge: { required: ['id', 'kind', 'from'], optional: ['to'] },
+  source: { required: ['key', 'humanReadableRef', 'findMe', 'rels'] },
 }
-const BASE = ['type', 'id', 'version', 'created']
 const CARDS = ['question', 'assertion']
-const TARGETS = [...CARDS, 'source', 'link', 'hyperedge']
+const TARGETS = [...CARDS, 'link', 'hyperedge']
 /** What each kind of hyperedge leads from and to, and how many it takes at least. */
-const SHAPES: Record<Kind, { from: string; least: number; most?: number; to?: string[] }> = {
-  states: { from: 'source', least: 1, most: 1, to: ['assertion'] },
-  answers: { from: 'assertion', least: 1, to: ['question'] },
-  implies: { from: 'assertion', least: 1, to: ['assertion', 'source', 'hyperedge'] },
-  contradicts: { from: 'assertion', least: 1, to: ['assertion', 'source', 'hyperedge'] },
-  'at-most-one': { from: 'assertion', least: 2 },
-  'at-least-one': { from: 'assertion', least: 2 },
+const SHAPES: Record<Kind, { least: number; most?: number; to?: string[] }> = {
+  answers: { least: 1, most: 1, to: ['question'] },
+  implies: { least: 1, to: ['assertion', 'hyperedge'] },
+  contradicts: { least: 1, to: ['assertion', 'hyperedge'] },
+  'at-most-one': { least: 2 },
+  'at-least-one': { least: 2 },
 }
-const isWeight = (w: unknown) => typeof w === 'number' && w >= 0 && w <= 1
 /** In lower case, because GitHub treats "Ada" and "ada" as the same account. */
 const LOGIN = /^[a-z0-9][a-z0-9-]{0,38}$/
 const UUID_V7 = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
+const isText = (t: unknown): t is string => typeof t === 'string' && t.trim() !== ''
+const isDict = (d: unknown): d is Record<string, unknown> => typeof d === 'object' && d !== null && !Array.isArray(d)
 
 /** What is left of a text if spacing and case don't matter. */
-export const plain = (text: string) => text.normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase()
+const plain = (text: string) => text.normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase()
 
 /** Everything that is wrong with a complete set of records, in words. */
-export function problemsIn(entries: Entry[]): string[] {
+export function problemsIn({ records, ratings, phrases }: Omit<Data, 'history'>): string[] {
   const problems: string[] = []
-  const versions = new Map<string, Entry[]>()
-  for (const e of entries) versions.set(e.id, [...(versions.get(e.id) ?? []), e])
-  const typeOf = (id: string) => versions.get(id)?.[0].type
+  const byId = new Map(records.map((e) => [idOf(e), e]))
+  const end = forwarding(records)
+  /** Of the record that stays, if this one is the same as another. */
+  const typeOf = (id: string) => byId.get(end(id))?.type
+  const count = Map.groupBy(records, idOf)
+  for (const [id, all] of count) if (all.length > 1) problems.push(`${id}: is there ${all.length} times`)
 
-  for (const [id, all] of versions) {
-    if (!UUID_V7.test(id)) problems.push(`${id}: the id must be a UUIDv7`)
-    if (all.some((e) => e.type !== all[0].type)) problems.push(`${id}: an edit can't change the type`)
-    const numbers = all.map((e) => e.version).sort((a, b) => a - b)
-    if (numbers.some((n, i) => n !== i + 1)) problems.push(`${id}: versions must count up from 1, but are ${numbers.join(', ')}`)
-  }
-
-  for (const e of entries) {
-    const say = (problem: string) => problems.push(`${e.type} ${e.id}: ${problem}`)
+  for (const e of records) {
+    const say = (problem: string) => problems.push(`${e.type} ${idOf(e)}: ${problem}`)
     const fields = FIELDS[e.type]
     if (!fields) { say('unknown type'); continue }
     const has = e as unknown as Record<string, unknown>
-    const required = [...BASE, ...(e.type === 'contribution' ? [] : ['contribution']), ...fields.required]
-    for (const f of required) if (has[f] === undefined || has[f] === '') say(`needs "${f}"`)
-    for (const f of Object.keys(e)) if (![...required, ...(fields.optional ?? [])].includes(f)) say(`unknown field "${f}"`)
-    if (Number.isNaN(Date.parse(e.created))) say('"created" must be a date')
-    if (e.type === 'contribution') {
-      if (e.author && !LOGIN.test(e.author)) say('the author must be a GitHub login in lower case')
-      if (versions.get(e.id)!.some((v) => v.type === 'contribution' && v.author !== e.author)) say('an edit can\'t change the author')
-    } else if (e.contribution && typeOf(e.contribution) !== 'contribution') say('"contribution" must be the id of a contribution')
-
-    if (has.withdrawn !== undefined && has.withdrawn !== true) say('"withdrawn" can only be true, or left out')
-    if (has.withdrawn && e.version === 1) say('can\'t be withdrawn in its first version')
-    if (has.sameAs !== undefined) {
-      if (!has.withdrawn) say('only a withdrawn record can name the one it is the same as')
-      if (has.sameAs === e.id) say('can\'t be the same as itself')
-      else if (typeOf(has.sameAs as string) !== e.type) say(`can only be the same as another ${e.type}`)
+    const name = e.type === 'source' ? 'key' : 'id'
+    const required = ['type', ...(isForward(e) ? [name, 'sameAs'] : fields.required)]
+    const missing = required.filter((f) => has[f] === undefined || has[f] === '')
+    for (const f of missing) say(`needs "${f}"`)
+    for (const f of Object.keys(e)) if (![...required, ...(isForward(e) ? [] : fields.optional ?? [])].includes(f)) say(`unknown field "${f}"`)
+    if (missing.length) continue
+    if (e.type === 'source' ? !KEY.test(e.key!) : !UUID_V7.test(e.id!)) say(e.type === 'source' ? 'the key must be in lower case with hyphens' : 'the id must be a UUIDv7')
+    if (isForward(e)) {
+      const there = byId.get(end(e.sameAs))
+      if (!there || isForward(there) || there.type !== e.type) say(`can only be the same as another ${e.type}`)
+      continue
     }
-    if (e.type === 'question' && !e.text?.endsWith('?')) say('must end with a question mark')
+
+    if (e.type === 'question' || e.type === 'assertion') {
+      for (const key of citedIn(e)) if (typeOf(key) !== 'source') say(`there is no source [[${key}]]`)
+      if (partsOf(e.text).some((part, i) => i % 2 === 0 && /\[\[|\]\]/.test(part))) say('has a [[ or ]] that belongs to no source')
+    }
+    if (e.type === 'question' && !e.text.endsWith('?')) say('must end with a question mark')
     if (e.type === 'assertion') {
-      if (!/^~ \S/.test(e.text ?? '')) say('must start with "~ "')
+      if (!/^~ \S/.test(e.text)) say('must start with "~ "')
       if (e.about !== undefined && !TARGETS.includes(typeOf(e.about)!)) say(`can't be about ${typeOf(e.about) ?? 'something missing'}`)
     }
-    if (e.type === 'source' && !(Array.isArray(e.ids) && e.ids.every((i) => typeof i === 'string' && i.trim()))) say('"ids" must be a list of identifiers, which may be empty')
+    if (e.type === 'source') {
+      if (!isDict(e.findMe) || !isDict(e.rels)) { say('"findMe" and "rels" must be objects, which may be empty'); continue }
+      for (const [how, value] of Object.entries(e.findMe)) {
+        if (!(FIND_ME as readonly string[]).includes(how)) say(`"findMe" can't hold "${how}", only ${FIND_ME.join(', ')}`)
+        else if (!isText(value)) say(`"${how}" must be a text`)
+        else if (how.endsWith('link') && !/^https?:\/\/\S+$/.test(value)) say(`"${how}" must be a web address`)
+        else if (how === 'doi' && !/^10\.\d+\/\S+$/.test(value)) say('"doi" must start with "10.", without an address')
+        else if ((how === 'isbn10' && !isIsbn10(value)) || (how === 'isbn13' && !isIsbn13(value))) say(`"${how}" must be a valid ISBN, without hyphens`)
+      }
+      for (const [key, label] of Object.entries(e.rels)) {
+        if (typeOf(key) !== 'source' || end(key) === e.key) say(`"rels" can only name other sources, and not "${key}"`)
+        if (!isText(label)) say(`"rels" must say how it is connected to "${key}"`)
+      }
+    }
     if (e.type === 'link') {
       if (!CARDS.includes(typeOf(e.from)!)) say(`can't start at ${typeOf(e.from) ?? 'something missing'}`)
       if (!CARDS.includes(typeOf(e.to)!)) say(`can't lead to ${typeOf(e.to) ?? 'something missing'}`)
-      if (e.from === e.to) say('can\'t connect a record to itself')
+      if (end(e.from) === end(e.to)) say('can\'t connect a record to itself')
     }
     if (e.type === 'hyperedge') {
       const shape = KINDS.includes(e.kind) ? SHAPES[e.kind] : undefined
       if (!shape || !Array.isArray(e.from)) { say(`the kind must be one of ${KINDS.join(', ')}, and "from" a list`); continue }
       if (e.from.length < shape.least || e.from.length > (shape.most ?? Infinity)) say(`"${e.kind}" needs ${shape.most ? 'exactly' : 'at least'} ${shape.least} in "from"`)
-      for (const id of e.from) if (typeOf(id) !== shape.from) say(`"${e.kind}" can't start at ${typeOf(id) ?? 'something missing'}`)
+      for (const id of e.from) if (typeOf(id) !== 'assertion') say(`"${e.kind}" can't start at ${typeOf(id) ?? 'something missing'}`)
       if (!shape.to) { if (e.to !== undefined) say(`"${e.kind}" has no "to"`) }
       else if (!shape.to.includes(typeOf(e.to!)!)) say(`"${e.kind}" can't lead to ${typeOf(e.to!) ?? 'something missing'}`)
-      if (new Set(membersOf(e)).size < membersOf(e).length) say('can\'t hold the same record twice')
-      if (e.kind === 'answers' ? e.weight !== undefined : !isWeight(e.weight)) say(e.kind === 'answers' ? 'has no weight' : 'needs a weight from 0 to 1')
-      if (e.kind !== 'states' && (e.where ?? e.quote ?? e.visual) !== undefined) say('only "states" can have a place, a quote or a visual')
-      if (e.visual !== undefined && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.visual)) say('the visual must be a name in lower case with hyphens')
-    }
-    if (e.type === 'phrase') {
-      const { hue, strength } = e.color ?? {}
-      if (!(hue >= 0 && hue < 360 && strength >= 0 && strength <= 1)) say('the color needs a hue from 0 to 360 and a strength from 0 to 1')
-      const types = (found: unknown, allowed: string[]) => Array.isArray(found) && found.length > 0 && found.every((t) => allowed.includes(t))
-      const fits = e.use === 'assertion' ? types(e.about, TARGETS) && !has.from && !has.to
-        : e.use === 'label' && types(e.from, CARDS) && types(e.to, CARDS) && !has.about
-      if (!fits) say('must be an assertion "about" some types, or a label "from" some types "to" others')
-    }
-    if (e.type === 'evaluation') {
-      const target = versions.get(e.target)?.[0]
-      if (target?.type === 'hyperedge' ? target.kind === 'answers' || !isWeight(e.weight) || e.agrees !== undefined
-        : target?.type === 'link' || (target?.type === 'assertion' && target.about !== undefined) ? typeof e.agrees !== 'boolean' || e.weight !== undefined : true)
-        say('must give a hyperedge other than "answers" a weight, or say whether it agrees with a link or a judgement')
-      else {
-        const judged = versions.get(e.target)!.find((a) => a.version === e.targetVersion)
-        if (!judged) say('evaluates a version that doesn\'t exist')
-        else if (isWithdrawn(judged)) say('evaluates a version that withdraws its record')
-      }
+      if (new Set(membersOf(e).map(end)).size < membersOf(e).length) say('can\'t hold the same record twice')
     }
   }
 
-  const latest = latestOf(entries)
+  for (const { person, target, value } of ratings) {
+    const say = (problem: string) => problems.push(`rating of ${target} by ${person}: ${problem}`)
+    const rated = byId.get(end(target))
+    if (!LOGIN.test(person)) say('the person must be a GitHub login in lower case')
+    if (!(typeof value === 'number' && value >= 0 && value <= 1)) say('the value must be from 0 to 1')
+    if (!rated || isForward(rated) || !(rated.type === 'link' || (rated.type === 'hyperedge' && rated.kind !== 'answers') || (rated.type === 'assertion' && rated.about)))
+      say('only links, hyperedges other than "answers" and assertions about another record can be rated')
+  }
 
-  // Whether a rule holds may depend on another rule, but in the end on something that isn't one. The same goes for judgements of judgements.
-  const settled = new Set<string>()
-  for (const start of latest.keys()) for (let path = [start]; path.length;) {
-    const id = path.at(-1)!, e = latest.get(id)
-    const next = e && restsOn(e).find((to) => !settled.has(to))
-    if (!next) { settled.add(id); path.pop(); continue }
-    if (path.includes(next)) { problems.push(`${latest.get(next)?.type} ${next}: rests on itself, through ${path.slice(path.indexOf(next) + 1).join(', ') || 'nothing else'}`); path.forEach((p) => settled.add(p)); break }
+  const known = new Set<string>()
+  for (const p of phrases) {
+    const say = (problem: string) => problems.push(`phrase "${p.text}": ${problem}`)
+    const has = p as unknown as Record<string, unknown>, { hue, strength } = p.color ?? {}
+    if (!isText(p.text)) say('needs a text')
+    if (!(hue >= 0 && hue < 360 && strength >= 0 && strength <= 1)) say('the color needs a hue from 0 to 360 and a strength from 0 to 1')
+    const types = (found: unknown, allowed: string[]) => Array.isArray(found) && found.length > 0 && found.every((t) => allowed.includes(t))
+    const fits = p.use === 'assertion' ? types(p.about, TARGETS) && !has.from && !has.to
+      : p.use === 'label' && types(p.from, CARDS) && types(p.to, CARDS) && !has.about
+    if (!fits) say('must be an assertion "about" some types, or a label "from" some types "to" others')
+    const key = phraseKey(p.use, p.text)
+    if (known.has(key)) say('is already there')
+    known.add(key)
+  }
+  // The rest compares records with each other, which only makes sense once each of them is sound.
+  if (problems.length) return problems
+
+  const entries = settled(records), there = new Map(entries.map((e) => [idOf(e), e]))
+  // Whether a rule holds may depend on another rule, but in the end on something that isn't one. The same goes for assertions about assertions.
+  const done = new Set<string>()
+  for (const start of there.keys()) for (let path = [start]; path.length;) {
+    const id = path.at(-1)!, next = restsOn(there.get(id)!).find((to) => !done.has(to))
+    if (!next) { done.add(id); path.pop(); continue }
+    if (path.includes(next)) { problems.push(`${there.get(next)!.type} ${next}: rests on itself, through ${path.slice(path.indexOf(next) + 1).join(', ') || 'nothing else'}`); path.forEach((p) => done.add(p)); break }
     path.push(next)
   }
 
-  // The same judgement, link or card twice would split the evaluations and the links, and the same phrase twice could have two colours.
-  // Adding from the same source again, or by a second run of the same search, makes such copies first, so they are caught here.
-  // Copies in other words can't be caught by code: people withdraw them with "sameAs".
+  // The same record twice would split what is linked to it and how people rate it. Adding from the same source again makes such
+  // copies first, so they are caught here. Copies in other words can't be caught by code: people forward them with "sameAs".
   const taken = new Map<string, string>()
-  for (const e of latest.values()) {
-    if (isWithdrawn(e)) {
-      const same = (e as { sameAs?: string }).sameAs
-      if (same && same !== e.id && isWithdrawn(latest.get(same))) problems.push(`${e.type} ${e.id}: is the same as ${same}, which is withdrawn too, so name the one that stays`)
-      continue
+  for (const e of entries) {
+    const marks = e.type === 'source' ? [...marksOf(e), `ref ${plain(e.humanReadableRef)}`]
+      : e.type === 'link' ? [`${e.from} ${e.label} ${e.to}`]
+      : e.type === 'hyperedge' ? [`${e.kind} ${e.from.toSorted().join(' ')} ${e.to ?? ''}`]
+      : [`${e.type} ${e.type === 'assertion' ? e.about ?? '' : ''} ${plain(e.text)}`]
+    for (const mark of marks) {
+      const first = taken.get(mark)
+      if (first) problems.push(`${e.type} ${idOf(e)}: has the same ${mark.startsWith('ref ') ? 'humanReadableRef' : e.type === 'source' ? mark : 'content'} as ${first}. ${mark.startsWith('ref ') ? 'Readers couldn\'t tell them apart' : 'Keep one, and let the other only say "sameAs"'}`)
+      else taken.set(mark, idOf(e))
     }
-    const key = e.type === 'assertion' ? `${e.about ?? ''} ${plain(e.text)}`
-      : e.type === 'phrase' ? phraseKey(e.use, e.text)
-      : e.type === 'link' ? `${e.from} ${e.label} ${e.to}`
-      : e.type === 'hyperedge' ? `${e.kind} ${e.from.toSorted().join(' ')} ${e.to ?? ''}${e.kind === 'states' ? ` ${e.where ?? ''} ${e.quote ?? ''}` : ''}`
-      : e.type === 'question' ? `question ${plain(e.text)}`
-      : undefined
-    // Every identifier belongs to one source only. A source without any is found by its title.
-    if (e.type === 'source') for (const id of new Set(e.ids.length ? e.ids.map(identifier) : [plain(e.title)])) {
-      const first = taken.get(id)
-      if (first) problems.push(`source ${e.id}: ${id} is already there as ${first}, so withdraw one with "sameAs" naming the other`)
-      else taken.set(id, e.id)
-    }
-    if (!key) continue
-    const first = taken.get(key)
-    if (first) problems.push(`${e.type} ${e.id}: is already there as ${first}${e.type === 'phrase' ? '' : ', so withdraw one with "sameAs" naming the other'}`)
-    else taken.set(key, e.id)
   }
   return problems
 }

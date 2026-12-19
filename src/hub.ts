@@ -1,4 +1,4 @@
-// Places for the plates of hyperedges that connect more than two cards, or that judge another hyperedge.
+// Places for the plates of hyperedges that connect more than two cards, or that lead to another hyperedge.
 // One between just two cards needs none: it sits on the line between them, where layout.ts finds room for its label.
 import { boxAround, centerOf, type Box, type Point, type Size } from './geometry.ts'
 import type { Layout } from './layout.ts'
@@ -22,7 +22,7 @@ export const legsOf = ({ id, from, to, onto }: Joint) => [...from, ...to, ...(on
 
 const NONE = { width: 0, height: 0 }
 
-/** Adds the plates where they cover nothing, as close as possible to the middle of their members. Those that judge others come after those. */
+/** Adds the plates where they cover nothing, as close as possible to the middle of their members. Those that lead to others come after those. */
 export function withHubs(layout: Layout, hubs: Joint[], sizeOf: (id: string) => Size, grown = new Map<string, Box>()): Layout {
   for (const j of hubs.toSorted((a, b) => a.layer - b.layer)) {
     const { onto } = j

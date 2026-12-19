@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react'
 import { ReactFlowProvider } from '@xyflow/react'
 import type { Phrase, Question } from './model.ts'
 import type { EntryPoint } from './entry.ts'
-import type { Neighbourhood, Store } from './store.ts'
+import type { Found, Neighbourhood, Store } from './store.ts'
+import { inWords } from './Text.tsx'
 import { GraphView } from './GraphView.tsx'
 import { Phrases } from './tint.ts'
 
@@ -46,23 +47,24 @@ const BROAD = 12
 
 /** The broad questions, with those that lead into them underneath. */
 function Start({ store }: { store: Store }) {
-  const [found, setFound] = useState<EntryPoint[]>()
+  const [found, setFound] = useState<Found<EntryPoint>>()
   useEffect(() => {
     let current = true
     void store.entryPoints(BROAD).then((f) => { if (current) setFound(f) })
     return () => { current = false }
   }, [store])
   if (!found) return null
+  const name = (q: Question) => inWords(q.text, found.sources)
   return <div className="start">
     <h1>Where to start</h1>
     <p className="quiet">Broad questions: others lead into them. Search above for any other question.</p>
-    {!found.length && <p className="empty">No question leads into another yet.</p>}
+    {!found.found.length && <p className="empty">No question leads into another yet.</p>}
     <ul className="broad">
-      {found.map(({ question, beneath, under }) => <li key={question.id}>
-        <a className="card question middle" href={`#${question.id}`}>{question.text}</a>
+      {found.found.map(({ question, beneath, under }) => <li key={question.id}>
+        <a className="card question middle" href={`#${question.id}`}>{name(question)}</a>
         <p className="quiet">{beneath.length === 1 ? '1 question leads' : `${beneath.length} questions lead`} into this one{beneath.length > under.length ? ', these directly' : ''}</p>
         <ul className="under">
-          {under.map((q) => <li key={q.id}><a className="card question" href={`#${q.id}`}>{q.text}</a></li>)}
+          {under.map((q) => <li key={q.id}><a className="card question" href={`#${q.id}`}>{name(q)}</a></li>)}
         </ul>
       </li>)}
     </ul>
@@ -74,7 +76,7 @@ const SHOWN = 20
 function Search({ store }: { store: Store }) {
   const [text, setText] = useState('')
   const [open, setOpen] = useState(false)
-  const [found, setFound] = useState<Question[]>([])
+  const [{ found, sources }, setFound] = useState<Found<Question>>({ found: [], sources: new Map() })
   useEffect(() => {
     let current = true
     if (open) void store.searchQuestions(text, SHOWN).then((f) => { if (current) setFound(f) })
@@ -87,7 +89,7 @@ function Search({ store }: { store: Store }) {
     <input type="search" aria-label="Search questions" placeholder="Search questions" value={text}
       onFocus={() => setOpen(true)} onChange={(e) => { setText(e.target.value); setOpen(true) }} />
     {open && <ul>
-      {found.map((q) => <li key={q.id}><button type="button" onClick={() => go(q)}>{q.text}</button></li>)}
+      {found.map((q) => <li key={q.id}><button type="button" onClick={() => go(q)}>{inWords(q.text, sources)}</button></li>)}
       {!found.length && <li className="quiet">No question contains all of these words</li>}
       {found.length === SHOWN && <li className="quiet">There may be more. Add a word to narrow it down.</li>}
     </ul>}

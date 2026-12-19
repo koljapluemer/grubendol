@@ -1,17 +1,17 @@
-// Works out how likely each assertion is, as a range, from the hyperedges between them and the weights people gave those.
+// Works out how likely each assertion is, as a range, from the hyperedges between them and how people rated those.
 // docs/roadmap/sources-assertions-and-hyperedges.md says what it can't do.
 import { addTo } from './collect.ts'
-import { membersOf, type Assertion, type Hyperedge, type Source } from './model.ts'
+import { citedIn, membersOf, type Assertion, type Hyperedge } from './model.ts'
 
-/** The middle 80% of what comes out if nobody knows the weights and the starting odds exactly. The less is known, the wider. */
+/** The middle 80% of what comes out if nobody knows the ratings and the starting odds exactly. The less is known, the wider. */
 export type Range = { low: number; high: number }
-/** `weights` holds what each person thinks of a hyperedge, its author included. */
-export type Weighable = { assertions: Assertion[]; sources: Source[]; hyperedges: Hyperedge[]; weights: (h: Hyperedge) => number[] }
+/** `ratings` gives what each person thinks of a hyperedge. */
+export type Weighable = { assertions: Assertion[]; hyperedges: Hyperedge[]; ratings: (h: Hyperedge) => number[] }
 
 const DRAWS = 200
 /** No rule is certain, so a single wrong one can't settle anything by itself. */
 const MOST = 0.99
-/** Graphs whose rules are so tangled that more than this many claims have to be looked at together take too long. */
+/** Graphs whose rules are so tangled that more than this many records have to be looked at together take too long. */
 export const WIDEST = 16
 
 type Factor = { vars: number[]; table: (draw: number[]) => Float64Array }
@@ -96,25 +96,25 @@ function random(id: string, draw: number, use: number) {
   return ((h ^ (h >>> 16)) >>> 0) / 2 ** 32
 }
 
-/** One person's weight, picked by chance, and somewhat off: the fewer people have judged it, the more. So people who disagree make the result vary. */
-export function weightIn(h: Hyperedge, given: number[], draw: number) {
+/** One person's rating, picked by chance, and somewhat off: the fewer people gave one, the more. So people who disagree make the result vary, and without any rating it can be anything. */
+function weightIn(h: Hyperedge, given: number[], draw: number) {
+  if (!given.length) return Math.min(MOST, random(h.id, draw, 1))
   const one = given[Math.floor(random(h.id, draw, 0) * given.length)]
   return Math.min(MOST, Math.max(0, one + (random(h.id, draw, 1) - 0.5) * 0.6 / Math.sqrt(given.length)))
 }
 
 /** What the hyperedges say in numbers, for one draw after another. The second function gives how likely each record is to be true. */
-export function graphOf({ assertions, sources, hyperedges, weights }: Weighable) {
+export function graphOf({ assertions, hyperedges, ratings }: Weighable) {
   const rules = hyperedges.filter((h) => h.kind !== 'answers')
-  const judged = new Set(rules.map((h) => h.to))
-  const ids = [...new Set([...assertions, ...sources, ...rules.filter((h) => judged.has(h.id))].map((e) => e.id))].sort()
+  const ledTo = new Set(rules.map((h) => h.to))
+  const ids = [...new Set([...assertions, ...rules.filter((h) => ledTo.has(h.id))].map((e) => e.id))].sort()
   const index = new Map(ids.map((id, i) => [id, i]))
-  const claims = new Set(assertions.map((a) => a.id))
-  const sound = new Set(sources.map((s) => s.id))
+  const cited = new Set(assertions.filter((a) => citedIn(a).length).map((a) => a.id))
   const rule = new Map(rules.map((h) => [h.id, h]))
-  /** Nobody knows how likely a claim was to begin with, so that is anything from unlikely to likely. Most sources are sound. */
+  /** Nobody knows how likely an assertion was to begin with, so that is anything from unlikely to likely. What names a source can be looked up there, and mostly holds. */
   const before = (id: string, draw: number) => {
     const h = rule.get(id)
-    return h ? weightIn(h, weights(h), draw) : sound.has(id) ? 0.6 + 0.35 * random(id, draw, 0) : 0.15 + 0.7 * random(id, draw, 0)
+    return h ? weightIn(h, ratings(h), draw) : cited.has(id) ? 0.6 + 0.35 * random(id, draw, 0) : 0.15 + 0.7 * random(id, draw, 0)
   }
   const factors: Factor[] = ids.map((id, i): Factor => ({ vars: [i], table: ([draw]) => { const p = before(id, draw); return Float64Array.of(1 - p, p) } }))
   for (const h of rules) {
@@ -125,22 +125,22 @@ export function graphOf({ assertions, sources, hyperedges, weights }: Weighable)
     factors.push({
       vars,
       table: ([draw]) => {
-        const weight = weightIn(h, weights(h), draw)
-        const balanced = h.kind !== 'states' && claims.has(h.to!)
+        const weight = weightIn(h, ratings(h), draw)
+        const balanced = !rule.has(h.to!)
         const start = balanced || pairs ? 0.5 : before(h.to!, draw)
         return Float64Array.from({ length: 2 ** vars.length }, (_, i) => {
-          // If other rules say whether this one holds, its weight is in how likely that is, and here it holds or it doesn't.
+          // If other rules say whether this one holds, its rating is in how likely that is, and here it holds or it doesn't.
           const w = own === undefined ? weight : (i >> (vars.length - 1)) & 1 ? MOST : 0
           const members = i & from
           if (pairs) return (h.kind === 'at-least-one' ? members === 0 : (members & (members - 1)) !== 0) ? 1 - w : 1
-          // If all of `from` are true, the rule settles `to` with the chance of its weight, and otherwise leaves it open.
+          // If all of `from` are true, the rule settles `to` with the chance of its rating, and otherwise leaves it open.
           const to = (i >> h.from.length) & 1, way = h.kind === 'contradicts' ? -1 : 1
           const [yes, no] = [1 + way * w, 1 - way * w]
-          // Over both cases this adds up to 1, so a source doesn't look worse for saying much, nor a claim for having many consequences.
+          // Over both cases this adds up to 1, so an assertion doesn't look worse for having many consequences.
           if (members === from) return (to ? yes : no) / (start * yes + (1 - start) * no)
-          // A source that isn't sound says nothing about what it states, and a doubt that is unfounded takes nothing back.
+          // A doubt about a rule that is unfounded takes nothing back.
           if (!balanced) return 1
-          // But what would speak for a claim if it were true has to speak against it if it is false. Or else every claim would
+          // But what would speak for an assertion if it were true has to speak against it if it is false. Or else every assertion would
           // push its conclusion just by being there, with nothing to back it. At even odds, both cases cancel out exactly.
           return 1 - (to ? way : -way) * w / from
         })
@@ -165,7 +165,7 @@ function islands(count: number, factors: Factor[]) {
   return found
 }
 
-/** The ranges by id, for assertions, sources and the hyperedges that others judge. Those too tangled to work out are left out. */
+/** The ranges by id, for assertions and the hyperedges that others lead to. Those too tangled to work out are left out. */
 export function weigh(given: Weighable): Map<string, Range> {
   const { ids, factors } = graphOf(given)
   const ranges = new Map<string, Range>()

@@ -52,10 +52,10 @@ export function unfold(view: View, from: string, found: Surroundings): View {
   return {
     ...view,
     known: {
-      nodes: joined(known.nodes, found.nodes), joints: joined(known.joints, found.joints), stated: merged(known.stated, found.stated),
-      evidence: known.evidence.union(found.evidence), judgements: merged(known.judgements, found.judgements), verdicts: merged(known.verdicts, found.verdicts),
-      weights: merged(known.weights, found.weights), ranges: merged(known.ranges, found.ranges),
-      contributions: merged(known.contributions, found.contributions),
+      nodes: joined(known.nodes, found.nodes), joints: joined(known.joints, found.joints), sources: merged(known.sources, found.sources),
+      evidence: known.evidence.union(found.evidence), about: merged(known.about, found.about),
+      ratings: merged(known.ratings, found.ratings), ranges: merged(known.ranges, found.ranges),
+      history: merged(known.history, found.history),
     },
     // Whichever card showed another first keeps it, should two be unfolded at once.
     visitors: new Map([...visitors, ...found.nodes.filter((n) => !cards.has(n.id)).map((n): [string, string] => [n.id, from])]),

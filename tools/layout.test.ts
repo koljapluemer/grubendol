@@ -40,13 +40,13 @@ test('every card and link is placed, and always in the same way', () => {
   assert.deepEqual([again.boxes, again.routes], [boxes, routes])
 })
 
-/** A question with cards that are each linked to the parent given for them. One in seven is as large as a card with a visual. */
+/** A question with cards that are each linked to the parent given for them. One in seven is much larger than the rest. */
 const shaped = (count: number, parentOf: (i: number) => number) => {
   const nodes = Array.from({ length: count }, (_, i) => ({ id: `n${i}`, type: i ? 'assertion' : 'question' }))
   return { question: nodes[0], nodes, evidence: new Set(), joints: nodes.slice(1).map((n, i) => joint(`r${i}`, [n.id], [`n${parentOf(i + 1)}`])), beyond: [] } as unknown as Neighbourhood
 }
 const shapes = {
-  'a star': shaped(80, () => 0), 'a chain': shaped(12, (i) => i - 1), 'one claim with much evidence': shaped(55, (i) => (i < 5 ? 0 : 1)),
+  'a star': shaped(80, () => 0), 'a chain': shaped(12, (i) => i - 1), 'one assertion with much evidence': shaped(55, (i) => (i < 5 ? 0 : 1)),
   'three rings': shaped(120, (i) => (i < 8 ? 0 : i < 40 ? 1 + (i % 7) : 8 + (i % 32))), 'a question alone': shaped(1, () => 0),
 }
 const sizeOf = (id: string) => (Number(id.slice(1)) % 7 === 5 ? { width: 380, height: 450 } : { width: 260, height: 90 })
@@ -58,7 +58,7 @@ for (const [name, hood] of Object.entries(shapes)) {
   })
 }
 
-test('plates get a place of their own that covers no card, with a leg to each member and to the plate they judge', () => {
+test('plates get a place of their own that covers no card, with a leg to each member and to the plate they lead to', () => {
   const hood = shaped(20, (i) => (i < 5 ? 0 : 1 + (i % 4)))
   hood.joints.push(joint('three', ['n1', 'n2', 'n3'], []), joint('both', ['n5', 'n6'], ['n1']),
     joint('above', ['n7'], [], { onto: 'both', cards: ['n7', 'n5', 'n6', 'n1'], layer: 2 }), joint('on a line', ['n8'], [], { onto: 'r3', cards: ['n8', 'n4', 'n0'], layer: 2 }))

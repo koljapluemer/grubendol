@@ -8,7 +8,7 @@
   --edge: light-dark(#d5d6d8, #3c3f44);
   --line: light-dark(#a9acb0, #5d6168);
   --accent: light-dark(#5a4fb0, #aba2f5);
-  --claim: light-dark(#e9e6fa, #322e52);
+  --assertion: light-dark(#e9e6fa, #322e52);
   font: 14px/1.4 system-ui, sans-serif;
   color: var(--ink);
   background: var(--page);
@@ -85,7 +85,7 @@ main { position: relative; flex: 1; min-height: 0; }
 .plate { z-index: 11; font-weight: 600; box-shadow: 0 1px 0 currentColor, 0 2px 0 currentColor, 0 3px 0 currentColor, 0 4px 0 currentColor; }
 .plate.open { font-weight: 400; }
 
-/* How likely a claim is, from 0 on the left to 1 on the right. */
+/* How likely an assertion is, from 0 on the left to 1 on the right. */
 .likely { margin-top: 8px; }
 .likely .scale { position: relative; display: block; height: 6px; background: var(--edge); border-radius: 3px; }
 .likely .scale i { position: absolute; top: 0; height: 100%; background: var(--accent); border-radius: 3px; }
@@ -94,12 +94,11 @@ main { position: relative; flex: 1; min-height: 0; }
 .react-flow__node.measuring, .badge.measuring { opacity: 0; pointer-events: none; }
 .badge.open { z-index: 1001; width: 250px; padding: 6px 12px; white-space: normal; border-radius: 10px; opacity: 1; box-shadow: 0 6px 20px #0003; }
 .badge > button { display: block; }
-a svg { vertical-align: -1px; }
 
-/* What a record is shows in its shape as well as its colour: claims are filled and rounded, evidence is a
+/* What a record is shows in its shape as well as its colour: assertions are filled and rounded, evidence is a
    square-cornered slip with a bar like a quote's, and questions are pills. Only the one in the middle is solid. */
 .card { position: relative; width: 260px; padding: 9px 12px; background: var(--card); border: 1px solid var(--edge); }
-.card.claim { padding: 11px 14px; background: var(--claim); border: 2px solid var(--accent); border-radius: 12px; font-size: 15px; font-weight: 600; }
+.card.assertion { padding: 11px 14px; background: var(--assertion); border: 2px solid var(--accent); border-radius: 12px; font-size: 15px; font-weight: 600; }
 .card.evidence { border-left: 4px solid var(--line); font-size: 13px; }
 .card.question { width: 220px; padding: 7px 16px; background: var(--page); color: var(--quiet); border: 1px solid var(--line); border-radius: 20px; font-size: 13px; }
 .card.question:hover { color: var(--ink); border-color: var(--ink); }
@@ -113,25 +112,12 @@ a svg { vertical-align: -1px; }
 .card.middle .toggle { color: inherit; }
 .card.middle .toggle:hover { color: var(--ink); }
 .card .text { margin: 0; }
+/* A source that a text names. */
+.cited { color: var(--quiet); font-weight: 400; text-decoration-color: var(--line); text-underline-offset: 2px; }
+.cited:hover { color: var(--accent); }
 /* One dot for each assertion, in its colour. */
 .card .dots { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .card .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
-
-/* A picture with the evidence as its caption. It is dark on any page, because the palest colours would vanish on white. */
-.card:has(.visual) { width: 380px; }
-.card:has(.visual) > .text { font-size: 13px; }
-.visual { position: relative; aspect-ratio: 1; margin: -9px -12px 10px; background: #17181a; overflow: hidden; }
-.visual > svg { display: block; width: 100%; height: 100%; fill: none; }
-.visual text { font-size: 3.6px; font-weight: 600; fill: #e9e9e6; }
-.visual .aside, .visual .aside text { font-weight: 400; fill: #a0a4aa; }
-.visual .large { font-size: 9px; font-variant-numeric: tabular-nums; }
-.visual .scale { font-size: 3.2px; paint-order: stroke; stroke: #17181a; stroke-width: 1.2px; }
-.visual .ring { stroke: #5d6168; stroke-width: .3; }
-.visual .pointed { fill: none; stroke: #fff; stroke-width: .4; pointer-events: none; }
-.controls { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 4px; transform: scale(var(--control-scale, 1)); transform-origin: 100% 100%; }
-.controls button { display: grid; place-items: center; width: 28px; height: 28px; color: #e9e9e6; background: #2e3136e6; border-radius: 50%; }
-.controls button:hover { color: #17181a; background: #e9e9e6; }
-.controls button:focus-visible { outline-color: #e9e9e6; }
 
 /* Cards that were unfolded aren't part of what the question is about. */
 .visitor .card { border-style: dashed; }
@@ -143,10 +129,8 @@ a svg { vertical-align: -1px; }
 .details ul { display: grid; gap: 6px; margin: 8px 0; }
 .details li { padding-left: 8px; border-left: 4px solid var(--line); border-radius: 2px; }
 .details .quiet { display: block; font-size: 12px; }
-.details section { margin-top: 8px; }
 .details .quiet + .quiet { margin-top: 6px; }
 .card.middle .details, .card.middle .details .quiet { color: inherit; }
-blockquote { margin: 0; padding-left: 8px; border-left: 2px solid var(--line); font-style: italic; }
 
 /* How many more cards one is linked to, on a short line beside it. unfold.ts keeps room for it at twice this size. */
 .stub { position: absolute; transform: scale(var(--control-scale, 1)); display: flex; justify-content: center; width: 44px; height: 22px; font-size: 12px; font-weight: 600; line-height: 20px; color: var(--quiet); cursor: auto; }

@@ -4,6 +4,8 @@ Status: built as a test on the branch `sources-and-hyperedges`, with all example
 
 The idea is to make the data model simpler and sturdier at once, so that it holds up against any topic and against many people's agents. It follows on from `weighing-evidence.md`, and would reverse two things the README leaves out on purpose: sources as records, and calculated ratings.
 
+**Changed on 2026-12-19:** this is how the model was first built. Since then, sources are named in texts as `[[key]]` instead of through `states` hyperedges, quotes and visuals are gone, `evaluation` and the `weight` of a hyperedge became ratings, each answer has its own `answers`, contributions and versions were left to git, and every record is a file of its own. The README describes the current model. The calculation no longer has sources that are sound or not: an assertion that names one starts out as likely instead. On the example records, this moved the middle of a range by 0.02 on average and by 0.10 at most, and the top answer changed for 1 of 27 questions, where two answers were nearly even.
+
 ## In short
 
 - **The core is right**, and the findings in `weighing-evidence.md` already argue for most of it.

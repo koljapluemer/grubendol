@@ -1,4 +1,4 @@
 node_modules
 dist
-# Full texts of sources, only for checking quotes
+# Full texts of sources, which must not be published
 texts

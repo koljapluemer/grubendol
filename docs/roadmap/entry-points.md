@@ -8,7 +8,7 @@ Someone who opens the graph without a question in mind needs a few doors into it
 
 A question is broad if other questions lead into it and it leads into no broader one. Questions that lead into each other in a circle are equally broad, and the oldest of them stands for the circle. The more questions lead into it, directly or through others, the higher it is listed. The start page shows each with the questions that lead into it directly.
 
-Only the direction of links between two questions counts. Their wording doesn't, so "is part of", "bears on" or any other label work the same. Links that most of the people who evaluated them reject don't count.
+Only the direction of links between two questions counts. Their wording doesn't, so "is part of", "bears on" or any other label work the same. Links that people rate below 0.5 on average don't count.
 
 `npm run check` says how many questions are under none of the broad ones. Those can only be found by search.
 
@@ -26,7 +26,7 @@ What it depends on:
 
 - **Links between questions.** Only 26 of 420 links in the example records connect two questions. The two LK-99 questions and "What would a superconductor that works at room temperature change?" are about the same thing, but they share a belief rather than a link, so none of them is broad. The kidney question stands alone, so it doesn't show at all. Whoever writes records should link a narrower question to the broader one it helps answer.
 - **What authors bothered to write.** A broad question is one that someone broke into parts. That says how much work went into it, not how much it matters.
-- **Evaluations.** Until people evaluate links, one stray link can move an entry point.
+- **Ratings.** Until people rate links, one stray link can move an entry point.
 
 ## Ideas for later
 
@@ -38,7 +38,7 @@ Each kind of entry point is a different reason to start somewhere, so the start 
 - **Settled questions.** A lot of evidence, almost all on one side, such as the LK-99 questions. A claim that was hyped and then disproved is one of the best ways in. How disputed a question is decides which of these two kinds it belongs to. It is not a score in either direction.
 - **Questions that connect topics.** Without them, the map of questions would fall apart into separate groups.
 - **Never an entry point.** A question that only feeds into other records and has no answers of its own, such as whether two papers tested the same people.
-- **"A good place to start" as an assertion.** Once more than one person writes, anyone could mark a question with it, and others could evaluate that. It works like Luhmann choosing entry points by hand, but spread over many people.
+- **"A good place to start" as an assertion.** Once more than one person writes, anyone could mark a question with it, and others could rate that. It works like Luhmann choosing entry points by hand, but spread over many people.
 - **Search over all cards**, where a belief or piece of evidence leads to its question. That is the door for people who know what they look for.
 - **A map of the questions**, laid out like the graph one level up, with broad questions drawn larger. Beyond a few hundred questions it needs grouping by how they are linked, which has the same problem as filters in `filters-and-layout.md`.
 

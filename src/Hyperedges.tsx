@@ -4,6 +4,7 @@
 import type { CSSProperties } from 'react'
 import { ViewportPortal } from '@xyflow/react'
 import type { Hyperedge, Kind } from './model.ts'
+import { average } from './rated.ts'
 import type { Point, Size } from './geometry.ts'
 import type { Joint } from './store.ts'
 import { Details, Dots, useGraph } from './Card.tsx'
@@ -13,7 +14,7 @@ import { css } from './tint.ts'
 export type Leg = { card: Point; control: Point; plate: Point; arrow: boolean; foot: number }
 export type Plate = { joint: Joint; at?: Point; size: Size; legs: Leg[]; look: string; open: boolean }
 
-type Floating = Exclude<Kind, 'states' | 'answers'>
+type Floating = Exclude<Kind, 'answers'>
 export const WORDS: Record<Floating, string> = { implies: 'implies', contradicts: 'contradicts', 'at-most-one': 'at most one', 'at-least-one': 'at least one' }
 const TINTS: Record<Floating, string> = {
   implies: css({ hue: 195, strength: 0.8 }), contradicts: css({ hue: 30, strength: 0.8 }),
@@ -39,8 +40,8 @@ const path = ({ card, control, plate, arrow }: Leg) => {
 
 export function Hyperedges({ plates }: { plates: Plate[] }) {
   const { known, hover } = useGraph()
-  /** The likelier the rule is to hold, the thicker its legs. */
-  const width = (id: string) => { const all = known.weights.get(id) ?? [0]; return 1 + 2.5 * (all.reduce((a, b) => a + b) / all.length) }
+  /** The likelier people think the rule is to hold, the thicker its legs. */
+  const width = (id: string) => 1 + 2.5 * average(known.ratings.get(id) ?? [0])
   const placed = plates.filter((p) => p.at)
   return <ViewportPortal>
     <svg className="shadows" aria-hidden>
@@ -69,7 +70,7 @@ function PlateOf({ joint: { id, record, layer }, at, look, open }: Plate) {
   const shift = (axis: string, by: number) => `calc(${by}px + (var(--${axis}) + var(--lift) * ${by}) * ${layer}px)`
   return <div className={`badge plate nopan ${look} ${open ? 'open' : ''} ${at ? '' : 'measuring'}`} data-link={id} onMouseEnter={() => hover(id)} onMouseLeave={() => hover()}
     style={{ color: TINTS[kind], zIndex: open ? undefined : 10 + layer, transform: at && `translate(-50%, -50%) translate(${shift('px', at.x)}, ${shift('py', at.y)})` }}>
-    <button aria-expanded={open} title={open ? 'Hide details' : 'Show details'} onClick={() => toggle(id)}>{WORDS[kind]}{!open && <Dots of={[record.id]} />}</button>
+    <button aria-expanded={open} title={open ? 'Hide details' : 'Show details'} onClick={() => toggle(id)}>{WORDS[kind]}{!open && <Dots of={record.id} />}</button>
     {open && <Details record={record} />}
   </div>
 }
