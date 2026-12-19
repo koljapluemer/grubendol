@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "yang-2012-ancient-structure",
+  "humanReadableRef": "Yang et al. (2012)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Ancient structure in Africa unlikely to explain Neanderthal and non-African genetic similarity",
+    "doi": "10.1093/molbev/mss117"
+  },
+  "rels": {}
+}

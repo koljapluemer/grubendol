@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "eriksson-manica-2012-structure",
+  "humanReadableRef": "Eriksson & Manica (2012)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Effect of ancient population structure on the degree of polymorphism shared between modern human populations and ancient hominins",
+    "doi": "10.1073/pnas.1200567109"
+  },
+  "rels": {}
+}

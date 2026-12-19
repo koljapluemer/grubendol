@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "vernot-akey-2014-neandertal-lineages",
+  "humanReadableRef": "Vernot & Akey (2014)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Resurrecting surviving Neandertal lineages from modern human genomes",
+    "doi": "10.1126/science.1245938"
+  },
+  "rels": {}
+}

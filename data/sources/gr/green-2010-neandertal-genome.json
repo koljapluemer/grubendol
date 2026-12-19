@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "green-2010-neandertal-genome",
+  "humanReadableRef": "Green et al. (2010)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A draft sequence of the Neandertal genome",
+    "doi": "10.1126/science.1188021"
+  },
+  "rels": {}
+}

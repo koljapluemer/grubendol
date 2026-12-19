@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "lohse-frantz-2014-admixture",
+  "humanReadableRef": "Lohse & Frantz (2014)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Neandertal admixture in Eurasia confirmed by maximum-likelihood analysis of three genomes",
+    "doi": "10.1534/genetics.114.162396"
+  },
+  "rels": {}
+}

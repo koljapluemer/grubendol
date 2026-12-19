@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "krings-1997-neandertal-mtdna",
+  "humanReadableRef": "Krings et al. (1997)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Neandertal DNA sequences and the origin of modern humans",
+    "doi": "10.1016/s0092-8674(00)80310-4"
+  },
+  "rels": {}
+}

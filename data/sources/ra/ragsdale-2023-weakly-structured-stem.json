@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "ragsdale-2023-weakly-structured-stem",
+  "humanReadableRef": "Ragsdale et al. (2023)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A weakly structured stem for human origins in Africa",
+    "doi": "10.1038/s41586-023-06055-y"
+  },
+  "rels": {}
+}

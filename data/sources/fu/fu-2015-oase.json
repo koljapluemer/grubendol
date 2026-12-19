@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "fu-2015-oase",
+  "humanReadableRef": "Fu et al. (2015)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "An early modern human from Romania with a recent Neanderthal ancestor",
+    "doi": "10.1038/nature14558"
+  },
+  "rels": {}
+}

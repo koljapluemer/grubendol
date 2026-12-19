@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "reich-2010-denisova",
+  "humanReadableRef": "Reich et al. (2010)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Genetic history of an archaic hominin group from Denisova Cave in Siberia",
+    "doi": "10.1038/nature09710"
+  },
+  "rels": {}
+}
