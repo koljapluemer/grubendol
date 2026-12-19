@@ -37,11 +37,9 @@ export function parentsIn({ question, nodes, joints, evidence }: Neighbourhood) 
 
 /** Each card's parent. The order decides how siblings are arranged around theirs. */
 type Tree = Map<string, string | undefined>
-/** Gives every card in the tree, and the one in the middle, a place. */
-export type Place = (middle: string, tree: Tree, sizes: Map<string, Size>) => Map<string, Box> | Promise<Map<string, Box>>
 
 /** How far out the first ring is at least, with room for a link and its label. */
-export const firstRadius = (middle: Size) => (middle.width + middle.height) / 2 + 190
+const firstRadius = (middle: Size) => (middle.width + middle.height) / 2 + 190
 
 /** The ring each card is on, and the angle it is at: each gets a slice as wide as the cards at its outer end need. */
 function slices(middle: string, tree: Tree, sizes: Map<string, Size>) {
@@ -78,7 +76,7 @@ const SPACE = 40
 const BETWEEN = 130
 
 /** Makes each ring just wide enough that its cards cover neither each other nor those further in. */
-export const placeOnRings: Place = (middle, tree, sizes) => {
+function placeOnRings(middle: string, tree: Tree, sizes: Map<string, Size>) {
   const rings: { id: string; angle: number }[][] = []
   for (const [id, { ring, angle }] of slices(middle, tree, sizes)) (rings[ring] ??= []).push({ id, angle })
   const boxes = new Map([[middle, onRing(0, 0, sizes.get(middle)!)]])
@@ -122,7 +120,7 @@ const startsFor = (links: number) => Math.min(5, Math.floor(1e5 / links ** 2))
  * Where every card and link goes. The links outside the tree have no say in where cards go, so this tries many trees with
  * other orders and parents, places the most promising ones, and keeps the one that is easiest to read.
  */
-export async function radial(hood: Neighbourhood, sizeOf: (id: string) => Size, labelSizeOf: (id: string) => Size, place: Place): Promise<Layout> {
+export function radial(hood: Neighbourhood, sizeOf: (id: string) => Size, labelSizeOf: (id: string) => Size): Layout {
   const sizes = new Map(hood.nodes.map((n) => [n.id, sizeOf(n.id)]))
   const lines = hood.joints.filter(isLine).map((j) => lineOf(j, labelSizeOf(j.id)))
   const hubs = hood.joints.filter((j) => !isLine(j))
@@ -130,7 +128,7 @@ export async function radial(hood: Neighbourhood, sizeOf: (id: string) => Size, 
   const pulls = [...lines, ...hubs.flatMap(pairsOf)]
   const middle = hood.question.id
   const first = parentsIn(hood)
-  const boxes = await place(middle, first, sizes)
+  const boxes = placeOnRings(middle, first, sizes)
   let best = { boxes, ...route(boxes, lines) }
   const done = (): Layout => {
     const { boxes, routes } = best, center = centerOf(boxes.get(middle)!)
@@ -164,7 +162,7 @@ export async function radial(hood: Neighbourhood, sizeOf: (id: string) => Size, 
       const found = tangle(sketch(middle, next, sizes, radii), pulls)
       if (found <= cost) [tree, cost] = [next, found]
     }
-    const boxes = await place(middle, tree, sizes)
+    const boxes = placeOnRings(middle, tree, sizes)
     const found = { boxes, ...route(boxes, lines) }
     if (found.cost < best.cost) best = found
   }

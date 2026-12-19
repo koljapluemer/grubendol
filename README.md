@@ -114,7 +114,6 @@ The bar in a claim goes from 0 on the left to 1 on the right. It is wide if litt
 | `src/store.ts` | What the app may ask for, answered from memory for now |
 | `src/entry.ts` | Finds the broad questions to start from |
 | `src/layout.ts` | Places the cards on rings, in the order that tangles the links least |
-| `src/elk.ts` | Places them with ELK instead, if asked to |
 | `src/route.ts` | Bends the links around cards and finds room for their labels |
 | `src/hub.ts` | Finds places for the plates of hyperedges with more than two members |
 | `src/unfold.ts` | Finds room for unfolded cards without moving the others |
@@ -136,8 +135,6 @@ The bar in a claim goes from 0 on the left to 1 on the right. It is wide if litt
 The app only talks to the `Store` interface, and only ever asks about one record's surroundings. A server with a database can replace `MemoryStore` without changes to the view.
 
 Rings are placed as a tree, but evidence often speaks to several claims. Each card therefore gets one parent that decides its place, while all of its links are drawn. To keep the links outside that tree from getting tangled, `src/layout.ts` tries many orders and parents, places the best few, and keeps the one that is easiest to read. Then `src/route.ts` gives each link a curve that avoids cards first and other links second. Some crossings can't be avoided. The same records always give the same picture.
-
-`VITE_LAYOUT=elk npm run dev`, or `build`, places the cards with [ELK](https://eclipse.dev/elk/)'s radial algorithm instead. It isn't needed for any graph so far, but is kept to compare with, should our own placement handle a new shape of graph badly. Its 1.5 MB are only loaded if it is used.
 
 ## Visuals
 

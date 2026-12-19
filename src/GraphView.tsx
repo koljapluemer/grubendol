@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Controls, MarkerType, ReactFlow, useNodesInitialized, useOnViewportChange, useReactFlow, type OnNodesChange, type Viewport } from '@xyflow/react'
 import type { Joint, Neighbourhood, Store } from './store.ts'
 import { Card, GraphContext, Link, type CardNode, type LinkEdge } from './Card.tsx'
-import { placeOnRings, radial } from './layout.ts'
+import { radial } from './layout.ts'
 import { boxAround, centerOf, type Box, type Size } from './geometry.ts'
 import { halves, shorten } from './route.ts'
 import { isLine, legsOf, lineOf, withHubs } from './hub.ts'
@@ -89,9 +89,6 @@ function useParallax(pane: React.RefObject<HTMLDivElement | null>) {
   }, [pane])
 }
 
-/** `VITE_LAYOUT=elk` places cards with ELK instead, to compare on graphs that our own placement handles badly. */
-const placement = async () => import.meta.env.VITE_LAYOUT === 'elk' ? (await import('./elk.ts')).placeWithElk : placeOnRings
-
 const nodeTypes = { card: Card }
 const edgeTypes = { link: Link }
 /** A card can be linked to hundreds of others, so they show a few at a time. */
@@ -131,12 +128,7 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
   const measured = drawn && hood.nodes.every((n) => sizes.has(n.id))
   useEffect(() => {
     if (!measured) return
-    let current = true
-    placement().then((place) => radial(hood, sizeOf, labelSize, place)).then((l) => {
-      if (!current) return
-      setView((v) => (v.layout ? v : { ...v, layout: l }))
-    }, (e) => console.error('Layout failed', e))
-    return () => { current = false }
+    setView((v) => (v.layout ? v : { ...v, layout: radial(hood, sizeOf, labelSize) }))
     // Only the first measurement counts: what is unfolded later is placed around what is there.
   }, [measured || !!layout, hood])
   // The graph stays hidden until the view fits it, so that it doesn't first show for a moment at the wrong place and size.

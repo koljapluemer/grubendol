@@ -1,7 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { placeWithElk } from '../src/elk.ts'
-import { placeOnRings, radial } from '../src/layout.ts'
+import { radial } from '../src/layout.ts'
 import { overlap, type Box } from '../src/geometry.ts'
 import { route, tangle } from '../src/route.ts'
 import type { Joint, Neighbourhood } from '../src/store.ts'
@@ -29,15 +28,15 @@ test('labels of links between the same cards do not cover each other', () => {
   assert.equal(Math.abs(l.x - m.x) >= label.width || Math.abs(l.y - m.y) >= label.height, true)
 })
 
-for (const place of [placeWithElk, placeOnRings]) test(`every card and link is placed, and always in the same way: ${place.name}`, async () => {
+test('every card and link is placed, and always in the same way', () => {
   const nodes = [{ id: 'q', type: 'question' }, ...['a', 'b', 'c', 'd'].map((id) => ({ id, type: 'assertion' })), ...['e', 'f', 'g', 'h'].map((id) => ({ id, type: 'assertion' }))]
   const pairs = ['aq', 'bq', 'cq', 'dq', 'ea', 'ec', 'fb', 'fd', 'ga', 'gc', 'hb', 'hd', 'hq']
   const hood = { question: nodes[0], nodes, evidence: new Set('efgh'), joints: pairs.map((p) => joint(p, [p[0]], [p[1]])), beyond: [] } as unknown as Neighbourhood
-  const run = () => radial(hood, () => ({ width: 200, height: 80 }), () => label, place)
-  const { boxes, routes } = await run()
+  const run = () => radial(hood, () => ({ width: 200, height: 80 }), () => label)
+  const { boxes, routes } = run()
   assert.deepEqual([...boxes.keys()].sort(), nodes.map((n) => n.id).sort())
   assert.deepEqual([...routes.keys()].sort(), pairs.toSorted())
-  const again = await run()
+  const again = run()
   assert.deepEqual([again.boxes, again.routes], [boxes, routes])
 })
 
@@ -52,19 +51,18 @@ const shapes = {
 }
 const sizeOf = (id: string) => (Number(id.slice(1)) % 7 === 5 ? { width: 380, height: 450 } : { width: 260, height: 90 })
 for (const [name, hood] of Object.entries(shapes)) {
-  test(`no card covers another: ${name}`, async () => {
-    const boxes = [...(await radial(hood, sizeOf, () => label, placeOnRings)).boxes.values()]
+  test(`no card covers another: ${name}`, () => {
+    const boxes = [...radial(hood, sizeOf, () => label).boxes.values()]
     assert.equal(boxes.length, hood.nodes.length)
     boxes.forEach((b, i) => boxes.slice(i + 1).forEach((c) => assert.equal(overlap(b, c, 0), false)))
   })
-  test(`ELK places every card: ${name}`, async () => assert.equal((await radial(hood, sizeOf, () => label, placeWithElk)).boxes.size, hood.nodes.length))
 }
 
-test('plates get a place of their own that covers no card, with a leg to each member and to the plate they judge', async () => {
+test('plates get a place of their own that covers no card, with a leg to each member and to the plate they judge', () => {
   const hood = shaped(20, (i) => (i < 5 ? 0 : 1 + (i % 4)))
   hood.joints.push(joint('three', ['n1', 'n2', 'n3'], []), joint('both', ['n5', 'n6'], ['n1']),
     joint('above', ['n7'], [], { onto: 'both', cards: ['n7', 'n5', 'n6', 'n1'], layer: 2 }), joint('on a line', ['n8'], [], { onto: 'r3', cards: ['n8', 'n4', 'n0'], layer: 2 }))
-  const { boxes, routes } = await radial(hood, sizeOf, () => label, placeOnRings)
+  const { boxes, routes } = radial(hood, sizeOf, () => label)
   for (const plate of ['three', 'both', 'above', 'on a line']) for (const n of hood.nodes) assert.equal(overlap(boxes.get(plate)!, boxes.get(n.id)!, 0), false)
   for (const leg of ['three to n1', 'three to n2', 'three to n3', 'both to n5', 'both to n1', 'above to n7', 'above to both', 'on a line to r3']) assert.ok(routes.has(leg), leg)
 })
