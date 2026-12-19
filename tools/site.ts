@@ -1,6 +1,7 @@
 // What search engines, link previews and people without scripts get to see of each page, and where all pages are listed.
 import { addressOf, LANG, PREVIEW, previewOf, type Place } from '../src/address.ts'
-import { ENGLISH, languagesOf, langOf, NAME, titled, wordsIn } from '../src/language.ts'
+import { wordsIn } from '../src/i18n.ts'
+import { ENGLISH, languagesOf, langOf } from '../src/language.ts'
 import { inWords, settled, type Card, type Data, type Question } from '../src/model.ts'
 import { MemoryStore, type Sources } from '../src/store.ts'
 
@@ -10,6 +11,7 @@ export const safe = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.cha
 export const clipped = (text: string, most = 200) => (text.length <= most ? text : `${text.slice(0, most).replace(/[\s,;:·]+\S*$/, '')}…`)
 
 type About = {
+  lang: string
   title: string
   description: string
   /** Where the page is, below `site`. The same content elsewhere is named here as well. */
@@ -20,12 +22,12 @@ type About = {
 }
 
 /** The tags about a page. Those that need a full address are left out if nobody said where the site will be. */
-export function headOf({ title, description, address, image, others = new Map() }: About, site?: string) {
+export function headOf({ lang, title, description, address, image, others = new Map() }: About, site?: string) {
   const meta = (name: string, content: string | number) => `<meta ${name.startsWith('og:') ? 'property' : 'name'}="${name}" content="${safe(String(content))}">`
   const link = (rel: string, to: string, more = '') => `<link rel="${rel}"${more} href="${safe(site + to)}">`
   return [
     `<title>${safe(title)}</title>`, meta('description', description),
-    meta('og:site_name', NAME), meta('og:type', 'website'), meta('og:title', title), meta('og:description', description),
+    meta('og:site_name', wordsIn(lang)('name')), meta('og:type', 'website'), meta('og:title', title), meta('og:description', description),
     ...(site ? [
       link('canonical', address), meta('og:url', site + address),
       ...[...others].map(([lang, to]) => link('alternate', to, ` hreflang="${lang}"`)),
@@ -55,14 +57,14 @@ export function siteOf(data: Data, site?: string) {
   const list = (items: string[]) => (items.length ? `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>` : '')
 
   async function pageOf({ lang, question }: Place): Promise<Page | undefined> {
-    const store = stores.get(lang)
+    const store = stores.get(lang), t = wordsIn(lang)
     if (!store) return
     const up = question ? '../' : ''
     const link = (q: Question, sources: Sources) => `<a href="${up}question/${q.id}.html" lang="${langOf(q)}">${safe(text(q, sources))}</a>`
     if (!question) {
-      const { found, sources } = await store.searchQuestions('', Infinity), words = wordsIn(lang)
-      const head = headOf({ title: NAME, description: words.about, address: addressOf({ lang }), image: previewOf({ lang }), others: othersOf() }, site)
-      return { lang, head, body: `<h1>${NAME}</h1><p>${safe(words.about)}</p>${list(found.map((q) => link(q, sources)))}` }
+      const { found, sources } = await store.searchQuestions('', Infinity)
+      const head = headOf({ lang, title: t('name'), description: t('about'), address: addressOf({ lang }), image: previewOf({ lang }), others: othersOf() }, site)
+      return { lang, head, body: `<h1>${safe(t('name'))}</h1><p>${safe(t('about'))}</p>${list(found.map((q) => link(q, sources)))}` }
     }
     const hood = await store.neighbourhood(question)
     if (!hood) return
@@ -70,13 +72,14 @@ export function siteOf(data: Data, site?: string) {
     const likely = (id: string) => { const r = ranges.get(id); return r ? (r.low + r.high) / 2 : 0 }
     const answers = hood.joints.filter(({ record: r }) => r.type === 'hyperedge' && r.kind === 'answers' && r.to === question)
       .map((j) => j.from[0]).sort((a, b) => likely(b) - likely(a)).map((id) => text(byId.get(id)!, sources))
-    const shown = langOf(hood.question), words = wordsIn(shown), name = text(hood.question, sources)
+    const shown = langOf(hood.question), inShown = wordsIn(shown), name = text(hood.question, sources)
     const head = headOf({
-      title: titled(name), description: clipped(answers.length ? `${words.answers(answers.length)}: ${answers.join(' · ')}` : words.unanswered),
+      lang: shown, title: inShown('title', { text: name }),
+      description: clipped(answers.length ? inShown('answers', { count: answers.length, answers: answers.join(' · ') }) : inShown('unanswered')),
       address: addressOf({ lang: shown, question }), image: previewOf({ lang: shown, question }), others: othersOf(question),
     }, site)
     const related = nodes.filter((n) => n.type === 'question' && n.id !== question) as Question[]
-    return { lang, head, body: `<a href="../">${NAME}</a><h1 lang="${shown}">${safe(name)}</h1>${list(answers.map(safe))}${list(related.map((q) => link(q, sources)))}` }
+    return { lang, head, body: `<a href="../">${safe(t('name'))}</a><h1 lang="${shown}">${safe(name)}</h1>${list(answers.map(safe))}${list(related.map((q) => link(q, sources)))}` }
   }
 
   /** Leads on to the start page in the language that the reader chose before or that their browser asks for. */
@@ -85,14 +88,14 @@ export function siteOf(data: Data, site?: string) {
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    ${headOf({ title: NAME, description: wordsIn(ENGLISH).about, address: '', image: previewOf({ lang: ENGLISH }), others: othersOf() }, site)}
+    ${headOf({ lang: ENGLISH, title: wordsIn(ENGLISH)('name'), description: wordsIn(ENGLISH)('about'), address: '', image: previewOf({ lang: ENGLISH }), others: othersOf() }, site)}
     <link rel="icon" href="data:,">
     <script>
       const all = ${JSON.stringify(languages)}, asked = navigator.languages.map((l) => l.split('-')[0].toLowerCase())
       location.replace([localStorage.getItem('${LANG}'), ...asked, '${ENGLISH}'].find((l) => all.includes(l)) + '/')
     </script>
   </head>
-  <body><noscript>${list(languages.map((l) => `<a href="${l}/" lang="${l}">${safe(wordsIn(l).about)}</a>`))}</noscript></body>
+  <body><noscript>${list(languages.map((l) => `<a href="${l}/" lang="${l}">${safe(wordsIn(l)('about'))}</a>`))}</noscript></body>
 </html>
 `
 

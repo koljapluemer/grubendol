@@ -1,0 +1,75 @@
+{
+  "name": "Belief graph",
+  "title": "{{text}} – Belief graph",
+  "about": "What people know, believe and dispute, as a graph: questions, their possible answers, and what speaks for and against each.",
+  "answers_one": "One possible answer: {{answers}}",
+  "answers_other": "{{count}} possible answers: {{answers}}",
+  "unanswered": "This question has no answer yet. See which other questions and claims it is connected to.",
+  "home": "Start",
+  "language": "Language",
+  "onlyIn": "Only available in {{language}}",
+  "noQuestion": "No such question",
+  "start": {
+    "heading": "Where to start",
+    "more": "+{{count}} more"
+  },
+  "search": {
+    "label": "Search questions",
+    "none": "No matches",
+    "more": "There may be more matches"
+  },
+  "card": {
+    "open": "Show details",
+    "close": "Hide details",
+    "unfold_one": "Show {{count}} more linked card",
+    "unfold_other": "Show {{count}} more linked cards",
+    "fold": "Hide the cards unfolded from here",
+    "likely": "Likely true: {{low, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} to {{high, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}",
+    "tooConnected": "Too much is connected here to work out how likely this is.",
+    "rating": "{{value, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}",
+    "rated": "Rated {{ratings}}"
+  },
+  "kinds": {
+    "answers": "answers",
+    "implies": "implies",
+    "contradicts": "contradicts",
+    "at-most-one": "at most one",
+    "at-least-one": "at least one"
+  },
+  "means": {
+    "answers": "This is a possible answer. Others may be true as well.",
+    "implies": "If all it starts from is true, so is what it leads to.",
+    "contradicts": "If all it starts from is true, what it leads to is not.",
+    "at-most-one": "No two of these are true together.",
+    "at-least-one": "One or more of these is true."
+  },
+  "controls": {
+    "label": "View",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "Show everything"
+  },
+  "source": {
+    "unnamed": "A source in the belief graph.",
+    "namedInTexts": "Named in: {{texts}}",
+    "findMe": {
+      "canonicalName": "Full name",
+      "bestlink": "Best link",
+      "freelink": "Free to read",
+      "originallink": "Original",
+      "archivelink": "Archived",
+      "isbn10": "ISBN-10",
+      "isbn13": "ISBN-13",
+      "doi": "DOI"
+    },
+    "peerReviewed": "Peer reviewed",
+    "citable": "Citable in academic work",
+    "yes": "Yes",
+    "no": "No",
+    "connected": "Connected to",
+    "to": "This {{label}} {{source}}",
+    "from": "{{source}} {{label}} this",
+    "namedIn": "Named in",
+    "history": "History"
+  }
+}

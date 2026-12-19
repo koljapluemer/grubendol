@@ -58,3 +58,13 @@ test('a source\'s page shows what it is connected to, in both directions, and wh
   assert.match(one, /Is &#60;this&#62; in Ada &#38; Ben \(1900\) safe\?/)
   assert.match(one, /href="https:\/\/doi\.org\/10\.1\/x"/)
 })
+
+test('a source has a page in each language, which says so and leads to questions in that language', async () => {
+  const translation = { type: 'translation' as const, id: question.id, lang: 'de', text: 'Ist das in [[book-1900]] sicher?' }
+  const pages = await sourcePages({ records: [question, book, chapter], ratings: [], phrases: [], translations: [translation], history: {} }, 'https://example.org/')
+  const de = pages.get('de/source/book-1900.html')!
+  assert.ok(pages.has('source/book-1900.html') && de.includes('<html lang="de">') && de.includes('<dt>Peer-reviewt</dt><dd>Nein</dd>'))
+  assert.ok(de.includes(`<a href="../../de/question/${question.id}.html">Ist das in Ada &#38; Ben (1900) sicher?</a>`))
+  assert.ok(de.includes('<span lang="en">is a chapter in</span> diese Quelle'))
+  assert.ok(de.includes('hreflang="en" href="https://example.org/source/book-1900.html"'))
+})

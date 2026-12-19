@@ -1,15 +1,14 @@
 // The hyperedges that float above the cards: a plate for each, legs down to its members, and a shadow on the ground.
 // GraphView.tsx sets how far each layer shifts as the view moves (--px, --py, --lift), and how far its shadow falls
 // from it (--sx, --sy). Nothing here is drawn again for that.
-import { useContext, type CSSProperties } from 'react'
+import type { CSSProperties } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ViewportPortal } from '@xyflow/react'
 import type { Hyperedge, Kind } from './model.ts'
-import { kindIn } from './language.ts'
 import { average } from './rated.ts'
 import type { Point, Size } from './geometry.ts'
 import type { Joint } from './store.ts'
 import { Details, useGraph } from './Card.tsx'
-import { Language } from './Text.tsx'
 import { css } from './tint.ts'
 
 /** From the edge of a member to the plate. Where a member is a plate itself, `foot` is the layer of that. */
@@ -67,11 +66,11 @@ export function Hyperedges({ plates }: { plates: Plate[] }) {
 }
 
 function PlateOf({ joint: { id, record, layer }, at, look, open }: Plate) {
-  const { hover, toggle } = useGraph(), lang = useContext(Language), kind = (record as Hyperedge).kind as Floating
+  const { hover, toggle } = useGraph(), { t } = useTranslation(), kind = (record as Hyperedge).kind as Floating
   const shift = (axis: string, by: number) => `calc(${by}px + (var(--${axis}) + var(--lift) * ${by}) * ${layer}px)`
   return <div className={`badge plate nopan ${look} ${open ? 'open' : ''} ${at ? '' : 'measuring'}`} data-link={id} onMouseEnter={() => hover(id)} onMouseLeave={() => hover()}
     style={{ color: TINTS[kind], zIndex: open ? undefined : 10 + layer, transform: at && `translate(-50%, -50%) translate(${shift('px', at.x)}, ${shift('py', at.y)})` }}>
-    <button aria-expanded={open} title={open ? 'Hide details' : 'Show details'} onClick={() => toggle(id)}>{kindIn(lang, kind)}</button>
+    <button aria-expanded={open} title={t(open ? 'card.close' : 'card.open')} onClick={() => toggle(id)}>{t(`kinds.${kind}`)}</button>
     {open && <Details record={record} />}
   </div>
 }

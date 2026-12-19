@@ -50,7 +50,7 @@ export function graphData(dir: string, site: string): Plugin {
           const address = path.startsWith(config.base) ? path.slice(config.base.length) : undefined
           const send = (html: string) => void res.setHeader('content-type', 'text/html').end(html)
           if (address === '') return send(siteOf(load(), site).root())
-          if (address?.startsWith('source/')) {
+          if (address && /^([a-z]{2,3}\/)?source\//.test(address)) {
             const page = (await sourcePages(load(), site)).get(address)
             if (page) return send(page)
           }

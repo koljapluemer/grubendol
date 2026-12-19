@@ -2,7 +2,7 @@
 
 A graph of what people know, believe and dispute, for any topic. It should stay readable for humans and, one day, hold all of human knowledge.
 
-`npm install`, then `npm run dev` for the graph, `npm run check` for the records and `npm test` for the code. Needs Node 23.6 or later.
+`npm install`, then `npm run dev` for the graph, `npm run check` for the records, and `npm run lint` and `npm test` for the code. Needs Node 23.6 or later.
 
 The graph is at [grubendol.koljasam.com](https://grubendol.koljasam.com). `npm run build` writes the whole site to `dist/`, as files for any static host, see [Pages](#pages).
 
@@ -75,7 +75,7 @@ A conclusion is an assertion or another hyperedge, which then holds or not. The 
 - **One language is enough.** Write a record in whichever you like, with `"lang": "de"` if it isn't English. Translations are optional, and a missing one is never a mistake. For a record in another language, one into English is welcome, because it makes duplicates easier to notice.
 - **Translate what somebody wants to read**, such as a question with the claims around it. Add a translation only if somebody has read it and it says exactly the same, no more and no less certain. A wrong one is corrected or deleted.
 - **It names the same sources** as the original, in any order. Links, hyperedges, ratings and sources have no language, so they are the same for everybody.
-- **Labels stay in English in the records**, as that is what phrases are found by. The view shows a phrase in the reader's language if its `in` has it. The words for the kinds of hyperedges are in `src/language.ts`.
+- **Labels stay in English in the records**, as that is what phrases are found by. The view shows a phrase in the reader's language if its `in` has it. The words for the kinds of hyperedges are the site's own, see [Words of the site](#words-of-the-site).
 - **If a duplicate turns up in another language**, forward it with `sameAs` and keep its text as a translation of the one that stays.
 
 ### Rules
@@ -134,7 +134,7 @@ What a card is shows in its shape, not only its colour:
 - Evidence is a plain slip with square corners and a bar on its left.
 - A source named in a text is underlined, and opens its page in a new tab.
 
-The list in the corner chooses the language of the texts, and is only there if there is more than one. The language is part of the address, so a shared link opens in it. A text that isn't there in that language shows in the next one that the browser asks for, or else in its original one, with a small tag such as `en`. The page's own buttons and hints are only in English so far.
+The list in the corner chooses the language of the texts and of the site's own words, and is only there if there is more than one. The language is part of the address, so a shared link opens in it. A text that isn't there in that language shows in the next one that the browser asks for, or else in its original one, with a small tag such as `en`.
 
 To look around:
 
@@ -150,12 +150,21 @@ To look around:
 | `/` | Leads on to the language that the reader chose before, or else the first that their browser asks for |
 | `/de/` | The broad questions, in German |
 | `/de/question/<id>.html` | One question, in German |
-| `/source/<key>.html` | One source |
+| `/source/<key>.html` | One source, in English |
+| `/de/source/<key>.html` | One source, in German |
 
-- **Each page says what it is about**, for search engines and for shared links: a title, a description and its other languages. The description of a question lists its possible answers, the likeliest first. The words around them are in `src/language.ts`. Without scripts, a page lists the answers and the connected questions.
+- **Each page says what it is about**, for search engines and for shared links: a title, a description and its other languages. The description of a question lists its possible answers, the likeliest first. Without scripts, a page lists the answers and the connected questions.
 - **A question that isn't translated** has a page in every language, but names the one in its original language as the real one.
 - **Each question has a picture**, which shows in shared links, and on the start page for the broad ones. `tools/previews.ts` takes them of the finished site as the last step of the build, with Google Chrome or whatever Chromium the variable `CHROME` leads to. Of a large graph, it shows the middle. They aren't kept in git. `npm run dev` shows those of the last build.
 - **A site at another address** has to be built with it, as in `SITE_URL=https://example.org/graph npm run build`. Pictures in shared links, the addresses of other languages and `sitemap.xml` only work with the real one.
+
+### Words of the site
+
+Buttons, hints and everything else that isn't a record are in `src/locales/<lang>.json`, and the code gets them with `t()` from [i18next](https://www.i18next.com). Numbers and plurals follow the language as well.
+
+- **No words in the code.** `npm run lint` rejects them, and so do `npm run check` and `npm run build`. Inside JSX, `eslint-plugin-i18next` finds them, and everywhere else the rule in `tools/lint.ts`. What only shows in a terminal is exempt, see `.oxlintrc.json`.
+- **As few as possible.** Don't explain what the page shows by itself.
+- **Another language** needs a file with the same keys, and a line in `src/i18n.ts`. Until then, its pages have the English words around the translated texts.
 
 ### How likely
 
@@ -174,6 +183,7 @@ The bar in an assertion goes from 0 on the left to 1 on the right. It is wide if
 |---|---|
 | `src/model.ts` | The record types, the sources named in a text, and where forwards lead |
 | `src/language.ts` | Which language each text is shown in |
+| `src/i18n.ts`, `src/locales/` | The site's own words in each language |
 | `src/source.ts` | Recognises a source under different addresses |
 | `src/rated.ts` | What several people's ratings amount to |
 | `src/validate.ts` | What makes records invalid |
@@ -196,6 +206,7 @@ The bar in an assertion goes from 0 on the left to 1 on the right. It is wide if
 | `tools/plugin.ts` | Puts both into the page, and makes the sources' pages |
 | `tools/pages.ts` | What a source's page looks like |
 | `tools/check.ts` | `npm run check` |
+| `tools/lint.ts` | Finds words that aren't in `src/locales/` |
 | `data/` | Example records on several topics |
 
 The app only talks to the `Store` interface, and only ever asks about one record's surroundings. A server with a database can replace `MemoryStore` without changes to the view.

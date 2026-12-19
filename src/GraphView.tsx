@@ -1,6 +1,7 @@
 // Draws one question's neighbourhood. React Flow does the drawing, zooming and panning, view.ts says what is shown,
 // layout.ts where cards go, and unfold.ts where those go that are added by unfolding a card.
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Controls, MarkerType, ReactFlow, useNodesInitialized, useOnViewportChange, useReactFlow, type OnNodesChange, type Viewport } from '@xyflow/react'
 import type { Joint, Neighbourhood, Store } from './store.ts'
 import { Card, GraphContext, Link, type CardNode, type LinkEdge } from './Card.tsx'
@@ -8,8 +9,6 @@ import { radial } from './layout.ts'
 import { boxAround, centerOf, type Box, type Size } from './geometry.ts'
 import { halves, shorten } from './route.ts'
 import { isLine, legsOf, lineOf, withHubs } from './hub.ts'
-import { kindIn } from './language.ts'
-import { Language } from './Text.tsx'
 import { Hyperedges, type Leg, type Plate } from './Hyperedges.tsx'
 import { controlScale } from './stub.ts'
 import { extend } from './unfold.ts'
@@ -219,15 +218,15 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
     }
   })
   const boxOf = (id: string) => ({ ...layout!.boxes.get(id)!, ...(open.has(id) ? sizeOf(id) : {}) })
-  const tint = useTint(), lang = useContext(Language), phrases = useContext(Phrases)
+  const tint = useTint(), { t, i18n: { language: lang } } = useTranslation(), phrases = useContext(Phrases)
   const lookOf = (j: Joint) => `${look(j.id)} ${weight(j)}`
   const routeOf = (id: string, from: Box, to: Box) => { const route = layout?.routes.get(id); return route && shorten(route, from, to) }
   // Links and answers lie on the ground with the cards, and all other hyperedges float above.
   const edges = joints.filter((j) => j.layer === 0).map((j): LinkEdge => {
-    const { id, from: [from], to: [to], record } = j, label = record.type === 'link' ? phrases.get(record.label)?.in?.[lang] ?? record.label : kindIn(lang, 'answers')
+    const { id, from: [from], to: [to], record } = j, label = record.type === 'link' ? phrases.get(record.label)?.in?.[lang] ?? record.label : t('kinds.answers')
     const color = record.type === 'link' ? tint(record.label) : undefined, className = lookOf(j)
     return {
-      id, type: 'link', source: from, target: to, label, className, focusable: false,
+      id, type: 'link', source: from, target: to, label, ariaLabel: label, className, focusable: false,
       data: { joint: j, open: open.has(id), tint: color, look: className, route: layout && routeOf(id, boxOf(from), boxOf(to)) },
       markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18, color },
     }
@@ -245,6 +244,10 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
       return route ? [{ card: route.start, control: route.control, plate: route.end, arrow: !j.from.includes(member), foot: layers.get(member) ?? 0 }] : []
     }) }
   })
+  const ariaLabels = {
+    'controls.ariaLabel': t('controls.label'), 'controls.zoomIn.ariaLabel': t('controls.zoomIn'),
+    'controls.zoomOut.ariaLabel': t('controls.zoomOut'), 'controls.fitView.ariaLabel': t('controls.fit'),
+  }
   return <GraphContext.Provider value={{ known, hover, toggle: onToggle, unfold: onUnfold, fold: onFold }}><ReactFlow<CardNode, LinkEdge>
     ref={pane} className={shown ? '' : 'measuring'} inert={!shown} nodes={nodes} edges={edges}
     nodeTypes={nodeTypes} edgeTypes={edgeTypes} onNodesChange={onNodesChange}
@@ -253,7 +256,7 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
     onNodeMouseEnter={(_, n) => hover(n.id)} onNodeMouseLeave={() => hover()}
     onEdgeMouseEnter={(_, e) => hover(e.id)} onEdgeMouseLeave={() => hover()}
     nodesDraggable={false} nodesConnectable={false} nodesFocusable={false} elementsSelectable={false}
-    minZoom={0.02} maxZoom={2}>
+    ariaLabelConfig={ariaLabels} minZoom={0.02} maxZoom={2}>
     <Hyperedges plates={plates} />
     <Controls showInteractive={false} />
   </ReactFlow></GraphContext.Provider>

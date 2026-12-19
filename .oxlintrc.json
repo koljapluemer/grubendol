@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": { "correctness": "off" },
+  "jsPlugins": ["eslint-plugin-i18next", "./tools/lint.ts"],
+  "ignorePatterns": ["dist", "texts", "inbox", "data"],
+  "rules": {
+    "words/no-prose": "error",
+    "i18next/no-literal-string": ["error", {
+      "mode": "jsx-only",
+      "should-validate-template": true,
+      "jsx-attributes": { "include": ["^(title|alt|placeholder|label|aria-(label|description|roledescription|valuetext|placeholder))$"] }
+    }]
+  },
+  "overrides": [
+    {
+      "files": ["tools/*.test.ts", "tools/check.ts", "tools/data.ts", "tools/plugin.ts", "tools/previews.ts", "tools/lint.ts", "src/validate.ts", "vite.config.ts"],
+      "rules": { "words/no-prose": "off" }
+    }
+  ]
+}

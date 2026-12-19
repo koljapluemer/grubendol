@@ -1,0 +1,75 @@
+{
+  "name": "Belief graph",
+  "title": "{{text}} – Belief graph",
+  "about": "Was Menschen wissen, glauben und bestreiten, als Graph: Fragen, ihre möglichen Antworten und was für und gegen jede spricht.",
+  "answers_one": "Eine mögliche Antwort: {{answers}}",
+  "answers_other": "{{count}} mögliche Antworten: {{answers}}",
+  "unanswered": "Diese Frage hat noch keine Antwort. Sieh dir an, mit welchen anderen Fragen und Behauptungen sie zusammenhängt.",
+  "home": "Start",
+  "language": "Sprache",
+  "onlyIn": "Nur auf {{language}} vorhanden",
+  "noQuestion": "Diese Frage gibt es nicht",
+  "start": {
+    "heading": "Einstieg",
+    "more": "+{{count}} weitere"
+  },
+  "search": {
+    "label": "Fragen suchen",
+    "none": "Keine Treffer",
+    "more": "Es gibt vielleicht weitere Treffer"
+  },
+  "card": {
+    "open": "Details anzeigen",
+    "close": "Details ausblenden",
+    "unfold_one": "{{count}} weitere verknüpfte Karte anzeigen",
+    "unfold_other": "{{count}} weitere verknüpfte Karten anzeigen",
+    "fold": "Von hier aus aufgeklappte Karten ausblenden",
+    "likely": "Wahrscheinlich wahr: {{low, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} bis {{high, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}",
+    "tooConnected": "Hier hängt zu viel zusammen, um auszurechnen, wie wahrscheinlich das ist.",
+    "rating": "{{value, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}",
+    "rated": "Bewertet mit {{ratings}}"
+  },
+  "kinds": {
+    "answers": "beantwortet",
+    "implies": "impliziert",
+    "contradicts": "widerspricht",
+    "at-most-one": "höchstens eins",
+    "at-least-one": "mindestens eins"
+  },
+  "means": {
+    "answers": "Das ist eine mögliche Antwort. Andere können ebenfalls stimmen.",
+    "implies": "Wenn alles stimmt, wovon es ausgeht, stimmt auch das, wohin es führt.",
+    "contradicts": "Wenn alles stimmt, wovon es ausgeht, stimmt das nicht, wohin es führt.",
+    "at-most-one": "Keine zwei davon stimmen zugleich.",
+    "at-least-one": "Mindestens eins davon stimmt."
+  },
+  "controls": {
+    "label": "Ansicht",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "fit": "Alles anzeigen"
+  },
+  "source": {
+    "unnamed": "Eine Quelle im Belief graph.",
+    "namedInTexts": "Genannt in: {{texts}}",
+    "findMe": {
+      "canonicalName": "Voller Name",
+      "bestlink": "Bester Link",
+      "freelink": "Frei lesbar",
+      "originallink": "Original",
+      "archivelink": "Archiviert",
+      "isbn10": "ISBN-10",
+      "isbn13": "ISBN-13",
+      "doi": "DOI"
+    },
+    "peerReviewed": "Peer-reviewt",
+    "citable": "In wissenschaftlichen Arbeiten zitierbar",
+    "yes": "Ja",
+    "no": "Nein",
+    "connected": "Verbunden mit",
+    "to": "Diese Quelle {{label}} {{source}}",
+    "from": "{{source}} {{label}} diese Quelle",
+    "namedIn": "Genannt in",
+    "history": "Verlauf"
+  }
+}
