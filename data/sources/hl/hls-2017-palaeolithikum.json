@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "hls-2017-palaeolithikum",
+  "humanReadableRef": "Historisches Lexikon der Schweiz, «Paläolithikum»",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Paläolithikum",
+    "freelink": "https://hls-dhs-dss.ch/de/articles/008010/"
+  },
+  "rels": {}
+}

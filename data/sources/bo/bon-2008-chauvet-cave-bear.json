@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "bon-2008-chauvet-cave-bear",
+  "humanReadableRef": "Bon et al. (2008)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Deciphering the complete mitochondrial genome and phylogeny of the extinct cave bear in the Paleolithic painted cave of Chauvet",
+    "doi": "10.1073/pnas.0806143105"
+  },
+  "rels": {}
+}

@@ -1,0 +1,14 @@
+{
+  "type": "source",
+  "key": "uni-tuebingen-2018-cave-bear",
+  "humanReadableRef": "University of Tübingen, press release (2018)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The ban of the cave bear",
+    "originallink": "https://uni-tuebingen.de/en/university/news-and-publications/press-release/the-ban-of-the-cave-bear/"
+  },
+  "rels": {
+    "terlato-2019-last-cave-bears-italy": "is a press release about"
+  }
+}
