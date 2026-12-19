@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "bowman-2018-edges",
+  "humanReadableRef": "Bowman et al. (2018)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "An absorption profile centred at 78 megahertz in the sky-averaged spectrum",
+    "doi": "10.1038/nature25792",
+    "freelink": "https://arxiv.org/abs/1810.05912"
+  },
+  "rels": {}
+}

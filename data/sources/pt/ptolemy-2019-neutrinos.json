@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "ptolemy-2019-neutrinos",
+  "humanReadableRef": "PTOLEMY Collaboration (2019)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Neutrino physics with the PTOLEMY project: active neutrino properties and the light sterile case",
+    "doi": "10.1088/1475-7516/2019/07/047",
+    "freelink": "https://arxiv.org/abs/1902.05508"
+  },
+  "rels": {}
+}

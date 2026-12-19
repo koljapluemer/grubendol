@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "act-2025-dr6",
+  "humanReadableRef": "Louis et al. (2025), ACT",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Atacama Cosmology Telescope: DR6 Power Spectra, Likelihoods and ΛCDM Parameters",
+    "freelink": "https://arxiv.org/abs/2503.14452"
+  },
+  "rels": {}
+}

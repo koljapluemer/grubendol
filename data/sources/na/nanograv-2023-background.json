@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "nanograv-2023-background",
+  "humanReadableRef": "NANOGrav (2023), evidence for a background",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The NANOGrav 15 yr Data Set: Evidence for a Gravitational-wave Background",
+    "doi": "10.3847/2041-8213/acdac6",
+    "freelink": "https://arxiv.org/abs/2306.16213"
+  },
+  "rels": {}
+}

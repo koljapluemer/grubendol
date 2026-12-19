@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "cern-heavy-ions",
+  "humanReadableRef": "CERN, heavy ions",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Heavy ions and quark-gluon plasma",
+    "freelink": "https://home.cern/science/physics/heavy-ions-and-quark-gluon-plasma"
+  },
+  "rels": {}
+}

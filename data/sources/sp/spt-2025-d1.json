@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "spt-2025-d1",
+  "humanReadableRef": "Camphuis et al. (2025), SPT-3G",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "SPT-3G D1: CMB temperature and polarization power spectra and cosmology from 2019 and 2020 observations of the SPT-3G Main field",
+    "doi": "10.1103/7wt3-9v2y",
+    "freelink": "https://arxiv.org/abs/2506.20707"
+  },
+  "rels": {}
+}

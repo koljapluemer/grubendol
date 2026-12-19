@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "alice-2024-journey",
+  "humanReadableRef": "ALICE Collaboration (2024)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The ALICE experiment: a journey through QCD",
+    "doi": "10.1140/epjc/s10052-024-12935-y",
+    "freelink": "https://arxiv.org/abs/2211.04384"
+  },
+  "rels": {}
+}

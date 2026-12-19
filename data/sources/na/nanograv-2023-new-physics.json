@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "nanograv-2023-new-physics",
+  "humanReadableRef": "NANOGrav (2023), new physics",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The NANOGrav 15 yr Data Set: Search for Signals from New Physics",
+    "doi": "10.3847/2041-8213/acdc91",
+    "freelink": "https://arxiv.org/abs/2306.16219"
+  },
+  "rels": {}
+}

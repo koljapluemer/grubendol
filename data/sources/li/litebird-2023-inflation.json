@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "litebird-2023-inflation",
+  "humanReadableRef": "LiteBIRD Collaboration (2023)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Probing Cosmic Inflation with the LiteBIRD Cosmic Microwave Background Polarization Survey",
+    "doi": "10.1093/ptep/ptac150",
+    "freelink": "https://arxiv.org/abs/2202.02773"
+  },
+  "rels": {}
+}

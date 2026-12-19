@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "simons-observatory-2019-goals",
+  "humanReadableRef": "Simons Observatory (2019)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Simons Observatory: Science goals and forecasts",
+    "doi": "10.1088/1475-7516/2019/02/056",
+    "freelink": "https://arxiv.org/abs/1808.07445"
+  },
+  "rels": {}
+}

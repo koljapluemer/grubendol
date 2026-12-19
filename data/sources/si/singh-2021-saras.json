@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "singh-2021-saras",
+  "humanReadableRef": "Singh et al. (2021)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "On the detection of a cosmic dawn signal in the radio background",
+    "freelink": "https://arxiv.org/abs/2112.06778"
+  },
+  "rels": {}
+}

@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "follin-2015-neutrinos",
+  "humanReadableRef": "Follin et al. (2015)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "First Detection of the Acoustic Oscillation Phase Shift Expected from the Cosmic Neutrino Background",
+    "doi": "10.1103/PhysRevLett.115.091301",
+    "freelink": "https://arxiv.org/abs/1503.07863"
+  },
+  "rels": {}
+}

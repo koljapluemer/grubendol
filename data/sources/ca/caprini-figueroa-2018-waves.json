@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "caprini-figueroa-2018-waves",
+  "humanReadableRef": "Caprini & Figueroa (2018)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Cosmological backgrounds of gravitational waves",
+    "doi": "10.1088/1361-6382/aac608",
+    "freelink": "https://arxiv.org/abs/1801.04268"
+  },
+  "rels": {}
+}
