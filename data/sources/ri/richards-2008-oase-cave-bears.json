@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "richards-2008-oase-cave-bears",
+  "humanReadableRef": "Richards et al. (2008)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Isotopic evidence for omnivory among European cave bears: Late Pleistocene Ursus spelaeus from the Peştera cu Oase, Romania",
+    "doi": "10.1073/pnas.0711063105",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2206582/"
+  },
+  "rels": {}
+}

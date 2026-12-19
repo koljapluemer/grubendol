@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "baca-2016-cave-bear-retreat",
+  "humanReadableRef": "Baca et al. (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Retreat and extinction of the Late Pleistocene cave bear (Ursus spelaeus sensu lato)",
+    "doi": "10.1007/s00114-016-1414-8",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5059403/"
+  },
+  "rels": {}
+}

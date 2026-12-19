@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "naito-2016-goyet-cave-bears",
+  "humanReadableRef": "Naito et al. (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Evidence for herbivorous cave bears (Ursus spelaeus) in Goyet Cave, Belgium: implications for palaeodietary reconstruction of fossil bears using amino acid δ15N approaches",
+    "doi": "10.1002/jqs.2883"
+  },
+  "rels": {}
+}

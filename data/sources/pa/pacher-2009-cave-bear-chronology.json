@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "pacher-2009-cave-bear-chronology",
+  "humanReadableRef": "Pacher & Stuart (2009)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Extinction chronology and palaeobiology of the cave bear (Ursus spelaeus)",
+    "doi": "10.1111/j.1502-3885.2008.00071.x"
+  },
+  "rels": {}
+}

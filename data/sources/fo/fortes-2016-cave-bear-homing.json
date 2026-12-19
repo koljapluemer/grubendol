@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "fortes-2016-cave-bear-homing",
+  "humanReadableRef": "Fortes et al. (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Ancient DNA reveals differences in behaviour and sociality between brown bears and extinct cave bears",
+    "doi": "10.1111/mec.13800"
+  },
+  "rels": {}
+}
