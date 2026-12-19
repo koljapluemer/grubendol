@@ -1,5 +1,6 @@
 // Which language a text is shown in. A record is complete in one language, and a missing translation is never a mistake:
 // whoever reads it then gets the next best language, and the page says which.
+import { groupBy } from './collect.ts'
 import { forwarding, renamed, type Data, type Entry } from './model.ts'
 
 export const ENGLISH = 'en'
@@ -13,7 +14,7 @@ export const languagesOf = ({ records, translations }: Pick<Data, 'records' | 't
 /** Gives questions and assertions the text in the first of `wanted` that they have, or else their original one, and the language it is in. */
 export function translated(entries: Entry[], { records, translations }: Pick<Data, 'records' | 'translations'>, wanted: string[]): Entry[] {
   if (!wanted.length) return entries
-  const to = forwarding(records), others = Map.groupBy(translations, (t) => t.id)
+  const to = forwarding(records), others = groupBy(translations, (t) => t.id)
   return entries.map((e) => {
     if (e.type !== 'question' && e.type !== 'assertion') return e
     const texts = new Map([...(others.get(e.id) ?? []).map((t): [string, string] => [t.lang, renamed(t.text, to)]), [langOf(e), e.text]])

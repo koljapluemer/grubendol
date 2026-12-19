@@ -1,5 +1,6 @@
 // What a graph shows at the moment: what is loaded, unfolded, placed and open. Every change gives a new view, and
 // nothing here knows about React or the screen. GraphView.tsx draws it.
+import { difference, union } from './collect.ts'
 import type { Card } from './model.ts'
 import type { Size } from './geometry.ts'
 import type { Layout } from './layout.ts'
@@ -64,7 +65,7 @@ export function unfold(view: View, from: string, found: Surroundings): View {
     ...view,
     known: {
       nodes: joined(known.nodes, found.nodes), joints: joined(known.joints, found.joints), sources: merged(known.sources, found.sources),
-      evidence: known.evidence.union(found.evidence),
+      evidence: union(known.evidence, found.evidence),
       ratings: merged(known.ratings, found.ratings), ranges: merged(known.ranges, found.ranges),
       history: merged(known.history, found.history),
     },
@@ -78,15 +79,15 @@ export function fold(view: View, id: string): View {
   const gone = new Set<string>()
   for (const [visitor, from] of view.visitors) if (from === id || gone.has(from)) gone.add(visitor)
   // Plates have a place of their own in the layout, so they have to go as well.
-  const all = gone.union(new Set(view.known.joints.filter((j) => j.cards.some((c) => gone.has(c))).map((j) => j.id)))
+  const all = union(gone, view.known.joints.filter((j) => j.cards.some((c) => gone.has(c))).map((j) => j.id))
   const left = <T>(all: Map<string, T>) => new Map([...all].filter(([key]) => !gone.has(key)))
   return {
     ...view, visitors: left(view.visitors), sizes: left(view.sizes), layout: view.layout && without(view.layout, all),
-    open: view.open.difference(all),
+    open: difference(view.open, all),
   }
 }
 
 /** Opens what is closed, and closes what is open. */
-export const toggle = (view: View, id: string): View => ({ ...view, open: view.open.symmetricDifference(new Set([id])) })
+export const toggle = (view: View, id: string): View => ({ ...view, open: view.open.has(id) ? difference(view.open, new Set([id])) : union(view.open, [id]) })
 export const closeAll = (view: View): View => (view.open.size ? { ...view, open: new Set() } : view)
 export const measure = (view: View, sizes: Map<string, Size>): View => ({ ...view, sizes: merged(view.sizes, sizes) })
