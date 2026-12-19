@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "jones-2015-lrb-tambora",
+  "humanReadableRef": "Jones, London Review of Books (2015)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Awfully Present",
+    "freelink": "https://www.lrb.co.uk/the-paper/v37/n03/thomas-jones/awfully-present"
+  },
+  "rels": {}
+}

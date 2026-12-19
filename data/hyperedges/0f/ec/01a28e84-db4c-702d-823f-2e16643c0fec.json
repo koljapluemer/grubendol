@@ -1,0 +1,9 @@
+{
+  "type": "hyperedge",
+  "id": "01a28e84-db4c-702d-823f-2e16643c0fec",
+  "kind": "answers",
+  "from": [
+    "01a28e84-db4c-7011-8b0f-f8bd09b2392d"
+  ],
+  "to": "01a28e84-db4c-7002-aa28-6a49579aa4e1"
+}
