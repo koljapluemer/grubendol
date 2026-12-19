@@ -73,8 +73,8 @@ main { position: relative; flex: 1; min-height: 0; }
 .badge.far { opacity: .12; }
 .badge.near { z-index: 1; }
 
-/* What floats above the cards. GraphView.tsx shifts it through --px and --py, and the shadows, which stay on the ground, through --sx and --sy. */
-.react-flow { --px: 0; --py: 0; --sx: 12; --sy: 20; }
+/* What floats above the cards. GraphView.tsx shifts it through --px, --py and --lift, and the shadows, which stay on the ground, through --sx and --sy. */
+.react-flow { --px: 0; --py: 0; --lift: 0; --sx: 12; --sy: 20; }
 .shadows, .legs { position: absolute; overflow: visible; width: 1px; height: 1px; fill: none; pointer-events: none; }
 .shadows { z-index: 1; stroke: #000; opacity: .22; filter: blur(2.5px); }
 .shadows rect { fill: #000; stroke: none; }

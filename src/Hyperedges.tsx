@@ -1,5 +1,5 @@
 // The hyperedges that float above the cards: a plate for each, legs down to its members, and a shadow on the ground.
-// GraphView.tsx sets how far each layer shifts as the view moves (--px, --py), and how far its shadow falls
+// GraphView.tsx sets how far each layer shifts as the view moves (--px, --py, --lift), and how far its shadow falls
 // from it (--sx, --sy). Nothing here is drawn again for that.
 import type { CSSProperties } from 'react'
 import { ViewportPortal } from '@xyflow/react'
@@ -23,10 +23,14 @@ const kindOf = (j: Joint) => (j.record as Hyperedge).kind as Floating
 
 /** Moves the plate's end of a leg, or of its shadow, while the other end stays: a shear, so that CSS can do it without drawing the leg again. */
 function lean({ card, plate, foot }: Leg, layer: number, by: 'p' | 's'): CSSProperties {
-  const [x, y] = [plate.x - card.x, plate.y - card.y], square = x * x + y * y || 1, rise = layer - foot
-  const [a, b] = [(x / square) * rise, (y / square) * rise], c = foot - (card.x * a + card.y * b)
-  const part = (axis: 'x' | 'y', times: number, plus = 0) => `calc(${plus} + var(--${by}${axis}) * ${times.toFixed(6)})`
-  return { transform: `matrix(${part('x', a, 1)}, ${part('y', a)}, ${part('x', b)}, ${part('y', b, 1)}, ${part('x', c)}, ${part('y', c)})` }
+  const [x, y] = [plate.x - card.x, plate.y - card.y], square = x * x + y * y || 1
+  const [a, b] = [x / square, y / square], c = -(card.x * a + card.y * b)
+  /** `times` of how far the plate's end moves beyond the other, and `foot` of how far that one does. */
+  const part = (axis: 'x' | 'y', times: number, plus = 0, foots = 0) => {
+    const shift = times * (layer - foot) + foots, lift = times * (layer * plate[axis] - foot * card[axis]) + foots * card[axis]
+    return `calc(${plus} + var(--${by}${axis}) * ${shift.toFixed(8)}${by === 'p' ? ` + var(--lift) * ${lift.toFixed(8)}` : ''})`
+  }
+  return { transform: `matrix(${part('x', a, 1)}, ${part('y', a)}, ${part('x', b)}, ${part('y', b, 1)}, ${part('x', c, 0, foot)}, ${part('y', c, 0, foot)})` }
 }
 const path = ({ card, control, plate, arrow }: Leg) => {
   const [from, to] = arrow ? [plate, card] : [card, plate]
@@ -62,7 +66,7 @@ export function Hyperedges({ plates }: { plates: Plate[] }) {
 
 function PlateOf({ joint: { id, record, layer }, at, look, open }: Plate) {
   const { hover, toggle } = useGraph(), kind = (record as Hyperedge).kind as Floating
-  const shift = (axis: string, by: number) => `calc(${by}px + var(--${axis}) * ${layer}px)`
+  const shift = (axis: string, by: number) => `calc(${by}px + (var(--${axis}) + var(--lift) * ${by}) * ${layer}px)`
   return <div className={`badge plate nopan ${look} ${open ? 'open' : ''} ${at ? '' : 'measuring'}`} data-link={id} onMouseEnter={() => hover(id)} onMouseLeave={() => hover()}
     style={{ color: TINTS[kind], zIndex: open ? undefined : 10 + layer, transform: at && `translate(-50%, -50%) translate(${shift('px', at.x)}, ${shift('py', at.y)})` }}>
     <button aria-expanded={open} title={open ? 'Hide details' : 'Show details'} onClick={() => toggle(id)}>{WORDS[kind]}{!open && <Dots of={[record.id]} />}</button>

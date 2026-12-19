@@ -82,7 +82,7 @@ What a card is shows in its shape, not only its colour:
 
 - The question in the middle is large and solid. Other questions are small outlined pills with dashed links.
 - Claims are filled, rounded and bold. The bar in them says how likely they are, see below.
-- Links and answers lie flat between the cards. All other hyperedges float above them: a plate with legs to each member, thicker the higher its weight. One that judges another floats a layer higher. They cast a shadow, and shift a little as the view moves, except for people who asked for less motion.
+- Links and answers lie flat between the cards. All other hyperedges float above them: a plate with legs to each member, thicker the higher its weight. One that judges another floats a layer higher. They cast a shadow, and move a little faster than the cards as the view moves, like something closer to you, except for people who asked for less motion.
 - Evidence is a plain slip with square corners, a bar on its left and its source underneath. If it has a visual, that runs in a square on top, and nobody has to open or start anything.
 
 To look around:

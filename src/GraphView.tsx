@@ -68,12 +68,12 @@ function useReveal(pane: React.RefObject<HTMLDivElement | null>) {
   return { reveal, back }
 }
 
-/** How far each layer shifts on the screen at most, in pixels. */
-const DEPTH = 18
+/** How much faster than the ground each layer moves, as if seen from above. */
+const LIFT = 0.06
 /** How far the shadow of each layer falls to the right and down, at full size. Zoomed out it shrinks less than the cards do, or it couldn't be seen. */
 const SHADOW = { x: 12, y: 20 }
 
-/** Shifts what floats above the cards a little as the view moves, so that it can be told from the ground. */
+/** Shows what floats above the cards in perspective, so that it moves against the ground as the view moves. */
 function useParallax(pane: React.RefObject<HTMLDivElement | null>) {
   return useCallback(({ x, y, zoom }: Viewport) => {
     const { current: element } = pane
@@ -82,9 +82,10 @@ function useParallax(pane: React.RefObject<HTMLDivElement | null>) {
     set('--sx', SHADOW.x / Math.sqrt(zoom))
     set('--sy', SHADOW.y / Math.sqrt(zoom))
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    // The middle of a graph is at 0, so nothing shifts while that is in the middle of the page.
-    set('--px', (Math.tanh(x / element.offsetWidth - 0.5) * DEPTH) / zoom)
-    set('--py', (Math.tanh(y / element.offsetHeight - 0.5) * DEPTH) / zoom)
+    // Whatever is in the middle of the page is seen from straight above, and the rest leans away from there.
+    element.style.setProperty('--lift', String(LIFT))
+    set('--px', ((x - element.offsetWidth / 2) / zoom) * LIFT)
+    set('--py', ((y - element.offsetHeight / 2) / zoom) * LIFT)
   }, [pane])
 }
 
