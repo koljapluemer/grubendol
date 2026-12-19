@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "wikipedia-en-piltdown-man",
+  "humanReadableRef": "Wikipedia (en), Piltdown Man",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Piltdown Man",
+    "freelink": "https://en.wikipedia.org/wiki/Piltdown_Man"
+  },
+  "rels": {}
+}

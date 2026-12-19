@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "england-2007-perry-kelvin",
+  "humanReadableRef": "England, Molnar & Richter (2007)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "John Perry's neglected critique of Kelvin's age for the Earth: A missed opportunity in geodynamics",
+    "doi": "10.1130/GSAT01701A.1"
+  },
+  "rels": {}
+}

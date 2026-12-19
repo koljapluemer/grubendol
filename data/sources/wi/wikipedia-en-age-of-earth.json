@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "wikipedia-en-age-of-earth",
+  "humanReadableRef": "Wikipedia (en), Age of Earth",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Age of Earth",
+    "freelink": "https://en.wikipedia.org/wiki/Age_of_Earth"
+  },
+  "rels": {}
+}

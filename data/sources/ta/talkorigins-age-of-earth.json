@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "talkorigins-age-of-earth",
+  "humanReadableRef": "TalkOrigins, The Age of the Earth",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "The Age of the Earth (TalkOrigins Archive FAQ)",
+    "freelink": "https://www.talkorigins.org/faqs/faq-age-of-earth.html"
+  },
+  "rels": {}
+}

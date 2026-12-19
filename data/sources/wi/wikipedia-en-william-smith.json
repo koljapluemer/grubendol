@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "wikipedia-en-william-smith",
+  "humanReadableRef": "Wikipedia (en), William Smith (geologist)",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "William Smith (geologist)",
+    "freelink": "https://en.wikipedia.org/wiki/William_Smith_(geologist)"
+  },
+  "rels": {}
+}
