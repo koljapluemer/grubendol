@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "schultz-1997-prediction-reward",
+  "humanReadableRef": "Schultz, Dayan & Montague (1997)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A neural substrate of prediction and reward",
+    "doi": "10.1126/science.275.5306.1593",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/9054347/"
+  },
+  "rels": {}
+}

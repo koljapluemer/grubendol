@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "dalley-2007-d2-impulsivity",
+  "humanReadableRef": "Dalley et al. (2007)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Nucleus accumbens D2/3 receptors predict trait impulsivity and cocaine reinforcement",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1892797/"
+  },
+  "rels": {}
+}

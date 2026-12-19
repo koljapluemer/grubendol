@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "volkow-2001-methamphetamine-d2",
+  "humanReadableRef": "Volkow et al. (2001)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Low level of brain dopamine D2 receptors in methamphetamine abusers: association with metabolism in the orbitofrontal cortex",
+    "doi": "10.1176/appi.ajp.158.12.2015"
+  },
+  "rels": {}
+}

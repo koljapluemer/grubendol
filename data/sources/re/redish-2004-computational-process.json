@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "redish-2004-computational-process",
+  "humanReadableRef": "Redish (2004)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Addiction as a computational process gone awry",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/15591205/"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "volkow-1999-d2-methylphenidate",
+  "humanReadableRef": "Volkow et al. (1999)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Prediction of reinforcing responses to psychostimulants in humans by brain dopamine D2 receptor levels",
+    "doi": "10.1176/ajp.156.9.1440"
+  },
+  "rels": {}
+}

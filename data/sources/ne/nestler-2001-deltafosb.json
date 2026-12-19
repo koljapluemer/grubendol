@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "nestler-2001-deltafosb",
+  "humanReadableRef": "Nestler, Barrot & Self (2001)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "ΔFosB: a sustained molecular switch for addiction",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC58680/"
+  },
+  "rels": {}
+}

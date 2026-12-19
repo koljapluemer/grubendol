@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "nutt-2015-dopamine-theory",
+  "humanReadableRef": "Nutt et al. (2015)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The dopamine theory of addiction: 40 years of highs and lows",
+    "doi": "10.1038/nrn3939"
+  },
+  "rels": {}
+}

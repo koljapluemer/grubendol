@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "nader-2006-d2-cocaine-monkeys",
+  "humanReadableRef": "Nader et al. (2006)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "PET imaging of dopamine D2 receptors during chronic cocaine self-administration in monkeys",
+    "doi": "10.1038/nn1737"
+  },
+  "rels": {}
+}
