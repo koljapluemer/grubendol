@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "meyer-2012-denisovan-genome",
+  "humanReadableRef": "Meyer et al. (2012)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A high-coverage genome sequence from an archaic Denisovan individual",
+    "doi": "10.1126/science.1224344"
+  },
+  "rels": {}
+}

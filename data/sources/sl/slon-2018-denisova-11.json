@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "slon-2018-denisova-11",
+  "humanReadableRef": "Slon et al. (2018)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The genome of the offspring of a Neanderthal mother and a Denisovan father",
+    "doi": "10.1038/s41586-018-0455-x"
+  },
+  "rels": {}
+}

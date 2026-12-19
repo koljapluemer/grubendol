@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "tsutaya-2025-penghu",
+  "humanReadableRef": "Tsutaya et al. (2025)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A male Denisovan mandible from Pleistocene Taiwan",
+    "doi": "10.1126/science.ads3888"
+  },
+  "rels": {}
+}

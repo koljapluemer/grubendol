@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "jacobs-2019-papuans",
+  "humanReadableRef": "Jacobs et al. (2019)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Multiple Deeply Divergent Denisovan Ancestries in Papuans",
+    "doi": "10.1016/j.cell.2019.02.035"
+  },
+  "rels": {}
+}

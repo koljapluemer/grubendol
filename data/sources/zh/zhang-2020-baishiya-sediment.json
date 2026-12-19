@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "zhang-2020-baishiya-sediment",
+  "humanReadableRef": "Zhang et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Denisovan DNA in Late Pleistocene sediments from Baishiya Karst Cave on the Tibetan Plateau",
+    "doi": "10.1126/science.abb6320"
+  },
+  "rels": {}
+}

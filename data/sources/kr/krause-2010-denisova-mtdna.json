@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "krause-2010-denisova-mtdna",
+  "humanReadableRef": "Krause et al. (2010)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The complete mitochondrial DNA genome of an unknown hominin from southern Siberia",
+    "doi": "10.1038/nature08976"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "demeter-2022-laos-molar",
+  "humanReadableRef": "Demeter et al. (2022)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A Middle Pleistocene Denisovan molar from the Annamite Chain of northern Laos",
+    "doi": "10.1038/s41467-022-29923-z"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "meyer-2016-sima-nuclear",
+  "humanReadableRef": "Meyer et al. (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Nuclear DNA sequences from the Middle Pleistocene Sima de los Huesos hominins",
+    "doi": "10.1038/nature17405"
+  },
+  "rels": {}
+}

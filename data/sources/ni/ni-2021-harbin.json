@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "ni-2021-harbin",
+  "humanReadableRef": "Ni et al. (2021)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Massive cranium from Harbin in northeastern China establishes a new Middle Pleistocene human lineage",
+    "doi": "10.1016/j.xinn.2021.100130"
+  },
+  "rels": {}
+}

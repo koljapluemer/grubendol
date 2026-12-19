@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "prufer-2014-altai-neanderthal",
+  "humanReadableRef": "Prüfer et al. (2014)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The complete genome sequence of a Neanderthal from the Altai Mountains",
+    "doi": "10.1038/nature12886"
+  },
+  "rels": {}
+}

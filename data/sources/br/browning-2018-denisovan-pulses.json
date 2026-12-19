@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "browning-2018-denisovan-pulses",
+  "humanReadableRef": "Browning et al. (2018)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Analysis of Human Sequence Data Reveals Two Pulses of Archaic Denisovan Admixture",
+    "doi": "10.1016/j.cell.2018.02.031"
+  },
+  "rels": {}
+}

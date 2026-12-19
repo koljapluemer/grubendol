@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "chen-2019-xiahe",
+  "humanReadableRef": "Chen et al. (2019)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A late Middle Pleistocene Denisovan mandible from the Tibetan Plateau",
+    "doi": "10.1038/s41586-019-1139-x"
+  },
+  "rels": {}
+}

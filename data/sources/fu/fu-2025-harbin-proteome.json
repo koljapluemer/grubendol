@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "fu-2025-harbin-proteome",
+  "humanReadableRef": "Fu et al. (2025), Science",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The proteome of the late Middle Pleistocene Harbin individual",
+    "doi": "10.1126/science.adu9677"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "douka-2019-denisova-ages",
+  "humanReadableRef": "Douka et al. (2019)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Age estimates for hominin fossils and the onset of the Upper Palaeolithic at Denisova Cave",
+    "doi": "10.1038/s41586-018-0870-z"
+  },
+  "rels": {}
+}

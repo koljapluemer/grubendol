@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "peyregne-2024-denisovans",
+  "humanReadableRef": "Peyrégne et al. (2024)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "More than a decade of genetic research on the Denisovans",
+    "doi": "10.1038/s41576-023-00643-4"
+  },
+  "rels": {}
+}
