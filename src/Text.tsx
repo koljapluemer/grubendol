@@ -1,7 +1,7 @@
 // A record's text, with the sources it names, and its language if that isn't the one asked for.
 import { createContext, useContext } from 'react'
 import { langOf } from './language.ts'
-import { partsOf, type Card } from './model.ts'
+import { inWords, partsOf, type Card } from './model.ts'
 import type { Sources } from './store.ts'
 
 /** The language the reader chose. */
@@ -18,9 +18,12 @@ function Tag({ card }: { card: Card }) {
   return lang !== wanted && <span className="lang" lang="en" title={`In ${nameOfLang(lang, 'en')}, because there is no ${nameOfLang(wanted, 'en')} translation`}>{lang}</span>
 }
 
+/** Only the words, such as for the title of the page. */
+export const plain = ({ card, sources }: Shown) => inWords(card.text, (key) => nameOf(key, sources))
+
 /** For places that can't hold a link, such as a button. */
 export const InWords = ({ card, sources }: Shown) =>
-  <span lang={langOf(card)}>{partsOf(card.text).map((part, i) => (i % 2 ? nameOf(part, sources) : part)).join('')}<Tag card={card} /></span>
+  <span lang={langOf(card)}>{plain({ card, sources })}<Tag card={card} /></span>
 
 /** Each source leads to its page, in a new tab so that the graph stays as it is. */
 export const Text = ({ card, sources }: Shown) => <span lang={langOf(card)}>{partsOf(card.text).map((part, i) =>

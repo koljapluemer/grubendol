@@ -4,6 +4,8 @@ A graph of what people know, believe and dispute, for any topic. It should stay 
 
 `npm install`, then `npm run dev` for the graph, `npm run check` for the records and `npm test` for the code. Needs Node 23.6 or later.
 
+`SITE_URL=https://example.org/graph npm run build` writes the whole site to `dist/`, as files for any static host, see [Pages](#pages).
+
 ## Records
 
 Every record is a JSON file of its own in `data/`, so it can be opened, edited, compared and linked to by itself.
@@ -132,7 +134,7 @@ What a card is shows in its shape, not only its colour:
 - Evidence is a plain slip with square corners and a bar on its left.
 - A source named in a text is underlined, and opens its page in a new tab.
 
-The list in the corner chooses the language of the texts, and is only there if there is more than one. A text that isn't there in that language shows in the next one that the browser asks for, or else in its original one, with a small tag such as `en`. The page's own buttons and hints are only in English so far.
+The list in the corner chooses the language of the texts, and is only there if there is more than one. The language is part of the address, so a shared link opens in it. A text that isn't there in that language shows in the next one that the browser asks for, or else in its original one, with a small tag such as `en`. The page's own buttons and hints are only in English so far.
 
 To look around:
 
@@ -140,6 +142,20 @@ To look around:
 - Click the arrow in a card's corner, or a label or plate, to open it in place, and again to close it. Open ones add only what the graph doesn't show: how people rated it, and its history in git. Several can be open at once. If the text is too small to read, the view zooms in, and back out once all are closed.
 - Escape, or a click on the background, closes all that are open.
 - Click a connected question to move it to the middle.
+
+### Pages
+
+| Address | Shows |
+|---|---|
+| `/` | Leads on to the language that the reader chose before, or else the first that their browser asks for |
+| `/de/` | The broad questions, in German |
+| `/de/question/<id>.html` | One question, in German |
+| `/source/<key>.html` | One source |
+
+- **Each page says what it is about**, for search engines and for shared links: a title, a description and its other languages. The description of a question lists its possible answers, the likeliest first. The words around them are in `src/language.ts`. Without scripts, a page lists the answers and the connected questions.
+- **A question that isn't translated** has a page in every language, but names the one in its original language as the real one.
+- **Each question has a picture**, which shows in shared links, and on the start page for the broad ones. `tools/previews.ts` takes them of the finished site as the last step of the build, with Google Chrome or whatever Chromium the variable `CHROME` leads to. Of a large graph, it shows the middle. They aren't kept in git. `npm run dev` shows those of the last build.
+- **`SITE_URL` has to be the real address.** Pictures in shared links, the addresses of other languages and `sitemap.xml` only work with full addresses, so a build without it leaves them out and says so.
 
 ### How likely
 

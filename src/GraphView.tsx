@@ -32,6 +32,8 @@ function useHovered(): [string | undefined, (id?: string) => void] {
 /** Below this zoom, text is too small to read, so opening a card zooms in. */
 const READABLE = 0.7
 const MARGIN = 32
+/** A small picture of the page shows the middle of a large graph, rather than all of it too small to make out. */
+const PICTURED = 0.6
 
 /** Moves the view no more than it takes to show something. */
 function useReveal(pane: React.RefObject<HTMLDivElement | null>) {
@@ -104,7 +106,7 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
   const pane = useRef<HTMLDivElement>(null)
   const [hovered, hover] = useHovered()
   const [shown, setShown] = useState(false)
-  const { fitView } = useReactFlow()
+  const { fitView, getZoom, setCenter } = useReactFlow()
   const { reveal, back } = useReveal(pane)
 
   // Set directly, because drawing everything again on each step of a zoom would be slow.
@@ -138,9 +140,14 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
   useEffect(() => {
     if (!ready) return
     let current = true
-    const frame = requestAnimationFrame(() => void fitView({ padding: '32px' }).then(() => { if (current) setShown(true) }))
+    const frame = requestAnimationFrame(() => void (async () => {
+      await fitView({ padding: '32px' })
+      const { x, y } = centerOf(layout.boxes.get(middle)!)
+      if (document.documentElement.classList.contains('preview') && getZoom() < PICTURED) await setCenter(x, y, { zoom: PICTURED })
+      if (current) setShown(true)
+    })())
     return () => { current = false; cancelAnimationFrame(frame) }
-  }, [ready, fitView])
+  }, [ready, fitView, getZoom, setCenter])
 
   // Unfolded cards are measured in the same way, and then find a place.
   useEffect(() => {

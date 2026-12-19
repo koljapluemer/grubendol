@@ -50,7 +50,7 @@ test('files in the wrong place, written in another way or without a record are r
 test('a source\'s page shows what it is connected to, in both directions, and what names it', async () => {
   const data: Data = { records: [question, book, chapter], ratings: [], phrases: [], translations: [], history: {} }
   const pages = await sourcePages(data)
-  const [one, other] = [pages.get('book-1900')!, pages.get('chapter-1900')!]
+  const [one, other] = [pages.get('source/book-1900.html')!, pages.get('source/chapter-1900.html')!]
   assert.ok(one.includes('<dt>Peer reviewed</dt><dd>No</dd>') && !one.includes('Citable') && !other.includes('Peer reviewed'))
   assert.match(one, /<h1>Ada &#38; Ben \(1900\)<\/h1>/)
   assert.match(one, /<a href="chapter-1900\.html">Ben \(1900\)<\/a> is a chapter in this/)

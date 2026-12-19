@@ -83,6 +83,8 @@ export const restsOn = (e: Entry): string[] =>
 export const KEY = /^[a-z0-9]+(-[a-z0-9]+)*$/
 /** A text cut at the sources it names: every second part is a key. */
 export const partsOf = (text: string) => text.split(/\[\[([^[\]]*)\]\]/)
+/** A text with the sources it names written out. */
+export const inWords = (text: string, nameOf: (key: string) => string) => partsOf(text).map((part, i) => (i % 2 ? nameOf(part) : part)).join('')
 /** The keys of the sources a record names in its text. */
 export const citedIn = (e: Entry): string[] => (e.type === 'question' || e.type === 'assertion' ? partsOf(e.text).filter((_, i) => i % 2) : [])
 
