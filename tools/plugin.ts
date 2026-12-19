@@ -10,8 +10,8 @@ import { filled, siteOf } from './site.ts'
 
 const ID = '\0graph-data'
 
-/** `site` is the full address that the pages will have, if it is known. */
-export function graphData(dir: string, site?: string): Plugin {
+/** `site` is the full address that the pages will have. */
+export function graphData(dir: string, site: string): Plugin {
   const load = (): Data => { const { problems: _, ...data } = readData(dir); return { ...data, history: historyOf(dir) } }
   let config: ResolvedConfig
   return {
@@ -32,10 +32,8 @@ export function graphData(dir: string, site?: string): Plugin {
         index.source = root()
         const sources = await sourcePages(data, site)
         for (const [address, source] of sources) emit(address, source)
-        if (site) {
-          emit('sitemap.xml', sitemap([...sources.keys()]))
-          emit('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site}sitemap.xml\n`)
-        } else this.warn('SITE_URL is not set, so there are no preview images in shared links, no canonical addresses and no sitemap.')
+        emit('sitemap.xml', sitemap([...sources.keys()]))
+        emit('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site}sitemap.xml\n`)
       },
     },
     configureServer(server) {

@@ -4,7 +4,7 @@ A graph of what people know, believe and dispute, for any topic. It should stay 
 
 `npm install`, then `npm run dev` for the graph, `npm run check` for the records and `npm test` for the code. Needs Node 23.6 or later.
 
-`SITE_URL=https://example.org/graph npm run build` writes the whole site to `dist/`, as files for any static host, see [Pages](#pages).
+The graph is at [grubendol.koljasam.com](https://grubendol.koljasam.com). `npm run build` writes the whole site to `dist/`, as files for any static host, see [Pages](#pages).
 
 ## Records
 
@@ -155,7 +155,7 @@ To look around:
 - **Each page says what it is about**, for search engines and for shared links: a title, a description and its other languages. The description of a question lists its possible answers, the likeliest first. The words around them are in `src/language.ts`. Without scripts, a page lists the answers and the connected questions.
 - **A question that isn't translated** has a page in every language, but names the one in its original language as the real one.
 - **Each question has a picture**, which shows in shared links, and on the start page for the broad ones. `tools/previews.ts` takes them of the finished site as the last step of the build, with Google Chrome or whatever Chromium the variable `CHROME` leads to. Of a large graph, it shows the middle. They aren't kept in git. `npm run dev` shows those of the last build.
-- **`SITE_URL` has to be the real address.** Pictures in shared links, the addresses of other languages and `sitemap.xml` only work with full addresses, so a build without it leaves them out and says so.
+- **A site at another address** has to be built with it, as in `SITE_URL=https://example.org/graph npm run build`. Pictures in shared links, the addresses of other languages and `sitemap.xml` only work with the real one.
 
 ### How likely
 
