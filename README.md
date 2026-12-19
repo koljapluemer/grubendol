@@ -1,4 +1,4 @@
-# Belief graph
+# grubendol
 
 A graph of what people know, believe and dispute, for any topic. It should stay readable for humans and, one day, hold all of human knowledge.
 

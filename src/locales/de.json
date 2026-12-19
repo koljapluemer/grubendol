@@ -1,6 +1,6 @@
 {
-  "name": "Belief graph",
-  "title": "{{text}} – Belief graph",
+  "name": "grubendol",
+  "title": "{{text}} – grubendol",
   "about": "Was Menschen wissen, glauben und bestreiten, als Graph: Fragen, ihre möglichen Antworten und was für und gegen jede spricht.",
   "answers_one": "Eine mögliche Antwort: {{answers}}",
   "answers_other": "{{count}} mögliche Antworten: {{answers}}",
@@ -50,7 +50,7 @@
     "fit": "Alles anzeigen"
   },
   "source": {
-    "unnamed": "Eine Quelle im Belief graph.",
+    "unnamed": "Eine Quelle auf grubendol.",
     "namedInTexts": "Genannt in: {{texts}}",
     "findMe": {
       "canonicalName": "Voller Name",

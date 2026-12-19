@@ -1,6 +1,6 @@
 {
-  "name": "Belief graph",
-  "title": "{{text}} – Belief graph",
+  "name": "grubendol",
+  "title": "{{text}} – grubendol",
   "about": "What people know, believe and dispute, as a graph: questions, their possible answers, and what speaks for and against each.",
   "answers_one": "One possible answer: {{answers}}",
   "answers_other": "{{count}} possible answers: {{answers}}",
@@ -50,7 +50,7 @@
     "fit": "Show everything"
   },
   "source": {
-    "unnamed": "A source in the belief graph.",
+    "unnamed": "A source on grubendol.",
     "namedInTexts": "Named in: {{texts}}",
     "findMe": {
       "canonicalName": "Full name",

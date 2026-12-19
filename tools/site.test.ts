@@ -25,9 +25,9 @@ test('an address leads back to its page', () => {
 
 test('a question\'s page says what it is about, in its language', async () => {
   const en = await headAt('en', 1), de = await headAt('de', 1)
-  assert.ok(en.includes('<title>Is &#34;&#60;b&#62;&#34; in Ada &#38; Ben safe? – Belief graph</title>'))
+  assert.ok(en.includes('<title>Is &#34;&#60;b&#62;&#34; in Ada &#38; Ben safe? – grubendol</title>'))
   assert.ok(en.includes('name="description" content="One possible answer: it is, for $&#38; and more"'))
-  assert.ok(de.includes('<title>Ist Ada &#38; Ben sicher? – Belief graph</title>') && de.includes('content="Eine mögliche Antwort: '))
+  assert.ok(de.includes('<title>Ist Ada &#38; Ben sicher? – grubendol</title>') && de.includes('content="Eine mögliche Antwort: '))
   assert.ok(de.includes(`rel="canonical" href="${SITE}de/question/${id(1)}.html"`))
   assert.ok(de.includes(`property="og:image" content="${SITE}preview/de/${id(1)}.jpg"`))
   for (const [lang, at] of [['en', 'en'], ['de', 'de'], ['x-default', 'en']]) assert.ok(de.includes(`hreflang="${lang}" href="${SITE}${at}/question/${id(1)}.html"`))
