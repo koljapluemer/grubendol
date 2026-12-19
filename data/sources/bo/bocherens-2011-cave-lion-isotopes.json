@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "bocherens-2011-cave-lion-isotopes",
+  "humanReadableRef": "Bocherens et al. (2011)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Isotopic evidence for dietary ecology of cave lion (Panthera spelaea) in North-Western Europe: Prey choice, competition and implications for extinction",
+    "doi": "10.1016/j.quaint.2011.02.023"
+  },
+  "rels": {}
+}

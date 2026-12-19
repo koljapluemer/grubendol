@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "bocherens-2010-carnivore-isotopes",
+  "humanReadableRef": "Bocherens (2010), EGU abstract",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Stable isotopes in collagen and Late Quaternary carnivore palaeoecology",
+    "freelink": "https://meetingorganizer.copernicus.org/EGU2010/EGU2010-4583.pdf"
+  },
+  "rels": {}
+}

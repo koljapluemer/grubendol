@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "diedrich-2013-cave-bear-predation",
+  "humanReadableRef": "Diedrich (2013)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Extinctions of Late Ice Age Cave Bears as a Result of Climate/Habitat Change and Large Carnivore Lion/Hyena/Wolf Predation Stress in Europe",
+    "doi": "10.1155/2013/138319"
+  },
+  "rels": {}
+}

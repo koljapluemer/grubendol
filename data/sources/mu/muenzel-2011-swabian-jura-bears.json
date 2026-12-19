@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "muenzel-2011-swabian-jura-bears",
+  "humanReadableRef": "Münzel et al. (2011)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Pleistocene bears in the Swabian Jura (Germany): Genetic replacement, ecological displacement, extinctions and survival",
+    "doi": "10.1016/j.quaint.2011.03.060"
+  },
+  "rels": {}
+}
