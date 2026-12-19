@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "hendy-2018-ancient-proteins",
+  "humanReadableRef": "Hendy et al. (2018)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A guide to ancient protein studies",
+    "doi": "10.1038/s41559-018-0510-x"
+  },
+  "rels": {}
+}

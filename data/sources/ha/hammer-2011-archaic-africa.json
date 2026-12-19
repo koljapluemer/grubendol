@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "hammer-2011-archaic-africa",
+  "humanReadableRef": "Hammer et al. (2011)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Genetic evidence for archaic admixture in Africa",
+    "doi": "10.1073/pnas.1109300108"
+  },
+  "rels": {}
+}

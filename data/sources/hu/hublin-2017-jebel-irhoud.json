@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "hublin-2017-jebel-irhoud",
+  "humanReadableRef": "Hublin et al. (2017)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "New fossils from Jebel Irhoud, Morocco and the pan-African origin of Homo sapiens",
+    "doi": "10.1038/nature22336"
+  },
+  "rels": {}
+}

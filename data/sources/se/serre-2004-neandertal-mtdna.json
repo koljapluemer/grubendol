@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "serre-2004-neandertal-mtdna",
+  "humanReadableRef": "Serre et al. (2004)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "No evidence of Neandertal mtDNA contribution to early modern humans",
+    "doi": "10.1371/journal.pbio.0020057"
+  },
+  "rels": {}
+}

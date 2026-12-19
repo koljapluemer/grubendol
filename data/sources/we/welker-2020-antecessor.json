@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "welker-2020-antecessor",
+  "humanReadableRef": "Welker et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The dental proteome of Homo antecessor",
+    "doi": "10.1038/s41586-020-2153-8"
+  },
+  "rels": {}
+}

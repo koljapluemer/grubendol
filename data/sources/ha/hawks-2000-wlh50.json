@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "hawks-2000-wlh50",
+  "humanReadableRef": "Hawks et al. (2000)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "An Australasian test of the recent African origin theory using the WLH-50 calvarium",
+    "doi": "10.1006/jhev.1999.0384"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "madupe-2025-paranthropus",
+  "humanReadableRef": "Madupe et al. (2025)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Enamel proteins reveal biological sex and genetic variability in southern African Paranthropus",
+    "doi": "10.1126/science.adt9539"
+  },
+  "rels": {}
+}

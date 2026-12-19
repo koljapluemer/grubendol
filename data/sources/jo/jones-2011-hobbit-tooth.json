@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "jones-2011-hobbit-tooth",
+  "humanReadableRef": "Jones (2011), Nature News",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Researchers to drill for ancient DNA in 'hobbit' tooth",
+    "doi": "10.1038/news.2011.702",
+    "freelink": "https://www.scientificamerican.com/article/researchers-to-drill-for-hobbit/"
+  },
+  "rels": {}
+}

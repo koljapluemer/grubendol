@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "plagnol-wall-2006-ancestral-structure",
+  "humanReadableRef": "Plagnol & Wall (2006)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Possible ancestral structure in human populations",
+    "doi": "10.1371/journal.pgen.0020105"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "cann-1987-mitochondrial",
+  "humanReadableRef": "Cann et al. (1987)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Mitochondrial DNA and human evolution",
+    "doi": "10.1038/325031a0"
+  },
+  "rels": {}
+}

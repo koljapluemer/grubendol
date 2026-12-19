@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "teixeira-2021-isea",
+  "humanReadableRef": "Teixeira et al. (2021)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Widespread Denisovan ancestry in Island Southeast Asia but no evidence of substantial super-archaic hominin admixture",
+    "doi": "10.1038/s41559-021-01408-0"
+  },
+  "rels": {}
+}

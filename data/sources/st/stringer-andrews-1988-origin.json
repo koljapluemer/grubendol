@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "stringer-andrews-1988-origin",
+  "humanReadableRef": "Stringer & Andrews (1988)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Genetic and fossil evidence for the origin of modern humans",
+    "doi": "10.1126/science.3125610"
+  },
+  "rels": {}
+}

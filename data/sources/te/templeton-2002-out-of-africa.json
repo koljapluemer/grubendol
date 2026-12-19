@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "templeton-2002-out-of-africa",
+  "humanReadableRef": "Templeton (2002)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Out of Africa again and again",
+    "doi": "10.1038/416045a"
+  },
+  "rels": {}
+}
