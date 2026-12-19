@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "hatoum-2023-addiction-risk-factor",
+  "humanReadableRef": "Hatoum et al. (2023)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Multivariate genome-wide association meta-analysis of over 1 million subjects identifies loci underlying multiple substance use disorders",
+    "doi": "10.1038/s44220-023-00034-y"
+  },
+  "rels": {}
+}

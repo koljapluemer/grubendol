@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "bierut-2008-nicotinic-receptors",
+  "humanReadableRef": "Bierut et al. (2008)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Variants in nicotinic receptors and risk for nicotine dependence",
+    "doi": "10.1176/appi.ajp.2008.07111711"
+  },
+  "rels": {}
+}

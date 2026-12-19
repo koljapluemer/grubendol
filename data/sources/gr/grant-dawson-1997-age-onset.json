@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "grant-dawson-1997-age-onset",
+  "humanReadableRef": "Grant & Dawson (1997)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Age at onset of alcohol use and its association with DSM-IV alcohol abuse and dependence: results from the National Longitudinal Alcohol Epidemiologic Survey",
+    "bestlink": "https://ghdx.healthdata.org/record/age-onset-alcohol-use-and-its-association-dsm-iv-alcohol-abuse-and-dependence-results"
+  },
+  "rels": {}
+}

@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "walters-2018-alcohol-dependence-gwas",
+  "humanReadableRef": "Walters et al. (2018)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Transancestral GWAS of alcohol dependence reveals common genetic underpinnings with psychiatric disorders",
+    "doi": "10.1038/s41593-018-0275-1",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6430207/"
+  },
+  "rels": {}
+}

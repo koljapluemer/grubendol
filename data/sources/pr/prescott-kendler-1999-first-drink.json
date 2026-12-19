@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "prescott-kendler-1999-first-drink",
+  "humanReadableRef": "Prescott & Kendler (1999)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Age at first drink and risk for alcoholism: a noncausal association",
+    "bestlink": "https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/47956275"
+  },
+  "rels": {}
+}
