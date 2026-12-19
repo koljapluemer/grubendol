@@ -1,0 +1,14 @@
+{
+  "type": "source",
+  "key": "norman-2009-against-decay-sun",
+  "humanReadableRef": "Norman et al. (2009)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Evidence against correlations between nuclear decay rates and Earth-Sun distance",
+    "freelink": "https://escholarship.org/content/qt6sz921hn/qt6sz921hn.pdf"
+  },
+  "rels": {
+    "jenkins-2009-decay-earth-sun": "is a reply to"
+  }
+}

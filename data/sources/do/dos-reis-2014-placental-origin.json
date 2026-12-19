@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "dos-reis-2014-placental-origin",
+  "humanReadableRef": "dos Reis, Donoghue & Yang (2014)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Neither phylogenomic nor palaeontological data support a Palaeogene origin of placental mammals",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3917342"
+  },
+  "rels": {}
+}

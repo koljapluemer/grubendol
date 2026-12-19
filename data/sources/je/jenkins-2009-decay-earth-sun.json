@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "jenkins-2009-decay-earth-sun",
+  "humanReadableRef": "Jenkins et al. (2009)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Evidence of correlations between nuclear decay rates and Earth-Sun distance",
+    "freelink": "https://arxiv.org/abs/0808.3283",
+    "bestlink": "https://ui.adsabs.harvard.edu/abs/2009APh....32...42J/abstract"
+  },
+  "rels": {}
+}
