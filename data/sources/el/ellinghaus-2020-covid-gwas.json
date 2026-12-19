@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "ellinghaus-2020-covid-gwas",
+  "humanReadableRef": "Ellinghaus et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Genomewide Association Study of Severe Covid-19 with Respiratory Failure",
+    "doi": "10.1056/NEJMoa2020283"
+  },
+  "rels": {}
+}

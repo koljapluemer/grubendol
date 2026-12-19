@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "wei-2023-lingering",
+  "humanReadableRef": "Wei et al. (2023)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The lingering effects of Neanderthal introgression on human complex traits",
+    "doi": "10.7554/eLife.80757"
+  },
+  "rels": {}
+}

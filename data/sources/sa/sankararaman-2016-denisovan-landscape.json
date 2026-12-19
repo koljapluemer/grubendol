@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "sankararaman-2016-denisovan-landscape",
+  "humanReadableRef": "Sankararaman et al. (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Combined Landscape of Denisovan and Neanderthal Ancestry in Present-Day Humans",
+    "doi": "10.1016/j.cub.2016.03.037"
+  },
+  "rels": {}
+}

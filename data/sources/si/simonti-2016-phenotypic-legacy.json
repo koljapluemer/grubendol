@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "simonti-2016-phenotypic-legacy",
+  "humanReadableRef": "Simonti et al. (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The phenotypic legacy of admixture between modern humans and Neandertals",
+    "doi": "10.1126/science.aad2149"
+  },
+  "rels": {}
+}

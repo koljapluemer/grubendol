@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "juric-2016-selection",
+  "humanReadableRef": "Juric et al. (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Strength of Selection against Neanderthal Introgression",
+    "doi": "10.1371/journal.pgen.1006340"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "zhang-2021-epas1-history",
+  "humanReadableRef": "Zhang et al. (2021)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The history and evolution of the Denisovan-EPAS1 haplotype in Tibetans",
+    "doi": "10.1073/pnas.2020803118"
+  },
+  "rels": {}
+}

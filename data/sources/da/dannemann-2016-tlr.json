@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "dannemann-2016-tlr",
+  "humanReadableRef": "Dannemann et al. (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Introgression of Neandertal- and Denisovan-like Haplotypes Contributes to Adaptive Variation in Human Toll-like Receptors",
+    "doi": "10.1016/j.ajhg.2015.11.015"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "yi-2010-tibetan-exomes",
+  "humanReadableRef": "Yi et al. (2010)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Sequencing of 50 human exomes reveals adaptation to high altitude",
+    "doi": "10.1126/science.1190371"
+  },
+  "rels": {}
+}

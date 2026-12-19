@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "sankararaman-2014-landscape",
+  "humanReadableRef": "Sankararaman et al. (2014)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The genomic landscape of Neanderthal ancestry in present-day humans",
+    "doi": "10.1038/nature12961"
+  },
+  "rels": {}
+}

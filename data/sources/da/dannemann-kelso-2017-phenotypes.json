@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "dannemann-kelso-2017-phenotypes",
+  "humanReadableRef": "Dannemann & Kelso (2017)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Contribution of Neanderthals to Phenotypic Variation in Modern Humans",
+    "doi": "10.1016/j.ajhg.2017.09.010"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "mcarthur-2021-heritability",
+  "humanReadableRef": "McArthur et al. (2021)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Quantifying the contribution of Neanderthal introgression to the heritability of complex traits",
+    "doi": "10.1038/s41467-021-24582-y"
+  },
+  "rels": {}
+}

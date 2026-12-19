@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "harris-nielsen-2016-cost",
+  "humanReadableRef": "Harris & Nielsen (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Genetic Cost of Neanderthal Introgression",
+    "doi": "10.1534/genetics.116.186890"
+  },
+  "rels": {}
+}

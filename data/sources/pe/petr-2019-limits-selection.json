@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "petr-2019-limits-selection",
+  "humanReadableRef": "Petr et al. (2019)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Limits of long-term selection against Neandertal introgression",
+    "doi": "10.1073/pnas.1814338116"
+  },
+  "rels": {}
+}

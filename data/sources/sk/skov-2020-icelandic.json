@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "skov-2020-icelandic",
+  "humanReadableRef": "Skov et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The nature of Neanderthal introgression revealed by 27,566 Icelandic genomes",
+    "doi": "10.1038/s41586-020-2225-9"
+  },
+  "rels": {}
+}

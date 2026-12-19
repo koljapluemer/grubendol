@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "zeberg-paabo-2020-covid-risk",
+  "humanReadableRef": "Zeberg & Pääbo (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The major genetic risk factor for severe COVID-19 is inherited from Neanderthals",
+    "doi": "10.1038/s41586-020-2818-3"
+  },
+  "rels": {}
+}

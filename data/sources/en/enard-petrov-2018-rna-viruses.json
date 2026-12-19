@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "enard-petrov-2018-rna-viruses",
+  "humanReadableRef": "Enard & Petrov (2018)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Evidence that RNA Viruses Drove Adaptive Introgression between Neanderthals and Modern Humans",
+    "doi": "10.1016/j.cell.2018.08.034"
+  },
+  "rels": {}
+}

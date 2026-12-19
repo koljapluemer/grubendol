@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "abi-rached-2011-hla",
+  "humanReadableRef": "Abi-Rached et al. (2011)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The shaping of modern human immune systems by multiregional admixture with archaic humans",
+    "doi": "10.1126/science.1209202"
+  },
+  "rels": {}
+}

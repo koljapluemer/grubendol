@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "zeberg-2020-pain",
+  "humanReadableRef": "Zeberg et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A Neanderthal Sodium Channel Increases Pain Sensitivity in Present-Day Humans",
+    "doi": "10.1016/j.cub.2020.06.045"
+  },
+  "rels": {}
+}
