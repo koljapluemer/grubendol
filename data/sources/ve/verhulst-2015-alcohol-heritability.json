@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "verhulst-2015-alcohol-heritability",
+  "humanReadableRef": "Verhulst, Neale & Kendler (2015)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The heritability of alcohol use disorders: a meta-analysis of twin and adoption studies",
+    "doi": "10.1017/S0033291714002165"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "leshner-1997-brain-disease",
+  "humanReadableRef": "Leshner (1997)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Addiction is a brain disease, and it matters",
+    "doi": "10.1126/science.278.5335.45"
+  },
+  "rels": {}
+}

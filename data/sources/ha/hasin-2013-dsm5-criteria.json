@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "hasin-2013-dsm5-criteria",
+  "humanReadableRef": "Hasin et al. (2013)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "DSM-5 Criteria for Substance Use Disorders: Recommendations and Rationale",
+    "doi": "10.1176/appi.ajp.2013.12060782"
+  },
+  "rels": {}
+}

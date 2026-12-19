@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "hall-2015-brain-disease-model",
+  "humanReadableRef": "Hall, Carter & Forlini (2015)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The brain disease model of addiction: is it supported by the evidence and has it delivered on its promises?",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/26359616/"
+  },
+  "rels": {}
+}

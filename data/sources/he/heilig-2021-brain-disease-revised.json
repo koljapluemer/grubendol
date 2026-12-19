@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "heilig-2021-brain-disease-revised",
+  "humanReadableRef": "Heilig et al. (2021)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Addiction as a brain disease revised: why it still matters, and the need for consilience",
+    "doi": "10.1038/s41386-020-00950-y",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8357831/"
+  },
+  "rels": {}
+}
