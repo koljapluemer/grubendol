@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "richter-2017-jebel-irhoud",
+  "humanReadableRef": "Richter et al. (2017)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The age of the hominin fossils from Jebel Irhoud, Morocco, and the origins of the Middle Stone Age",
+    "doi": "10.1038/nature22335"
+  },
+  "rels": {}
+}

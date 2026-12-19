@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "dirks-2017-naledi-age",
+  "humanReadableRef": "Dirks et al. (2017)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The age of Homo naledi and associated sediments in the Rising Star Cave, South Africa",
+    "doi": "10.7554/eLife.24231"
+  },
+  "rels": {}
+}
