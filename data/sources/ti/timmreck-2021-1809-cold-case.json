@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "timmreck-2021-1809-cold-case",
+  "humanReadableRef": "Timmreck et al. (2021)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The unidentified eruption of 1809: a climatic cold case",
+    "doi": "10.5194/cp-17-1455-2021"
+  },
+  "rels": {}
+}

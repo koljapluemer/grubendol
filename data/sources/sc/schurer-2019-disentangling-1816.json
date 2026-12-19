@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "schurer-2019-disentangling-1816",
+  "humanReadableRef": "Schurer et al. (2019)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Disentangling the causes of the 1816 European year without a summer",
+    "doi": "10.1088/1748-9326/ab3a10"
+  },
+  "rels": {}
+}

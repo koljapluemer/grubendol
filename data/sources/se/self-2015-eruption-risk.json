@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "self-2015-eruption-risk",
+  "humanReadableRef": "Self & Gertisser (2015)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Tying down eruption risk",
+    "doi": "10.1038/ngeo2403"
+  },
+  "rels": {}
+}

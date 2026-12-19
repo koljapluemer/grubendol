@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "guevara-murua-2014-unknown-eruption",
+  "humanReadableRef": "Guevara-Murua et al. (2014)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Observations of a stratospheric aerosol veil from a tropical volcanic eruption in December 1808: is this the Unknown ∼1809 eruption?",
+    "doi": "10.5194/cp-10-1707-2014"
+  },
+  "rels": {}
+}

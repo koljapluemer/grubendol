@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "cole-dai-2009-cold-decade",
+  "humanReadableRef": "Cole-Dai et al. (2009)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Cold decade (AD 1810–1819) caused by Tambora (1815) and another (1809) stratospheric volcanic eruption",
+    "doi": "10.1029/2009GL040882"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "luterbacher-2015-year-without-summer",
+  "humanReadableRef": "Luterbacher & Pfister (2015)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The year without a summer",
+    "doi": "10.1038/ngeo2404"
+  },
+  "rels": {}
+}

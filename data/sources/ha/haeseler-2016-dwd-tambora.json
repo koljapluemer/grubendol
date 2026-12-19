@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "haeseler-2016-dwd-tambora",
+  "humanReadableRef": "Haeseler, Deutscher Wetterdienst (2016)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Der Ausbruch des Vulkans Tambora in Indonesien im Jahr 1815 und seine weltweiten Folgen, insbesondere das „Jahr ohne Sommer“ 1816",
+    "freelink": "https://www.dwd.de/DE/leistungen/besondereereignisse/verschiedenes/20170727_tambora_1816_global.html"
+  },
+  "rels": {}
+}
