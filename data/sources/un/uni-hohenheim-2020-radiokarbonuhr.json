@@ -1,0 +1,14 @@
+{
+  "type": "source",
+  "key": "uni-hohenheim-2020-radiokarbonuhr",
+  "humanReadableRef": "Universität Hohenheim (2020), Radiokarbonuhr",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "C14-Methode: Forscherteam eicht Radiokarbonuhr zur Altersfeststellung neu",
+    "freelink": "https://idw-online.de/de/news752610"
+  },
+  "rels": {
+    "reimer-2020-intcal20": "is a press release about"
+  }
+}

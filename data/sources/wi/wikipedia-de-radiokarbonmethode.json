@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "wikipedia-de-radiokarbonmethode",
+  "humanReadableRef": "Wikipedia (de), Radiokarbonmethode",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Radiokarbonmethode",
+    "freelink": "https://de.wikipedia.org/wiki/Radiokarbonmethode"
+  },
+  "rels": {}
+}

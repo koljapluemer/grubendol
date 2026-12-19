@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "arnold-libby-1949-known-age",
+  "humanReadableRef": "Arnold & Libby (1949)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Age Determinations by Radiocarbon Content: Checks with Samples of Known Age. Science 110, 678–680",
+    "freelink": "https://caeno.org/images/Libby_Science_1949.pdf"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "bertsche-2008-rate-radiocarbon",
+  "humanReadableRef": "Bertsche (2008)",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "RATE's Radiocarbon: Intrinsic or Contamination?",
+    "freelink": "https://talkorigins.org/faqs/rate-critique.html"
+  },
+  "rels": {}
+}

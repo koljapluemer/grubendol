@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "higham-2011-older-than-they-look",
+  "humanReadableRef": "Higham (2011)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "European Middle and Upper Palaeolithic radiocarbon dates are often older than they look: problems with previous dates and some remedies",
+    "doi": "10.1017/S0003598X00067570"
+  },
+  "rels": {}
+}
