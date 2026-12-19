@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "clark-2012-gambling-d2",
+  "humanReadableRef": "Clark et al. (2012)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Striatal dopamine D2/D3 receptor binding in pathological gambling is correlated with mood-related impulsivity",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3438449/"
+  },
+  "rels": {}
+}

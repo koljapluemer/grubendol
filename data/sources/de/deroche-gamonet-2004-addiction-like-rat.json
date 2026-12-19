@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "deroche-gamonet-2004-addiction-like-rat",
+  "humanReadableRef": "Deroche-Gamonet, Belin & Piazza (2004)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Evidence for addiction-like behavior in the rat",
+    "doi": "10.1126/science.1099020"
+  },
+  "rels": {}
+}

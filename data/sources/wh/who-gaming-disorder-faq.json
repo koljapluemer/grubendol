@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "who-gaming-disorder-faq",
+  "humanReadableRef": "WHO: Gaming disorder (FAQ)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Frequently Asked Questions: Gaming disorder",
+    "bestlink": "https://www.who.int/standards/classifications/frequently-asked-questions/gaming-disorder"
+  },
+  "rels": {}
+}
