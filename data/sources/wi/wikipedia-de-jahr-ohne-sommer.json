@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "wikipedia-de-jahr-ohne-sommer",
+  "humanReadableRef": "Wikipedia (de): Jahr ohne Sommer",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Jahr ohne Sommer",
+    "freelink": "https://de.wikipedia.org/wiki/Jahr_ohne_Sommer"
+  },
+  "rels": {}
+}

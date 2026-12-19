@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "priesner-1985-ndb-liebig",
+  "humanReadableRef": "Priesner, Neue Deutsche Biographie (1985)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Liebig, Justus Freiherr von",
+    "freelink": "https://www.deutsche-biographie.de/sfz51200.html"
+  },
+  "rels": {}
+}

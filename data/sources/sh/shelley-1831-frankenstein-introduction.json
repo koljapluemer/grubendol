@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "shelley-1831-frankenstein-introduction",
+  "humanReadableRef": "Mary Shelley, introduction to Frankenstein (1831)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Frankenstein; or, The Modern Prometheus. Introduction to the edition of 1831",
+    "freelink": "https://standardebooks.org/ebooks/mary-shelley/frankenstein/text/introduction"
+  },
+  "rels": {}
+}
