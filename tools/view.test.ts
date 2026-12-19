@@ -6,7 +6,7 @@ import { closeAll, contentsOf, fold, measure, toggle, unfold, viewOf, type View 
 const card = (id: string) => ({ id, type: id === 'q' ? 'question' : 'assertion' })
 const links = (...pairs: string[]) => pairs.map((p) => ({ id: p, from: [p[0]], to: [p[1]], cards: [...p], layer: 0 }))
 const around = (nodes: string, ...pairs: string[]) =>
-  ({ nodes: [...nodes].map(card), joints: links(...pairs), evidence: new Set(), sources: new Map(), about: new Map(), ratings: new Map(), ranges: new Map(), history: new Map() }) as unknown as Surroundings
+  ({ nodes: [...nodes].map(card), joints: links(...pairs), evidence: new Set(), sources: new Map(), ratings: new Map(), ranges: new Map(), history: new Map() }) as unknown as Surroundings
 const hood = { ...around('qab', 'aq', 'bq'), question: card('q'), beyond: links('xa', 'ya', 'yb') } as unknown as Neighbourhood
 const start = viewOf(hood)
 const shown = (view: View) => [...contentsOf(view).cards.keys()].join('')

@@ -4,8 +4,8 @@
 /** What can be there once and be pointed at. Globally unique and without meaning (UUIDv7). */
 type Identified = { id: string }
 export type Question = Identified & { type: 'question'; text: string }
-/** Something somebody could say, not necessarily a fact, which the "~ " at its start marks. With `about`, it is about that one record. */
-export type Assertion = Identified & { type: 'assertion'; text: string; about?: string }
+/** Something somebody could say, not necessarily a fact, which the "~ " at its start marks. */
+export type Assertion = Identified & { type: 'assertion'; text: string }
 /** Reads as a sentence: from, label, to. Only for sorting and finding the way, so no code may depend on the label's wording. */
 export type Link = Identified & { type: 'link'; from: string; to: string; label: string }
 
@@ -27,22 +27,21 @@ export const FIND_ME = ['canonicalName', 'bestlink', 'freelink', 'originallink',
 /**
  * The smallest possible reference. Texts name it as [[key]], so a key never changes and is never used again for something else.
  * `rels` says how it is connected to other sources, by their key: "is a chapter in".
+ * The two flags are for academic work, and are left out if nobody knows. `isCitable` is looser: Plato is citable, but not peer reviewed.
  */
 export type Source = {
-  type: 'source'; key: string; humanReadableRef: string
+  type: 'source'; key: string; humanReadableRef: string; isPeerReviewed?: boolean; isCitable?: boolean
   findMe: Partial<Record<typeof FIND_ME[number], string>>; rels: Record<string, string>
 }
 
 export type Entry = Question | Assertion | Link | Hyperedge | Source
 /** What is drawn as a card. */
 export type Card = Question | Assertion
-/** What an assertion can be about. Sources are named in its text instead. */
-export type Target = Exclude<Entry['type'], 'source'>
 /** What is left of a record that turned out to be the same as another one. Whatever points at it means that one. */
 export type Forward = { type: Entry['type']; id?: string; key?: string; sameAs: string }
 export type Stored = Entry | Forward
 
-/** What one person thinks of a record, from 0 to 1: how likely a hyperedge is to hold, or how far they agree with a link or an assertion about another record. */
+/** What one person thinks of a record, from 0 to 1: how likely a hyperedge is to hold, or how far they agree with a link. */
 export type Rating = { person: string; target: string; value: number }
 
 /**
@@ -50,8 +49,8 @@ export type Rating = { person: string; target: string; value: number }
  * and `strength` goes from 0 for grey to 1. How light it is drawn is up to the view, so that it works on any background.
  */
 export type Color = { hue: number; strength: number }
-/** A wording offered for assertions about, or for labels between, the given types of record. */
-export type Phrase = { text: string; color: Color } & ({ use: 'assertion'; about: Target[] } | { use: 'label'; from: Card['type'][]; to: Card['type'][] })
+/** A wording offered for the labels of links between the given types of card. */
+export type Phrase = { text: string; color: Color; from: Card['type'][]; to: Card['type'][] }
 
 /** A commit that changed a record. */
 export type Change = { commit: string; by: string; date: string; message: string }
@@ -74,10 +73,7 @@ export const membersOf = (h: Hyperedge) => (h.to === undefined ? h.from : [...h.
 
 /** The records that one can't be understood without. */
 export const restsOn = (e: Entry): string[] =>
-  e.type === 'link' ? [e.from, e.to] : e.type === 'hyperedge' ? membersOf(e) : e.type === 'assertion' && e.about ? [e.about] : []
-
-/** What a phrase is found by. */
-export const phraseKey = (use: Phrase['use'], text: string) => `${use} ${text}`
+  e.type === 'link' ? [e.from, e.to] : e.type === 'hyperedge' ? membersOf(e) : []
 
 export const KEY = /^[a-z0-9]+(-[a-z0-9]+)*$/
 /** A text cut at the sources it names: every second part is a key. */
@@ -102,6 +98,6 @@ export function settled(records: Stored[]): Entry[] {
     if (e.type === 'hyperedge') return { ...e, from: e.from.map(to), ...(e.to && { to: to(e.to) }) }
     if (e.type === 'source') return { ...e, rels: Object.fromEntries(Object.entries(e.rels).map(([key, label]) => [to(key), label])) }
     const text = partsOf(e.text).map((part, i) => (i % 2 ? `[[${to(part)}]]` : part)).join('')
-    return e.type === 'assertion' && e.about ? { ...e, text, about: to(e.about) } : { ...e, text }
+    return { ...e, text }
   })
 }

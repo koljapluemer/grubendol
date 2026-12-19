@@ -2,7 +2,7 @@
 // give it from a few index lookups, however many records there are in total.
 import { addTo } from './collect.ts'
 import { broadQuestions, type EntryPoint } from './entry.ts'
-import { citedIn, forwarding, idOf, membersOf, phraseKey, settled, type Assertion, type Card, type Change, type Data, type Entry, type Hyperedge, type Link, type Phrase, type Question, type Source } from './model.ts'
+import { citedIn, forwarding, idOf, settled, type Card, type Change, type Data, type Entry, type Hyperedge, type Link, type Phrase, type Question, type Source } from './model.ts'
 import { isRejected } from './rated.ts'
 import { weigh, type Range } from './weigh.ts'
 
@@ -24,15 +24,13 @@ export type Joint = {
 /** The sources that some texts name, by key. */
 export type Sources = Map<string, Source>
 
-/** Cards with what connects them to each other or to others, and what people say about all of those. */
+/** Cards with what connects them to each other or to others, and how people rated those. */
 export type Surroundings = {
   nodes: Card[]
   joints: Joint[]
   sources: Sources
   /** The assertions that are only there as evidence: they name a source, and neither answer a question nor follow from anything. Something may still speak against them. */
   evidence: Set<string>
-  /** The assertions about each card, link and hyperedge, and about those assertions. What has none is left out. */
-  about: Map<string, Assertion[]>
   /** What each person gives a record, for those that anyone rated. */
   ratings: Map<string, number[]>
   /** How likely each assertion is. Missing if too much hangs together to work it out. */
@@ -58,7 +56,7 @@ export interface Store {
   neighbourhood(questionId: string): Promise<Neighbourhood | undefined>
   /** The cards with these ids and all that connects them, wherever that leads. */
   cards(ids: string[]): Promise<Surroundings>
-  /** All phrases by `phraseKey`. */
+  /** All phrases by their text. */
   phrases(): Promise<Map<string, Phrase>>
 }
 
@@ -67,7 +65,6 @@ export class MemoryStore implements Store {
   private entries: Map<string, Entry>
   private jointsOf = new Map<string, Joint[]>()
   private concluded = new Set<string>()
-  private about = new Map<string, Assertion[]>()
   /** By record, then by person. */
   private rated = new Map<string, Map<string, number>>()
   private phrased: Map<string, Phrase>
@@ -76,12 +73,11 @@ export class MemoryStore implements Store {
 
   constructor({ records, ratings, phrases, history }: Data) {
     this.entries = new Map(settled(records).map((e) => [idOf(e), e]))
-    this.phrased = new Map(phrases.map((p) => [phraseKey(p.use, p.text), p]))
+    this.phrased = new Map(phrases.map((p) => [p.text, p]))
     this.history = history
     const end = forwarding(records)
     for (const { person, target, value } of ratings) this.rated.set(end(target), (this.rated.get(end(target)) ?? new Map()).set(person, value))
     for (const e of this.entries.values()) {
-      if (e.type === 'assertion' && e.about) addTo(this.about, e.about, e)
       if (e.type === 'hyperedge') for (const id of e.kind === 'answers' ? e.from : e.kind === 'implies' ? [e.to!] : []) this.concluded.add(id)
       if (e.type === 'link' || e.type === 'hyperedge') { const j = this.drawn(e); for (const card of j.cards) addTo(this.jointsOf, card, j) }
     }
@@ -152,18 +148,11 @@ export class MemoryStore implements Store {
   private jointsOfAll = (ids: Iterable<string>) => [...new Set([...ids].flatMap(this.around))]
 
   private surrounding(nodes: Card[], joints: Joint[]): Surroundings {
-    const seen = new Map<string, Entry>(), about = new Map<string, Assertion[]>()
-    const look = (e: Entry) => {
-      seen.set(idOf(e), e)
-      const found = this.about.get(idOf(e))
-      // Assertions about a record can have others about them in turn.
-      if (found) { about.set(idOf(e), found); found.forEach(look) }
-    }
-    for (const e of [...nodes, ...joints.map((j) => j.record)]) look(e)
+    const seen = new Map([...nodes, ...joints.map((j) => j.record)].map((e): [string, Entry] => [idOf(e), e]))
     const ranges = this.ranges ??= this.weighAll()
     const having = <T>(valueOf: (e: Entry) => T | undefined) => new Map([...seen].flatMap(([id, e]): [string, T][] => { const value = valueOf(e); return value ? [[id, value]] : [] }))
     return {
-      nodes, joints, about, sources: this.sourcesIn([...seen.values()]), evidence: new Set(nodes.map((n) => n.id).filter(this.isEvidence)),
+      nodes, joints, sources: this.sourcesIn([...seen.values()]), evidence: new Set(nodes.map((n) => n.id).filter(this.isEvidence)),
       ratings: having((e) => { const given = this.ratingsOf(e); return given.length ? given : undefined }),
       ranges: new Map(nodes.flatMap((n): [string, Range][] => (ranges.has(n.id) ? [[n.id, ranges.get(n.id)!]] : []))),
       history: having((e) => this.history[idOf(e)]),
@@ -172,10 +161,8 @@ export class MemoryStore implements Store {
 
   /** About all records, like the entry points, so that an assertion has the same range wherever it shows. A database would work it out again as records come in. */
   private weighAll() {
-    const all = [...this.entries.values()], hyperedges = all.filter((e) => e.type === 'hyperedge')
-    const used = new Set(hyperedges.flatMap(membersOf))
-    // An assertion about a record only counts once a hyperedge says what follows from it.
-    return weigh({ assertions: all.filter((e) => e.type === 'assertion').filter((e) => !e.about || used.has(e.id)), hyperedges, ratings: this.ratingsOf })
+    const all = [...this.entries.values()]
+    return weigh({ assertions: all.filter((e) => e.type === 'assertion'), hyperedges: all.filter((e) => e.type === 'hyperedge'), ratings: this.ratingsOf })
   }
 
   async phrases() { return this.phrased }

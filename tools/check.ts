@@ -1,6 +1,6 @@
 // Checks what is in data/.
 import { resolve } from 'node:path'
-import { citedIn, idOf, phraseKey, settled } from '../src/model.ts'
+import { citedIn, idOf, settled } from '../src/model.ts'
 import { MemoryStore } from '../src/store.ts'
 import { problemsIn } from '../src/validate.ts'
 import { readData } from './data.ts'
@@ -15,8 +15,8 @@ console.log([...Map.groupBy(entries, (e) => e.type)].map(([type, all]) => `${all
 // Nothing below is wrong, but someone should look at it.
 const list = (title: string, items: Iterable<string>) => { const all = [...new Set(items)]; if (all.length) console.log(`${title}:\n  ${all.join('\n  ')}`) }
 // Own wordings are allowed, but one that comes up often may be worth adding to the phrases.
-const known = new Set(data.phrases.map((p) => phraseKey(p.use, p.text)))
-list('Not among the phrases', entries.flatMap((e) => (e.type === 'assertion' && e.about ? [phraseKey('assertion', e.text)] : e.type === 'link' ? [phraseKey('label', e.label)] : [])).filter((k) => !known.has(k)))
+const known = new Set(data.phrases.map((p) => p.text))
+list('Not among the phrases', entries.flatMap((e) => (e.type === 'link' ? [e.label] : [])).filter((k) => !known.has(k)))
 const rated = new Set(data.ratings.map((r) => r.target))
 list('Hyperedges that nobody has rated, so they can mean anything', entries.flatMap((e) => (e.type === 'hyperedge' && e.kind !== 'answers' && !rated.has(e.id) ? [e.id] : [])))
 const cited = new Set(entries.flatMap((e) => [...citedIn(e), ...(e.type === 'source' ? Object.keys(e.rels) : [])]))

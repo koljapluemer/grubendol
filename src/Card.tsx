@@ -8,7 +8,6 @@ import type { Joint, Surroundings } from './store.ts'
 import type { Route } from './route.ts'
 import type { Side } from './stub.ts'
 import { inWords, Text } from './Text.tsx'
-import { useTint } from './tint.ts'
 
 /** How many cards linked to this one aren't shown, and whether some are only shown because it was unfolded. */
 export type Stub = { side: Side; more: number; unfolded: boolean }
@@ -27,7 +26,7 @@ export function Card({ data: { record, middle, open, stub, height } }: NodeProps
     {record.type === 'question' && !middle ? <button>{inWords(record.text, known.sources)}</button> : <><Toggle id={id} open={open} /><p className="text"><Text text={record.text} sources={known.sources} /></p></>}
     {range && (open || !evidence) && <Likely range={range} open={open} />}
     {open && !range && record.type === 'assertion' && <p className="quiet">Too much hangs together here to work out how likely this is.</p>}
-    {open ? <Details record={record} /> : <Dots of={id} />}
+    {open && <Details record={record} />}
     {stub && <Stubs id={id} stub={stub} height={height} />}
     {/* React Flow needs these to attach links. Where a link really ends is worked out in route.ts. */}
     <Handle type="source" position={Position.Top} isConnectable={false} />
@@ -61,30 +60,19 @@ function Stubs({ id, stub: { side, more, unfolded }, height }: { id: string; stu
   </span>
 }
 
-/** Each dot is an assertion about this record, in that assertion's colour. */
-export function Dots({ of }: { of: string }) {
-  const tint = useTint(), { known } = useGraph(), all = known.about.get(of)
-  if (!all) return null
-  const words = all.map((a) => inWords(a.text, known.sources))
-  return <span className="dots" role="img" aria-label={`Said about this: ${words.join('. ')}`} title={words.join('\n')}>
-    {all.map((a) => <i key={a.id} style={{ background: tint('assertion', a.text) }} />)}
-  </span>
-}
-
 const MEANS: { [K in Kind]: string } = {
   answers: 'This is a possible answer. Others may be true as well.',
   implies: 'If all it starts from is true, so is what it leads to.', contradicts: 'If all it starts from is true, what it leads to is not.',
   'at-most-one': 'No two of these are true together.', 'at-least-one': 'One or more of these is true.',
 }
 
-/** What only shows once a card or label is open. The assertions about it take the place of their dots. */
+/** What only shows once a card or label is open. */
 export function Details({ record }: { record: Record | LinkRecord | Hyperedge }) {
   const { known } = useGraph(), own = known.history.get(record.id) ?? []
   // Text in here can be selected, so dragging doesn't move the graph.
   return <div className="details nopan">
     {record.type === 'hyperedge' && <span>{MEANS[record.kind]}</span>}
     <Rated of={record.id} />
-    <About of={record.id} besides={own} />
     <History of={own} />
   </div>
 }
@@ -93,17 +81,6 @@ export function Details({ record }: { record: Record | LinkRecord | Hyperedge })
 function Rated({ of }: { of: string }) {
   const given = useGraph().known.ratings.get(of)
   return given && <span className="quiet">Rated {given.map((r) => r.toFixed(2)).join(', ')}{given.length > 1 && ` by ${given.length} people`}, from 0 to 1</span>
-}
-
-/** The assertions about a record in words, each with those about it underneath. */
-function About({ of, besides }: { of: string; besides: Change[] }) {
-  const tint = useTint(), { known } = useGraph(), all = known.about.get(of)
-  return all && <ul aria-label="Said about this">
-    {all.map((a) => <li key={a.id} style={{ borderColor: tint('assertion', a.text) }}><Text text={a.text} sources={known.sources} /> <Rated of={a.id} />
-      {/* Those that came with what they are about have the line below in common. */}
-      <History of={(known.history.get(a.id) ?? []).filter((c) => !besides.some((b) => b.commit === c.commit))} />
-      <About of={a.id} besides={besides} /></li>)}
-  </ul>
 }
 
 /** Who added or changed something, when, and what they were after. */
@@ -128,7 +105,7 @@ export function Link({ id, label, markerEnd, data }: EdgeProps<LinkEdge>) {
 function Badge({ id, label, record, open, look, style }: { id: string; label: ReactNode; record: Joint['record']; open: boolean; look: string; style?: CSSProperties }) {
   const { hover, toggle } = useGraph()
   return <div className={`badge ${look} ${open ? 'open' : ''}`} data-link={id} style={style} onMouseEnter={() => hover(id)} onMouseLeave={() => hover()}>
-    <button aria-expanded={open} title={open ? 'Hide details' : 'Show details'} onClick={() => toggle(id)}>{label}{!open && <Dots of={record.id} />}</button>
+    <button aria-expanded={open} title={open ? 'Hide details' : 'Show details'} onClick={() => toggle(id)}>{label}</button>
     {open && <Details record={record} />}
   </div>
 }

@@ -28,10 +28,11 @@ export async function sourcePages(data: Data): Promise<Map<string, string>> {
     const to = how === 'doi' ? `https://doi.org/${value}` : how.endsWith('link') ? value : undefined
     return `<dt>${NAMES[how]}</dt><dd>${to ? `<a href="${safe(to)}" rel="noreferrer">${safe(value)}</a>` : safe(value)}</dd>`
   }
+  const flag = (name: string, value?: boolean) => (value === undefined ? '' : `<dt>${name}</dt><dd>${value ? 'Yes' : 'No'}</dd>`)
   const page = (s: Source) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${safe(s.humanReadableRef)}</title><link rel="icon" href="data:,"><style>${STYLE}</style></head>
 <body><a href="../">Belief graph</a><h1>${safe(s.humanReadableRef)}</h1><small>[[${s.key}]]</small>
-<dl>${FIND_ME.flatMap((how) => (s.findMe[how] ? [found(how, s.findMe[how])] : [])).join('')}</dl>
+<dl>${FIND_ME.flatMap((how) => (s.findMe[how] ? [found(how, s.findMe[how])] : [])).join('')}${flag('Peer reviewed', s.isPeerReviewed)}${flag('Citable in academic work', s.isCitable)}</dl>
 ${list('Connected to', [...Object.entries(s.rels).map(([to, label]) => `This ${safe(label)} ${link(to)}`), ...(related.get(s.key) ?? []).map((r) => `${link(r.from)} ${safe(r.label)} this`)])}
 ${list('Named in', (citing.get(s.key) ?? []).map(({ e }) => {
     const at = (shownIn.get(idOf(e)) ?? []) as typeof questions

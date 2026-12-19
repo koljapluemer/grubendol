@@ -7,7 +7,7 @@ import type { Hyperedge, Kind } from './model.ts'
 import { average } from './rated.ts'
 import type { Point, Size } from './geometry.ts'
 import type { Joint } from './store.ts'
-import { Details, Dots, useGraph } from './Card.tsx'
+import { Details, useGraph } from './Card.tsx'
 import { css } from './tint.ts'
 
 /** From the edge of a member to the plate. Where a member is a plate itself, `foot` is the layer of that. */
@@ -70,7 +70,7 @@ function PlateOf({ joint: { id, record, layer }, at, look, open }: Plate) {
   const shift = (axis: string, by: number) => `calc(${by}px + (var(--${axis}) + var(--lift) * ${by}) * ${layer}px)`
   return <div className={`badge plate nopan ${look} ${open ? 'open' : ''} ${at ? '' : 'measuring'}`} data-link={id} onMouseEnter={() => hover(id)} onMouseLeave={() => hover()}
     style={{ color: TINTS[kind], zIndex: open ? undefined : 10 + layer, transform: at && `translate(-50%, -50%) translate(${shift('px', at.x)}, ${shift('py', at.y)})` }}>
-    <button aria-expanded={open} title={open ? 'Hide details' : 'Show details'} onClick={() => toggle(id)}>{WORDS[kind]}{!open && <Dots of={record.id} />}</button>
+    <button aria-expanded={open} title={open ? 'Hide details' : 'Show details'} onClick={() => toggle(id)}>{WORDS[kind]}</button>
     {open && <Details record={record} />}
   </div>
 }

@@ -1,16 +1,15 @@
 // What makes records invalid. Only the check and the tests need it, so it isn't part of the page.
-import { citedIn, FIND_ME, forwarding, idOf, isForward, KEY, KINDS, membersOf, partsOf, phraseKey, restsOn, settled, type Data, type Entry, type Kind } from './model.ts'
+import { citedIn, FIND_ME, forwarding, idOf, isForward, KEY, KINDS, membersOf, partsOf, restsOn, settled, type Data, type Entry, type Kind } from './model.ts'
 import { isIsbn10, isIsbn13, marksOf } from './source.ts'
 
 const FIELDS: Record<Entry['type'], { required: string[]; optional?: string[] }> = {
   question: { required: ['id', 'text'] },
-  assertion: { required: ['id', 'text'], optional: ['about'] },
+  assertion: { required: ['id', 'text'] },
   link: { required: ['id', 'from', 'to', 'label'] },
   hyperedge: { required: ['id', 'kind', 'from'], optional: ['to'] },
-  source: { required: ['key', 'humanReadableRef', 'findMe', 'rels'] },
+  source: { required: ['key', 'humanReadableRef', 'findMe', 'rels'], optional: ['isPeerReviewed', 'isCitable'] },
 }
 const CARDS = ['question', 'assertion']
-const TARGETS = [...CARDS, 'link', 'hyperedge']
 /** What each kind of hyperedge leads from and to, and how many it takes at least. */
 const SHAPES: Record<Kind, { least: number; most?: number; to?: string[] }> = {
   answers: { least: 1, most: 1, to: ['question'] },
@@ -61,12 +60,10 @@ export function problemsIn({ records, ratings, phrases }: Omit<Data, 'history'>)
       if (partsOf(e.text).some((part, i) => i % 2 === 0 && /\[\[|\]\]/.test(part))) say('has a [[ or ]] that belongs to no source')
     }
     if (e.type === 'question' && !e.text.endsWith('?')) say('must end with a question mark')
-    if (e.type === 'assertion') {
-      if (!/^~ \S/.test(e.text)) say('must start with "~ "')
-      if (e.about !== undefined && !TARGETS.includes(typeOf(e.about)!)) say(`can't be about ${typeOf(e.about) ?? 'something missing'}`)
-    }
+    if (e.type === 'assertion' && !/^~ \S/.test(e.text)) say('must start with "~ "')
     if (e.type === 'source') {
       if (!isDict(e.findMe) || !isDict(e.rels)) { say('"findMe" and "rels" must be objects, which may be empty'); continue }
+      for (const flag of ['isPeerReviewed', 'isCitable'] as const) if (e[flag] !== undefined && typeof e[flag] !== 'boolean') say(`"${flag}" must be true or false, or left out if nobody knows`)
       for (const [how, value] of Object.entries(e.findMe)) {
         if (!(FIND_ME as readonly string[]).includes(how)) say(`"findMe" can't hold "${how}", only ${FIND_ME.join(', ')}`)
         else if (!isText(value)) say(`"${how}" must be a text`)
@@ -100,29 +97,27 @@ export function problemsIn({ records, ratings, phrases }: Omit<Data, 'history'>)
     const rated = byId.get(end(target))
     if (!LOGIN.test(person)) say('the person must be a GitHub login in lower case')
     if (!(typeof value === 'number' && value >= 0 && value <= 1)) say('the value must be from 0 to 1')
-    if (!rated || isForward(rated) || !(rated.type === 'link' || (rated.type === 'hyperedge' && rated.kind !== 'answers') || (rated.type === 'assertion' && rated.about)))
-      say('only links, hyperedges other than "answers" and assertions about another record can be rated')
+    if (!rated || isForward(rated) || !(rated.type === 'link' || (rated.type === 'hyperedge' && rated.kind !== 'answers')))
+      say('only links and hyperedges other than "answers" can be rated')
   }
 
   const known = new Set<string>()
   for (const p of phrases) {
     const say = (problem: string) => problems.push(`phrase "${p.text}": ${problem}`)
-    const has = p as unknown as Record<string, unknown>, { hue, strength } = p.color ?? {}
+    const has = Object.keys(p), { hue, strength } = p.color ?? {}
     if (!isText(p.text)) say('needs a text')
     if (!(hue >= 0 && hue < 360 && strength >= 0 && strength <= 1)) say('the color needs a hue from 0 to 360 and a strength from 0 to 1')
     const types = (found: unknown, allowed: string[]) => Array.isArray(found) && found.length > 0 && found.every((t) => allowed.includes(t))
-    const fits = p.use === 'assertion' ? types(p.about, TARGETS) && !has.from && !has.to
-      : p.use === 'label' && types(p.from, CARDS) && types(p.to, CARDS) && !has.about
-    if (!fits) say('must be an assertion "about" some types, or a label "from" some types "to" others')
-    const key = phraseKey(p.use, p.text)
-    if (known.has(key)) say('is already there')
-    known.add(key)
+    if (!types(p.from, CARDS) || !types(p.to, CARDS)) say('must lead "from" questions or assertions "to" questions or assertions')
+    for (const f of has) if (!['text', 'color', 'from', 'to'].includes(f)) say(`unknown field "${f}"`)
+    if (known.has(p.text)) say('is already there')
+    known.add(p.text)
   }
   // The rest compares records with each other, which only makes sense once each of them is sound.
   if (problems.length) return problems
 
   const entries = settled(records), there = new Map(entries.map((e) => [idOf(e), e]))
-  // Whether a rule holds may depend on another rule, but in the end on something that isn't one. The same goes for assertions about assertions.
+  // Whether a rule holds may depend on another rule, but in the end on something that isn't one.
   const done = new Set<string>()
   for (const start of there.keys()) for (let path = [start]; path.length;) {
     const id = path.at(-1)!, next = restsOn(there.get(id)!).find((to) => !done.has(to))
@@ -138,7 +133,7 @@ export function problemsIn({ records, ratings, phrases }: Omit<Data, 'history'>)
     const marks = e.type === 'source' ? [...marksOf(e), `ref ${plain(e.humanReadableRef)}`]
       : e.type === 'link' ? [`${e.from} ${e.label} ${e.to}`]
       : e.type === 'hyperedge' ? [`${e.kind} ${e.from.toSorted().join(' ')} ${e.to ?? ''}`]
-      : [`${e.type} ${e.type === 'assertion' ? e.about ?? '' : ''} ${plain(e.text)}`]
+      : [`${e.type} ${plain(e.text)}`]
     for (const mark of marks) {
       const first = taken.get(mark)
       if (first) problems.push(`${e.type} ${idOf(e)}: has the same ${mark.startsWith('ref ') ? 'humanReadableRef' : e.type === 'source' ? mark : 'content'} as ${first}. ${mark.startsWith('ref ') ? 'Readers couldn\'t tell them apart' : 'Keep one, and let the other only say "sameAs"'}`)

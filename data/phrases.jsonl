@@ -1,54 +1,6 @@
-{"use":"label","text":"is part of","from":["question"],"to":["question"],"color":{"hue":255,"strength":0.25}}
-{"use":"label","text":"bears on","from":["question","assertion"],"to":["question","assertion"],"color":{"hue":255,"strength":0.35}}
-{"use":"label","text":"can both be true with","from":["assertion"],"to":["assertion"],"color":{"hue":170,"strength":0.35}}
-{"use":"label","text":"explains why","from":["assertion"],"to":["assertion"],"color":{"hue":110,"strength":0.5}}
-{"use":"assertion","text":"~ I trust this evidence","about":["assertion"],"color":{"hue":195,"strength":1}}
-{"use":"assertion","text":"~ this could be cited in an academic paper","about":["assertion"],"color":{"hue":200,"strength":0.8}}
-{"use":"assertion","text":"~ this sums up its source fairly","about":["assertion"],"color":{"hue":185,"strength":0.7}}
-{"use":"assertion","text":"~ others have found the same independently","about":["assertion"],"color":{"hue":205,"strength":0.8}}
-{"use":"assertion","text":"~ this was planned and registered before the data came in","about":["assertion"],"color":{"hue":215,"strength":0.7}}
-{"use":"assertion","text":"~ the groups compared were alike to begin with","about":["assertion"],"color":{"hue":220,"strength":0.6}}
-{"use":"assertion","text":"~ enough was measured to show this","about":["assertion"],"color":{"hue":220,"strength":0.5}}
-{"use":"assertion","text":"~ whoever says this was there or measured it themselves","about":["assertion"],"color":{"hue":210,"strength":0.5}}
-{"use":"assertion","text":"~ the source has a stake in the result","about":["assertion"],"color":{"hue":30,"strength":0.8}}
-{"use":"assertion","text":"~ those who took part may not represent everyone","about":["assertion"],"color":{"hue":40,"strength":0.7}}
-{"use":"assertion","text":"~ there is nothing to compare this with","about":["assertion"],"color":{"hue":42,"strength":0.7}}
-{"use":"assertion","text":"~ the measurement is too imprecise to show this","about":["assertion"],"color":{"hue":38,"strength":0.8}}
-{"use":"assertion","text":"~ this is only a secondhand account","about":["assertion"],"color":{"hue":55,"strength":0.6}}
-{"use":"assertion","text":"~ too little is published to check this","about":["assertion"],"color":{"hue":60,"strength":0.6}}
-{"use":"assertion","text":"~ this leaves out something important from the source","about":["assertion","link","hyperedge"],"color":{"hue":20,"strength":0.8}}
-{"use":"assertion","text":"~ this would be the same if a rival belief were true","about":["assertion","link","hyperedge"],"color":{"hue":80,"strength":0.7}}
-{"use":"assertion","text":"~ this relationship holds","about":["link","hyperedge"],"color":{"hue":195,"strength":0.9}}
-{"use":"assertion","text":"~ this misunderstands the evidence","about":["link","hyperedge"],"color":{"hue":15,"strength":1}}
-{"use":"assertion","text":"~ this overstates the evidence","about":["link","hyperedge"],"color":{"hue":25,"strength":0.9}}
-{"use":"assertion","text":"~ this only holds under some conditions","about":["link","hyperedge"],"color":{"hue":85,"strength":0.5}}
-{"use":"assertion","text":"~ I believe this","about":["assertion"],"color":{"hue":195,"strength":1}}
-{"use":"assertion","text":"~ this is clear enough to be proven wrong","about":["assertion"],"color":{"hue":215,"strength":0.6}}
-{"use":"assertion","text":"~ this was made up to fit the evidence it is tested on","about":["assertion"],"color":{"hue":35,"strength":0.7}}
-{"use":"assertion","text":"~ this question matters","about":["question"],"color":{"hue":195,"strength":0.8}}
-{"use":"assertion","text":"~ this question assumes something false","about":["question"],"color":{"hue":20,"strength":0.8}}
-{"use":"assertion","text":"~ this is worded unclearly","about":["question","assertion","link","hyperedge"],"color":{"hue":60,"strength":0.3}}
-{"use":"assertion","text":"~ this is a summary of several studies","about":["assertion"],"color":{"hue":285,"strength":0.45}}
-{"use":"assertion","text":"~ this is an experiment","about":["assertion"],"color":{"hue":290,"strength":0.45}}
-{"use":"assertion","text":"~ this is an observational study","about":["assertion"],"color":{"hue":295,"strength":0.45}}
-{"use":"assertion","text":"~ this is a measurement or direct observation","about":["assertion"],"color":{"hue":300,"strength":0.45}}
-{"use":"assertion","text":"~ this is a calculation","about":["assertion"],"color":{"hue":305,"strength":0.45}}
-{"use":"assertion","text":"~ this is a survey","about":["assertion"],"color":{"hue":312,"strength":0.45}}
-{"use":"assertion","text":"~ this is an expert’s judgement","about":["assertion"],"color":{"hue":320,"strength":0.45}}
-{"use":"assertion","text":"~ this is someone’s own account","about":["assertion"],"color":{"hue":326,"strength":0.45}}
-{"use":"assertion","text":"~ this is a written record","about":["assertion"],"color":{"hue":334,"strength":0.45}}
-{"use":"assertion","text":"~ this is an object, photo or recording","about":["assertion"],"color":{"hue":340,"strength":0.45}}
-{"use":"assertion","text":"~ this assertion is too high-level to be useful","about":["assertion"],"color":{"hue":50,"strength":0.6}}
-{"use":"assertion","text":"~ this assertion is too myopic to be useful","about":["assertion"],"color":{"hue":70,"strength":0.6}}
-{"use":"label","text":"limits","from":["assertion"],"to":["assertion"],"color":{"hue":85,"strength":0.5}}
-{"use":"label","text":"doesn’t settle","from":["assertion"],"to":["question","assertion"],"color":{"hue":85,"strength":0.25}}
-{"use":"assertion","text":"~ the source has been retracted","about":["assertion"],"color":{"hue":20,"strength":1}}
-{"use":"assertion","text":"~ the numbers in the source contradict each other","about":["assertion"],"color":{"hue":28,"strength":0.8}}
-{"use":"assertion","text":"~ the source concludes more than it shows","about":["assertion"],"color":{"hue":32,"strength":0.7}}
-{"use":"assertion","text":"~ what was compared also differed in other ways","about":["assertion"],"color":{"hue":36,"strength":0.8}}
-{"use":"assertion","text":"~ an earlier test may have affected a later one","about":["assertion"],"color":{"hue":44,"strength":0.6}}
-{"use":"assertion","text":"~ many dropped out, which may have changed the result","about":["assertion"],"color":{"hue":46,"strength":0.6}}
-{"use":"assertion","text":"~ the source doesn’t explain why it was analysed this way","about":["assertion"],"color":{"hue":56,"strength":0.5}}
-{"use":"assertion","text":"~ the source doesn’t say how certain this is","about":["assertion"],"color":{"hue":58,"strength":0.5}}
-{"use":"assertion","text":"~ the source says how big the effect is and how certain","about":["assertion"],"color":{"hue":218,"strength":0.5}}
-{"use":"assertion","text":"~ anyone can get the data behind this","about":["assertion"],"color":{"hue":212,"strength":0.6}}
+{"text":"is part of","from":["question"],"to":["question"],"color":{"hue":255,"strength":0.25}}
+{"text":"bears on","from":["question","assertion"],"to":["question","assertion"],"color":{"hue":255,"strength":0.35}}
+{"text":"can both be true with","from":["assertion"],"to":["assertion"],"color":{"hue":170,"strength":0.35}}
+{"text":"explains why","from":["assertion"],"to":["assertion"],"color":{"hue":110,"strength":0.5}}
+{"text":"limits","from":["assertion"],"to":["assertion"],"color":{"hue":85,"strength":0.5}}
+{"text":"doesn’t settle","from":["assertion"],"to":["question","assertion"],"color":{"hue":85,"strength":0.25}}

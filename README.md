@@ -11,12 +11,12 @@ Every record is a JSON file of its own in `data/`, so it can be opened, edited, 
 | Record | Holds | File |
 |---|---|---|
 | `question` | Something people would want answered. Ends with a question mark | `questions/cd/ef/<id>.json` |
-| `assertion` | Something somebody could say, not necessarily a fact. Starts with `~ ` and in lower case, except for names: "~ the Earth is getting warmer". With `about`, it is about one other record: "~ this is an experiment" | `assertions/…` |
+| `assertion` | Something somebody could say, not necessarily a fact. Starts with `~ ` and in lower case, except for names: "~ the Earth is getting warmer". | `assertions/…` |
 | `link` | Leads `from` a question or assertion `to` another, with a `label` in any wording. Only for sorting and finding the way | `links/…` |
 | `hyperedge` | Connects assertions with a meaning that code uses: one of five kinds, see below | `hyperedges/…` |
 | `source` | The smallest possible reference to a paper, a book, a post or anything else, see below | `sources/gu/<key>.json` |
-| rating | What one person gives a hyperedge, a link or an assertion about another record: a `value` from 0 to 1 for its `target` | `ratings/<GitHub login>/2026-12.jsonl`, one per line |
-| phrase | A standard wording for labels or for assertions about other records, with the types of record it suits and a `color` | `phrases.jsonl`, one per line |
+| rating | What one person gives a hyperedge or a link: a `value` from 0 to 1 for its `target` | `ratings/<GitHub login>/2026-12.jsonl`, one per line |
+| phrase | A standard wording for labels, with the types of card it suits and a `color` | `phrases.jsonl`, one per line |
 
 An `id` is a UUIDv7, without meaning. The folders are its last four characters, because ids start with the time they were made and would otherwise all end up in the same few folders. A rating goes at the end of the file for the current month, which only that person adds to. The last one they gave a record counts.
 
@@ -43,6 +43,8 @@ A conclusion is an assertion or another hyperedge, which then holds or not. The 
   "type": "source",
   "key": "gutenberg-bible-1455",
   "humanReadableRef": "Gutenberg Bible (1455)",
+  "isPeerReviewed": false,
+  "isCitable": true,
   "findMe": { "canonicalName": "Biblia latina", "freelink": "https://example.org/scan" },
   "rels": { "vulgate": "is a printed edition of" }
 }
@@ -51,6 +53,7 @@ A conclusion is an assertion or another hyperedge, which then holds or not. The 
 - **Any text names a source as `[[its-key]]`**, and shows its `humanReadableRef` there. That leads to the source's own page at `/source/<key>.html`, with everything that names it. No record has a field for sources.
 - **A key never changes and is never used again**, because texts contain it. Author, year and a word or two of the title usually make a good one: `lee-2023-levitation`.
 - **`humanReadableRef`** is as short as it can be without being mistaken for another source.
+- **`isPeerReviewed` and `isCitable`** are for using the graph in academic work, and show on the source's page. The first is about the version that `findMe` leads to, so a preprint is not. The second is looser: Newton or Plato can be cited in a paper without any peer review, and a short video probably can't. Leave out what isn't known. Neither changes how likely anything is.
 - **`findMe`** only takes `canonicalName`, `bestlink`, `freelink`, `originallink`, `archivelink`, `isbn10`, `isbn13` and `doi`. The list is in `src/model.ts`, and only grows if something can't be found with these.
 - **`rels`** connects it to other sources by their key: "is a chapter in", "is a newer edition of". Nothing that anyone could dispute belongs here. The narrower or newer source names the other one, and the page of each shows both directions.
 - **One source, many addresses.** `src/source.ts` brings the different ways to write a DOI, an ISBN or an arXiv, PubMed or PMC address into one form, and the check rejects two sources that share one. It can't know that a DOI and a PubMed address belong to the same paper, unless a source has both.
@@ -59,20 +62,21 @@ A conclusion is an assertion or another hyperedge, which then holds or not. The 
 
 - **The graph is about the world, never about whoever works on it.** An assertion stays true or false no matter who reads, adds or rates it. What someone has read, searched, checked or not yet done is no assertion. If it matters, it goes in the commit message.
 - **Evidence is a role, not a type.** An assertion is drawn as evidence if it names a source, and it neither answers a question nor follows from anything.
-- **About a record, or about the world?** If you could say it about a record on a completely different topic, it needs `about`. If not, it stands on its own, and a hyperedge says what follows from it. An assertion about a record has no effect on the ranges until a hyperedge uses it.
-- **Every question and assertion stands on its own.** There are no topics or folders, so nothing else gives it context. Write "cows fed Bovaer", not "the cows in this trial".
-- **A useful assertion is neither too high-level nor too myopic.** "~ small studies can mislead" is true of almost everything and settles nothing. "~ cow 14 gave less milk on Tuesday" matters to nobody beyond one case. Don't add either kind, and never add one just to connect two topics. Two phrases mark those that slipped through.
+- **Every question and assertion stands on its own.** There are no topics or folders, so nothing else gives it context. Write "cows fed Bovaer", not "the cows in this trial", and name a source instead of writing "this study".
+- **A useful assertion is neither too high-level nor too myopic.** "~ small studies can mislead" is true of almost everything and settles nothing. "~ cow 14 gave less milk on Tuesday" matters to nobody beyond one case. Don't add either kind, and never add one just to connect two topics.
 - **Labels are for people, kinds are for code.** From, label and to of a link should read as a sentence. Any wording is allowed, and no code may depend on it. If it should count for or against something, it's a hyperedge.
-- **Nothing hides behind anything else.** Everything is a card, a link, a plate or a dot on one of those, or a source named in a text.
+- **Nothing hides behind anything else.** Everything is a card, a link or a plate, or a source named in a text.
 - **Put reasons that only work together into one hyperedge.** "*Pure copper sulfide drops at 385 K*" and "*LK-99 with copper sulfide shows the drop*" together imply that copper sulfide causes it. Reasons that work alone each get their own.
 - **If a step can be disputed, write it as an assertion.** "*Reads as zero*" implies "*~ LK-99 has zero resistance*", which "*~ LK-99 is a superconductor*" implies as well. Other evidence can then speak to the step.
 - **A doubt about a step goes to the hyperedge.** "*~ if only a small part superconducts, the whole can still show resistance*" contradicts that a superconducting LK-99 implies zero resistance. It says nothing against either assertion.
-- **A doubt about a source goes to what rests on it.** A conflict of interest contradicts the finding it may have bent, usually with a low rating.
+- **A doubt about a source goes to what rests on it.** "*~ [[ghods-2006-iranian-model]] is a study that has a stake in the result it reports*" contradicts the finding it may have bent, usually with a low rating.
+- **What makes a source stronger goes to the step that uses it.** "*~ [[yip-2024-virtual-nose]] planned and registered their test before the data came in*" implies the hyperedge that leads on from the finding. If it implied the finding, that would no longer be drawn as evidence.
+- **Say something about a source only if it changes how much it counts.** That it is an experiment or a survey doesn't. That it is the largest and most independent study of its question does.
 - **Rivals exclude each other only if somebody says so**, with `at-most-one`.
 - **Evidence that can't tell the answers apart gets a link to the question**, such as "doesn't settle", and no hyperedge.
 - **A rating is an opinion, not a measurement.** For a hyperedge, ask how often the conclusion would turn out wrong although all it starts from is true. Whoever adds one rates it as well. Others can give their own, and people who disagree make the range wider.
 - **Use a phrase if one fits.** Only the same wording can be counted and compared across topics. Any other wording is allowed, and is drawn in grey. `npm run check` lists those, because one that comes up often should become a phrase.
-- **Colours say what phrases mean.** Phrases that mean nearly the same have nearly the same `hue`, and weaker ones have less `strength`. Teal is for, red is against, yellow is for limits, blue is for how things are connected, and pale purple is for what kind of evidence something is. Place a new phrase next to its closest relatives. The view picks the lightness.
+- **Colours say what phrases mean.** Phrases that mean nearly the same have nearly the same `hue`, and weaker ones have less `strength`. Teal is for, red is against, yellow is for limits, and blue is for how things are connected. Place a new phrase next to its closest relatives. The view picks the lightness.
 - **An edit never changes the meaning.** It only words the same thing better. Whatever is linked to a record and how people rated it stays with it, so a new meaning needs a new record.
 - **A false assertion stays**, and evidence speaks against it. A weak source stays too, and an assertion says what is wrong with it. Someone else's link or hyperedge that you disagree with gets a rating from you.
 - **Only what no edit could fix is deleted**, such as something that is no question or assertion at all, together with what rests on it.
@@ -107,9 +111,8 @@ What a card is shows in its shape, not only its colour:
 
 To look around:
 
-- Each dot on a card, label or plate is an assertion about it, in that assertion's colour. Hover over the dots to read them.
 - Click `+3` to unfold those cards, eight at a time, and the minus to fold them again with everything unfolded from them. They have dashed outlines, because they aren't part of what the question is about. No other card moves.
-- Click the arrow in a card's corner, or a label or plate, to open it in place, and again to close it. Open ones add only what the graph doesn't show: the assertions about it in words, how people rated it, and its history in git. Several can be open at once. If the text is too small to read, the view zooms in, and back out once all are closed.
+- Click the arrow in a card's corner, or a label or plate, to open it in place, and again to close it. Open ones add only what the graph doesn't show: how people rated it, and its history in git. Several can be open at once. If the text is too small to read, the view zooms in, and back out once all are closed.
 - Escape, or a click on the background, closes all that are open.
 - Click a connected question to move it to the middle.
 

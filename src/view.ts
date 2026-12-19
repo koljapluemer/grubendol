@@ -53,7 +53,7 @@ export function unfold(view: View, from: string, found: Surroundings): View {
     ...view,
     known: {
       nodes: joined(known.nodes, found.nodes), joints: joined(known.joints, found.joints), sources: merged(known.sources, found.sources),
-      evidence: known.evidence.union(found.evidence), about: merged(known.about, found.about),
+      evidence: known.evidence.union(found.evidence),
       ratings: merged(known.ratings, found.ratings), ranges: merged(known.ranges, found.ranges),
       history: merged(known.history, found.history),
     },

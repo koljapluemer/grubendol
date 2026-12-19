@@ -216,7 +216,7 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
   // Links and answers lie on the ground with the cards, and all other hyperedges float above.
   const edges = joints.filter((j) => j.layer === 0).map((j): LinkEdge => {
     const { id, from: [from], to: [to], record } = j, label = record.type === 'link' ? record.label : 'answers'
-    const color = record.type === 'link' ? tint('label', label) : undefined, className = lookOf(j)
+    const color = record.type === 'link' ? tint(label) : undefined, className = lookOf(j)
     return {
       id, type: 'link', source: from, target: to, label, className, focusable: false,
       data: { joint: j, open: open.has(id), tint: color, look: className, route: layout && routeOf(id, boxOf(from), boxOf(to)) },

@@ -8,7 +8,7 @@ import { pathOf, readData, written } from './data.ts'
 import { sourcePages } from './pages.ts'
 
 const question: Stored = { type: 'question', id: '00000000-0000-7000-8000-00000000abcd', text: 'Is <this> in [[book-1900]] safe?' }
-const book: Stored = { type: 'source', key: 'book-1900', humanReadableRef: 'Ada & Ben (1900)', findMe: { doi: '10.1/x' }, rels: {} }
+const book: Stored = { type: 'source', key: 'book-1900', humanReadableRef: 'Ada & Ben (1900)', isPeerReviewed: false, findMe: { doi: '10.1/x' }, rels: {} }
 const chapter: Stored = { type: 'source', key: 'chapter-1900', humanReadableRef: 'Ben (1900)', findMe: {}, rels: { 'book-1900': 'is a chapter in' } }
 
 function read(files: Record<string, string>) {
@@ -43,6 +43,7 @@ test('a source\'s page shows what it is connected to, in both directions, and wh
   const data: Data = { records: [question, book, chapter], ratings: [], phrases: [], history: {} }
   const pages = await sourcePages(data)
   const [one, other] = [pages.get('book-1900')!, pages.get('chapter-1900')!]
+  assert.ok(one.includes('<dt>Peer reviewed</dt><dd>No</dd>') && !one.includes('Citable') && !other.includes('Peer reviewed'))
   assert.match(one, /<h1>Ada &#38; Ben \(1900\)<\/h1>/)
   assert.match(one, /<a href="chapter-1900\.html">Ben \(1900\)<\/a> is a chapter in this/)
   assert.match(other, /This is a chapter in <a href="book-1900\.html">/)

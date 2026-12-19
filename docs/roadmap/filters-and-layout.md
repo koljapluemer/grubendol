@@ -37,7 +37,7 @@ All of it runs on the page's main thread.
 
 ## Filters in the data
 
-What these filters need to know is a judgement about a record, so it fits assertions with standard phrases, such as "is a formal academic source" or "only matters within the EU". A judgement with a reason is a link with a standard label instead, such as "is a conflict of interest behind", so a filter has to look at both. People can then disagree with it, and a filter is a choice of phrases.
+For academic work, sources say whether they are peer reviewed and citable, so a filter can read that from the sources a card names. Any other judgement, such as a conflict of interest, is an assertion with a hyperedge. It already counts in the ranges, so it may need no filter.
 
 Open questions:
 

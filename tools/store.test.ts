@@ -1,18 +1,18 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { phraseKey, type Data, type Phrase, type Rating, type Stored } from '../src/model.ts'
+import type { Data, Phrase, Rating, Stored } from '../src/model.ts'
 import { MemoryStore } from '../src/store.ts'
 import { problemsIn } from '../src/validate.ts'
 
 const id = (n: number) => `00000000-0000-7000-8000-${String(n).padStart(12, '0')}`
 const make = (type: string, n: number, fields: object) => ({ type, id: id(n), ...fields }) as Stored
 const question = (n: number, text: string) => make('question', n, { text })
-const says = (n: number, text: string, about?: number) => make('assertion', n, { text, ...(about && { about: id(about) }) })
+const says = (n: number, text: string) => make('assertion', n, { text })
 const link = (n: number, from: number, to: number) => make('link', n, { from: id(from), to: id(to), label: 'any wording' })
 const edge = (n: number, kind: string, from: number[], to?: number, more: object = {}) => make('hyperedge', n, { kind, from: from.map(id), ...(to && { to: id(to) }), ...more })
 const source = (key: string, more: object = {}) => ({ type: 'source', key, humanReadableRef: `The ${key}`, findMe: {}, rels: {}, ...more }) as Stored
 const rate = (person: string, target: number, value: number): Rating => ({ person, target: id(target), value })
-const phrase = (more: object = {}) => ({ use: 'label', text: 'any wording', from: ['assertion'], to: ['assertion'], color: { hue: 20, strength: 1 }, ...more }) as Phrase
+const phrase = (more: object = {}) => ({ text: 'any wording', from: ['assertion'], to: ['assertion'], color: { hue: 20, strength: 1 }, ...more }) as Phrase
 
 const records: Stored[] = [
   question(1, 'Why is the sky blue?'), says(2, '~ air scatters blue light more'),
@@ -23,9 +23,8 @@ const records: Stored[] = [
   says(10, '~ is needed by what is needed'), says(11, '~ speaks only to what is furthest out [[chapter-1900]]'), question(12, 'Is that evidence in [[book-1900]] any good?'),
   edge(20, 'answers', [2], 1), edge(21, 'implies', [3], 2), link(22, 4, 3), link(23, 5, 1), link(24, 1, 6), edge(25, 'answers', [7], 6),
   edge(26, 'implies', [2], 9), edge(27, 'contradicts', [9], 10), edge(28, 'implies', [11], 10), link(29, 12, 11),
-  says(40, '~ too strong', 21), says(42, '~ badly worded', 1), says(43, '~ no, it is not', 42),
 ]
-const ratings = [rate('ada', 21, 0.9), rate('ben', 21, 0.1), rate('ada', 21, 0.5), rate('ben', 42, 1)]
+const ratings = [rate('ada', 21, 0.9), rate('ben', 21, 0.1), rate('ada', 21, 0.5), rate('ben', 22, 1)]
 const data: Data = { records, ratings, phrases: [phrase()], history: { [id(2)]: [{ commit: 'abc', by: 'Ada', date: '2026-01-01', message: 'Looking out of the window' }] } }
 const store = new MemoryStore(data)
 const withMore = (more: Stored[], rated: Rating[] = []): Data => ({ ...data, records: [...records, ...more], ratings: [...ratings, ...rated] })
@@ -40,7 +39,6 @@ test('a neighbourhood holds what belongs to its question and nothing else', asyn
   assert.deepEqual(ids(hood.nodes), [1, 2, 3, 4, 5, 6, 9, 10, 11, 12])
   assert.deepEqual(ids(hood.joints), [20, 21, 22, 23, 24, 26, 27, 28, 29])
   assert.deepEqual(sorted(hood.evidence), [3, 5, 11])
-  assert.deepEqual([...hood.about].map(([of, all]) => [...sorted([of]), ...ids(all)]), [[1, 42], [42, 43], [21, 40]])
   assert.deepEqual([...hood.sources.keys()].sort(), ['book-1900', 'chapter-1900'])
 })
 
@@ -59,23 +57,22 @@ test('links that leave a neighbourhood are kept apart from those within it', asy
   assert.deepEqual(ids((await store.neighbourhood(id(1)))!.beyond), [25])
 })
 
-test('cards come with all of their links, wherever those lead, and with what is said about those', async () => {
-  const { nodes, joints, about } = await store.cards([id(3), id(7), id(22), id(99)])
+test('cards come with all of their links, wherever those lead', async () => {
+  const { nodes, joints } = await store.cards([id(3), id(7), id(22), id(99)])
   assert.deepEqual([ids(nodes), ids(joints)], [[3, 7], [21, 22, 25]])
-  assert.deepEqual(ids(about.get(id(21))!), [40])
 })
 
 test('the last rating of each person counts', async () => {
   const { ratings } = await store.cards([id(1), id(3)])
-  assert.deepEqual([...ratings].map(([of, all]) => [...sorted([of]), all]).sort(), [[21, [0.5, 0.1]], [42, [1]]])
+  assert.deepEqual([...ratings].map(([of, all]) => [...sorted([of]), all]).sort(), [[21, [0.5, 0.1]], [22, [1]]])
 })
 
 test('each record comes with the commits that changed it', async () => {
   assert.deepEqual([...(await store.cards([id(2), id(3)])).history].map(([of, all]) => [...sorted([of]), all[0].message]), [[2, 'Looking out of the window']])
 })
 
-test('phrases are found by their use and wording', async () => {
-  assert.equal((await store.phrases()).get(phraseKey('label', 'any wording'))?.color.hue, 20)
+test('phrases are found by their wording', async () => {
+  assert.equal((await store.phrases()).get('any wording')?.color.hue, 20)
 })
 
 test('questions are found by any of their words, in any order, with the sources they name', async () => {
@@ -98,11 +95,11 @@ test('a hyperedge that leads to another one floats above it, and comes with all 
 
 test('what points at a forwarded record means the one it is the same as', async () => {
   const merged: Data = { ...data, records: [...without(2), make('assertion', 2, { sameAs: id(90) }), make('assertion', 90, { sameAs: id(91) }), says(91, '~ blue light scatters more'),
-    { type: 'source', key: 'booklet', sameAs: 'book-1900' }, says(92, '~ the sea is blue [[booklet]]', 2)] }
+    { type: 'source', key: 'booklet', sameAs: 'book-1900' }, says(92, '~ the sea is blue [[booklet]]'), edge(93, 'implies', [92], 2)] }
   assert.deepEqual(problemsIn(merged), [])
-  const { nodes, about, sources } = (await new MemoryStore(merged).neighbourhood(id(1)))!
+  const { nodes, sources } = (await new MemoryStore(merged).neighbourhood(id(1)))!
   assert.ok(ids(nodes).includes(91) && !ids(nodes).includes(2))
-  assert.deepEqual(about.get(id(91))!.map((a) => a.type === 'assertion' && a.text), ['~ the sea is blue [[book-1900]]'])
+  assert.equal(nodes.find((n) => n.id === id(92))?.text, '~ the sea is blue [[book-1900]]')
   assert.ok(sources.has('book-1900'))
   assert.equal(problemsIn({ ...merged, records: merged.records.filter((e) => !('id' in e && e.id === id(91))) }).length > 0, true, 'a forward to nowhere')
 })
@@ -113,10 +110,6 @@ test('broken records are reported', () => {
   assert.equal(broken(question(90, 'Not a question')), 1)
   assert.equal(broken(says(90, 'looks like a fact')), 1)
   assert.equal(broken(says(90, '~ x')), 0)
-  for (const about of [1, 2, 21, 22, 40]) assert.equal(broken(says(90, '~ x', about)), 0, 'an assertion can be about any record with an id')
-  assert.equal(broken(says(90, '~ x', 99)), 1)
-  assert.equal(broken(says(90, '~ x', 90)), 1, 'about itself')
-  assert.equal(broken(says(90, '~ too strong', 21)), 1, 'the same twice')
   assert.equal(broken(says(90, '~ Air scatters  blue light more')), 1, 'the same twice, however it is spaced')
   assert.equal(broken(make('assertion', 90, { text: '~ x', topic: 'y' })), 1)
   assert.equal(broken(make('assertion', 90, {})), 1)
@@ -134,8 +127,7 @@ test('broken records are reported', () => {
 test('broken phrases are reported', () => {
   const wrong = (more: object) => problemsIn({ ...data, phrases: [phrase(), phrase({ text: 'x', ...more })] }).length
   assert.deepEqual([wrong({}), wrong({ to: ['link'] }), wrong({ color: { hue: 360, strength: 0 } }), wrong({ text: 'any wording' })], [0, 1, 1, 1])
-  const about = (type: string) => wrong({ use: 'assertion', from: undefined, to: undefined, about: [type] })
-  assert.deepEqual([about('link'), about('source')], [0, 1])
+  assert.equal(wrong({ about: ['assertion'] }), 1)
 })
 
 test('hyperedges are checked against what their kind can connect', () => {
@@ -161,6 +153,7 @@ test('sources only hold what is defined for them', () => {
   const rels = (rels: object) => broken(source('x', { rels }))
   assert.deepEqual([rels({ 'book-1900': 'is a newer edition of' }), rels({ missing: 'cites' }), rels({ x: 'is' }), rels({ 'book-1900': '' })], [0, 1, 1, 1])
   assert.equal(broken(source('Book 1900')), 1)
+  assert.deepEqual([true, false, 'yes'].map((isCitable) => broken(source('x', { isCitable, isPeerReviewed: false }))), [0, 0, 1])
 })
 
 test('a source is only there once, whichever of its addresses is used', () => {
@@ -176,7 +169,7 @@ test('a source is only there once, whichever of its addresses is used', () => {
 
 test('ratings are checked', () => {
   const wrong = (...rated: Rating[]) => problemsIn(withMore([], rated)).length
-  assert.deepEqual([21, 22, 40].map((n) => wrong(rate('ada', n, 0.2))), [0, 0, 0])
+  assert.deepEqual([21, 22].map((n) => wrong(rate('ada', n, 0.2))), [0, 0])
   assert.deepEqual([1, 2, 20, 99].map((n) => wrong(rate('ada', n, 0.2))), [1, 1, 1, 1])
   assert.deepEqual([wrong(rate('ada', 21, 1.5)), wrong(rate('Ada', 21, 1))], [1, 1])
 })

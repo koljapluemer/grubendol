@@ -66,8 +66,6 @@ main { position: relative; flex: 1; min-height: 0; }
 /* Bordered in the link's colour and above all links, so that it hides those that only pass by. */
 .badge { position: absolute; padding: 1px 8px; white-space: nowrap; font-size: 12px; color: var(--quiet); background: var(--card);
   border: 1px solid currentColor; border-radius: 11px; cursor: pointer; pointer-events: all; transition: opacity .15s; }
-.badge .dots { display: inline-flex; gap: 3px; margin-left: 6px; vertical-align: middle; }
-.badge .dots i { width: 7px; height: 7px; border-radius: 50%; }
 .badge.main { font-weight: 600; border-width: 2px; }
 .badge.aside { border-style: dashed; }
 .badge.far { opacity: .12; }
@@ -115,9 +113,6 @@ main { position: relative; flex: 1; min-height: 0; }
 /* A source that a text names. */
 .cited { color: var(--quiet); font-weight: 400; text-decoration-color: var(--line); text-underline-offset: 2px; }
 .cited:hover { color: var(--accent); }
-/* One dot for each assertion, in its colour. */
-.card .dots { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-.card .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
 
 /* Cards that were unfolded aren't part of what the question is about. */
 .visitor .card { border-style: dashed; }
@@ -126,8 +121,6 @@ main { position: relative; flex: 1; min-height: 0; }
 /* What only shows on an open card or label. */
 .card:has(.details) { box-shadow: 0 6px 20px #0003; }
 .details { margin-top: 8px; font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--ink); cursor: auto; user-select: text; }
-.details ul { display: grid; gap: 6px; margin: 8px 0; }
-.details li { padding-left: 8px; border-left: 4px solid var(--line); border-radius: 2px; }
 .details .quiet { display: block; font-size: 12px; }
 .details .quiet + .quiet { margin-top: 6px; }
 .card.middle .details, .card.middle .details .quiet { color: inherit; }
