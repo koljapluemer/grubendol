@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "barwick-2024-digital-distractions",
+  "humanReadableRef": "Barwick et al. (2024)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Digital Distractions with Peer Influence: The Impact of Mobile App Usage on Academic and Labor Market Outcomes",
+    "bestlink": "https://www.nber.org/papers/w33054",
+    "doi": "10.3386/w33054"
+  },
+  "rels": {}
+}

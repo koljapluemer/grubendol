@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "glass-2018-dividing-attention",
+  "humanReadableRef": "Glass and Kang (2018)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Dividing attention in the classroom reduces exam performance",
+    "doi": "10.1080/01443410.2018.1489046"
+  },
+  "rels": {}
+}

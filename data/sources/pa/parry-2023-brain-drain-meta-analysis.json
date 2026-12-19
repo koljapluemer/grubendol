@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "parry-2023-brain-drain-meta-analysis",
+  "humanReadableRef": "Parry (2023)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Does the Mere Presence of a Smartphone Impact Cognitive Performance? A Meta-Analysis of the “Brain Drain Effect”",
+    "freelink": "https://psyarxiv.com/tnyda/download",
+    "doi": "10.1080/15213269.2023.2286647"
+  },
+  "rels": {}
+}

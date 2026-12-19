@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "lichand-2026-brazil",
+  "humanReadableRef": "Lichand et al. (2026)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Educational Impacts of School Phone Bans: Evidence from Brazil",
+    "bestlink": "https://www.nber.org/papers/w35233",
+    "doi": "10.3386/w35233"
+  },
+  "rels": {}
+}

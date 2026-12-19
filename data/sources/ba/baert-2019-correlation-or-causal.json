@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "baert-2019-correlation-or-causal",
+  "humanReadableRef": "Baert et al. (2019)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Smartphone Use and Academic Performance: Correlation or Causal Relationship?",
+    "doi": "10.1111/kykl.12214"
+  },
+  "rels": {}
+}

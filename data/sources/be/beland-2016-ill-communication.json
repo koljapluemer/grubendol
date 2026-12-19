@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "beland-2016-ill-communication",
+  "humanReadableRef": "Beland and Murphy (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Ill Communication: Technology, distraction & student performance",
+    "freelink": "https://researchonline.lse.ac.uk/id/eprint/62574/1/dp1350.pdf",
+    "doi": "10.1016/j.labeco.2016.04.004"
+  },
+  "rels": {}
+}

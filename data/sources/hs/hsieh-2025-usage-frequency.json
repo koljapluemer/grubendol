@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "hsieh-2025-usage-frequency",
+  "humanReadableRef": "Hsieh (2025)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The impact of smartphone usage frequency on university students’ academic performance: A meta-analysis of moderating factors",
+    "doi": "10.1016/j.actpsy.2025.105374"
+  },
+  "rels": {}
+}

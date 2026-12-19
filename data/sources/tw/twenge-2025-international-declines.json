@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "twenge-2025-international-declines",
+  "humanReadableRef": "Twenge (2025)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "International Declines in Academic Performance and Increases in Loneliness Are Linked to Electronic Devices",
+    "doi": "10.1002/jad.70058"
+  },
+  "rels": {}
+}

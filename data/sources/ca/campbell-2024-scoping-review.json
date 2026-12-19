@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "campbell-2024-scoping-review",
+  "humanReadableRef": "Campbell et al. (2024)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Evidence for and against banning mobile phones in schools: A scoping review",
+    "doi": "10.1177/20556365241270394"
+  },
+  "rels": {}
+}

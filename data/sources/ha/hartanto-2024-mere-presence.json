@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "hartanto-2024-mere-presence",
+  "humanReadableRef": "Hartanto et al. (2024)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The effect of mere presence of smartphone on cognitive functions: A four-level meta-analysis",
+    "doi": "10.1037/tmb0000123"
+  },
+  "rels": {}
+}

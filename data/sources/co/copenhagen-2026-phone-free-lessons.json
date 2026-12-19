@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "copenhagen-2026-phone-free-lessons",
+  "humanReadableRef": "University of Copenhagen (2026)",
+  "isPeerReviewed": false,
+  "findMe": {
+    "canonicalName": "Phone-free lessons boost marks, major experiment shows",
+    "bestlink": "https://www.ku.dk/news/all-news/phone-free-lessons-boost-marks-major-experiment-shows"
+  },
+  "rels": {
+    "sungu-2026-phones-impede-learning": "is a press release about"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "source",
+  "key": "meltzer-2026-extra-week",
+  "humanReadableRef": "Meltzer (2026), Chalkbeat",
+  "isPeerReviewed": false,
+  "findMe": {
+    "canonicalName": "A Yondr pouch might be as effective as an extra week of learning, new cell phone ban study finds",
+    "bestlink": "https://www.chalkbeat.org/2026/11/17/school-cell-phone-bans-could-yield-small-learning-gains-study-finds/"
+  },
+  "rels": {}
+}

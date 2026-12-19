@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "boettger-2023-brain-drain",
+  "humanReadableRef": "Böttger et al. (2023)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Does the Brain Drain Effect Really Exist? A Meta-Analysis",
+    "doi": "10.3390/bs13090751"
+  },
+  "rels": {}
+}

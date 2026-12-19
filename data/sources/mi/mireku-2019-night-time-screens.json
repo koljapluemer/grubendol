@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "mireku-2019-night-time-screens",
+  "humanReadableRef": "Mireku et al. (2019)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Night-time screen-based media device use and adolescents’ sleep and health-related quality of life",
+    "doi": "10.1016/j.envint.2018.11.069"
+  },
+  "rels": {}
+}

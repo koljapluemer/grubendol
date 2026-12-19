@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "bjerre-nielsen-2020-overestimated",
+  "humanReadableRef": "Bjerre-Nielsen et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Negative Effect of Smartphone Use on Academic Performance May Be Overestimated: Evidence From a 2-Year Panel Study",
+    "doi": "10.1177/0956797620956613"
+  },
+  "rels": {}
+}

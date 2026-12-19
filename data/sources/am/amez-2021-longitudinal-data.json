@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "amez-2021-longitudinal-data",
+  "humanReadableRef": "Amez et al. (2021)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Smartphone use and academic performance: First evidence from longitudinal data",
+    "freelink": "https://biblio.ugent.be/publication/8716568/file/8716569.pdf",
+    "doi": "10.1177/14614448211012374"
+  },
+  "rels": {}
+}

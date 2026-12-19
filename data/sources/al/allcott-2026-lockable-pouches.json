@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "allcott-2026-lockable-pouches",
+  "humanReadableRef": "Allcott et al. (2026)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Effects of School Phone Bans: National Evidence from Lockable Pouches",
+    "freelink": "https://web.stanford.edu/~gentzkow/research/PhoneBans.pdf",
+    "doi": "10.3386/w35132"
+  },
+  "rels": {}
+}

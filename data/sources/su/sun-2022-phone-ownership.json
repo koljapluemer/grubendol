@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "sun-2022-phone-ownership",
+  "humanReadableRef": "Sun et al. (2022)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Are mobile phone ownership and age of acquisition associated with child adjustment? A 5-year prospective study among low-income Latinx children",
+    "doi": "10.1111/cdev.13851"
+  },
+  "rels": {}
+}

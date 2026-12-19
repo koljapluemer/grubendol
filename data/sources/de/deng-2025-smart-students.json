@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "deng-2025-smart-students",
+  "humanReadableRef": "Deng et al. (2025)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "From Smartphones to Smart Students: Learning vs. Distraction Using Smartphones in the Classroom",
+    "freelink": "https://researchonline.lse.ac.uk/id/eprint/127138/",
+    "doi": "10.1287/isre.2022.0078"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "schoeni-2015-phone-use-at-night",
+  "humanReadableRef": "Schoeni et al. (2015)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Symptoms and Cognitive Functions in Adolescents in Relation to Mobile Phone Use during Night",
+    "doi": "10.1371/journal.pone.0133528"
+  },
+  "rels": {}
+}

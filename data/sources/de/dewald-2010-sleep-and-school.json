@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "dewald-2010-sleep-and-school",
+  "humanReadableRef": "Dewald et al. (2010)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The influence of sleep quality, sleep duration and sleepiness on school performance in children and adolescents: A meta-analytic review",
+    "doi": "10.1016/j.smrv.2009.10.004"
+  },
+  "rels": {}
+}

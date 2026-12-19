@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "ruiz-pardo-2022-brain-drain-replication",
+  "humanReadableRef": "Ruiz Pardo and Minda (2022)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Reexamining the “brain drain” effect: A replication of Ward et al. (2017)",
+    "doi": "10.1016/j.actpsy.2022.103717"
+  },
+  "rels": {}
+}

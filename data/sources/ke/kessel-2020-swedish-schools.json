@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "kessel-2020-swedish-schools",
+  "humanReadableRef": "Kessel et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The impact of banning mobile phones in Swedish secondary schools",
+    "freelink": "https://www.ifn.se/wfiles/wp/wp1288.pdf",
+    "doi": "10.1016/j.econedurev.2020.102009"
+  },
+  "rels": {}
+}

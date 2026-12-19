@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "ward-2017-brain-drain",
+  "humanReadableRef": "Ward et al. (2017)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Brain Drain: The Mere Presence of One’s Own Smartphone Reduces Available Cognitive Capacity",
+    "doi": "10.1086/691462"
+  },
+  "rels": {}
+}

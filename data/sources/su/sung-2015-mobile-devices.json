@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "sung-2015-mobile-devices",
+  "humanReadableRef": "Sung et al. (2015)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The effects of integrating mobile devices with teaching and learning on students’ learning performance: A meta-analysis and research synthesis",
+    "doi": "10.1016/j.compedu.2015.11.008"
+  },
+  "rels": {}
+}
