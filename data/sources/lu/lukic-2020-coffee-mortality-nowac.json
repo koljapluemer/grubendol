@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "lukic-2020-coffee-mortality-nowac",
+  "humanReadableRef": "Lukic et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Coffee consumption and overall and cause-specific mortality: the Norwegian Women and Cancer Study (NOWAC)",
+    "doi": "10.1007/s10654-020-00664-x",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7524812/"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "chieng-2022-coffee-subtypes",
+  "humanReadableRef": "Chieng et al. (2022)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The impact of coffee subtypes on incident cardiovascular disease, arrhythmias, and mortality: long-term outcomes from the UK Biobank",
+    "doi": "10.1093/eurjpc/zwac189"
+  },
+  "rels": {}
+}

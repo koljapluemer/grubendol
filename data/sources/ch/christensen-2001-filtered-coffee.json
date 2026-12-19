@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "christensen-2001-filtered-coffee",
+  "humanReadableRef": "Christensen et al. (2001)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Abstention from filtered coffee reduces the concentrations of plasma homocysteine and serum cholesterol—a randomized controlled trial",
+    "doi": "10.1093/ajcn/74.3.302"
+  },
+  "rels": {}
+}

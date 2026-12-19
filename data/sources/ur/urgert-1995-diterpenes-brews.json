@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "urgert-1995-diterpenes-brews",
+  "humanReadableRef": "Urgert et al. (1995)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Levels of the cholesterol-elevating diterpenes cafestol and kahweol in various coffee brews",
+    "doi": "10.1021/jf00056a039"
+  },
+  "rels": {}
+}

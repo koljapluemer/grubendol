@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "ruggiero-2021-coffee-moli-sani",
+  "humanReadableRef": "Ruggiero et al. (2021)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Daily Coffee Drinking Is Associated with Lower Risks of Cardiovascular and Total Mortality in a General Italian Population: Results from the Moli-sani Study",
+    "doi": "10.1093/jn/nxaa365"
+  },
+  "rels": {}
+}

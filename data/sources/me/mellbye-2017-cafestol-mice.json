@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "mellbye-2017-cafestol-mice",
+  "humanReadableRef": "Mellbye et al. (2017)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Cafestol, a Bioactive Substance in Coffee, Has Antidiabetic Properties in KKAy Mice",
+    "doi": "10.1021/acs.jnatprod.7b00395"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "cai-2012-coffee-lipids",
+  "humanReadableRef": "Cai et al. (2012)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The effect of coffee consumption on serum lipids: a meta-analysis of randomized controlled trials",
+    "doi": "10.1038/ejcn.2012.68"
+  },
+  "rels": {}
+}

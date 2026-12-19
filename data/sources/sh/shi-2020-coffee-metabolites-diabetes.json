@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "shi-2020-coffee-metabolites-diabetes",
+  "humanReadableRef": "Shi et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Plasma metabolite biomarkers of boiled and filtered coffee intake and their association with type 2 diabetes risk",
+    "doi": "10.1111/joim.13009"
+  },
+  "rels": {}
+}

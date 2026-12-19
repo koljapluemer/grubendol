@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "van-dusseldorp-1991-paper-filter",
+  "humanReadableRef": "van Dusseldorp et al. (1991)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Cholesterol-raising factor from boiled coffee does not pass a paper filter",
+    "doi": "10.1161/01.atv.11.3.586"
+  },
+  "rels": {}
+}

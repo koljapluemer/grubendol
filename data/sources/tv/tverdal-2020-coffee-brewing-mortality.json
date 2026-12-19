@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "tverdal-2020-coffee-brewing-mortality",
+  "humanReadableRef": "Tverdal et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Coffee consumption and mortality from cardiovascular diseases and total mortality: Does the brewing method matter?",
+    "doi": "10.1177/2047487320914443"
+  },
+  "rels": {}
+}

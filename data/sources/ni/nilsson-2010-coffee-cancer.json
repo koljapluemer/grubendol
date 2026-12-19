@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "nilsson-2010-coffee-cancer",
+  "humanReadableRef": "Nilsson et al. (2010)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Consumption of filtered and boiled coffee and the risk of incident cancer: a prospective cohort study",
+    "doi": "10.1007/s10552-010-9582-x"
+  },
+  "rels": {}
+}

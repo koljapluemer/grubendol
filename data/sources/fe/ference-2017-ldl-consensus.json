@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "ference-2017-ldl-consensus",
+  "humanReadableRef": "Ference et al. (2017)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Low-density lipoproteins cause atherosclerotic cardiovascular disease. 1. Evidence from genetic, epidemiologic, and clinical studies. A consensus statement from the European Atherosclerosis Society Consensus Panel",
+    "doi": "10.1093/eurheartj/ehx144"
+  },
+  "rels": {}
+}

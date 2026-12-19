@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "grioni-2015-espresso-coronary",
+  "humanReadableRef": "Grioni et al. (2015)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Espresso coffee consumption and risk of coronary heart disease in a large Italian cohort",
+    "doi": "10.1371/journal.pone.0126550"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "gross-1997-diterpenes-brews",
+  "humanReadableRef": "Gross et al. (1997)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Analysis of the content of the diterpenes cafestol and kahweol in coffee brews",
+    "doi": "10.1016/s0278-6915(96)00123-8"
+  },
+  "rels": {}
+}

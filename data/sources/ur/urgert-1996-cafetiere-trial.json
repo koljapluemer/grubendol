@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "urgert-1996-cafetiere-trial",
+  "humanReadableRef": "Urgert et al. (1996)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Comparison of effect of cafetière and filtered coffee on serum concentrations of liver aminotransferases and lipids: six month randomised controlled trial",
+    "doi": "10.1136/bmj.313.7069.1362",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2352912/"
+  },
+  "rels": {}
+}

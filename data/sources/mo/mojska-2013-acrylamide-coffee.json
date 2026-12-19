@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "mojska-2013-acrylamide-coffee",
+  "humanReadableRef": "Mojska & Gielecińska (2013)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Studies of acrylamide level in coffee and coffee substitutes: influence of raw material and manufacturing conditions",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/24325083/"
+  },
+  "rels": {}
+}

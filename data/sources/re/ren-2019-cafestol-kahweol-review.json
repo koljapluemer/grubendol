@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "ren-2019-cafestol-kahweol-review",
+  "humanReadableRef": "Ren et al. (2019)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Cafestol and Kahweol: A Review on Their Bioactivities and Pharmacological Properties",
+    "doi": "10.3390/ijms20174238"
+  },
+  "rels": {}
+}

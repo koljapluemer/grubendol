@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "orrje-2025-machine-coffee",
+  "humanReadableRef": "Orrje et al. (2025)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Cafestol and kahweol concentrations in workplace machine coffee compared with conventional brewing methods",
+    "doi": "10.1016/j.numecd.2025.103933",
+    "freelink": "https://research.chalmers.se/publication/545621/file/545621_Fulltext.pdf"
+  },
+  "rels": {}
+}

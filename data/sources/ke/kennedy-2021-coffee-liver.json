@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "kennedy-2021-coffee-liver",
+  "humanReadableRef": "Kennedy et al. (2021)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "All coffee types decrease the risk of adverse clinical outcomes in chronic liver disease: a UK Biobank study",
+    "doi": "10.1186/s12889-021-10991-7"
+  },
+  "rels": {}
+}

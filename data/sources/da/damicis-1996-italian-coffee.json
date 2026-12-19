@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "damicis-1996-italian-coffee",
+  "humanReadableRef": "D’Amicis et al. (1996)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Italian style brewed coffee: effect on serum cholesterol in young men",
+    "doi": "10.1093/ije/25.3.513"
+  },
+  "rels": {}
+}
