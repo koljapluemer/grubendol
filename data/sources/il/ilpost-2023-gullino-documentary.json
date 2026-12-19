@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "ilpost-2023-gullino-documentary",
+  "humanReadableRef": "Il Post (2023)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Il Post, 31 March 2023, on Francesco Gullino and the Danish documentary Paraplymordet",
+    "freelink": "https://www.ilpost.it/2023/03/31/francesco-gullino-caso-documentario-ombrello-bulgaro/"
+  },
+  "rels": {}
+}

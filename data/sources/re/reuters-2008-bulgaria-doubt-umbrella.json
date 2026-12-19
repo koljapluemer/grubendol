@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "reuters-2008-bulgaria-doubt-umbrella",
+  "humanReadableRef": "Reuters (2008)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Bulgaria Casts Doubt On London Poisoned Umbrella Killing",
+    "freelink": "https://www.rferl.org/a/Bulgaria_Casts_Doubt_On_London_Poisoned_Umbrella_Killing/1197318.html"
+  },
+  "rels": {}
+}
