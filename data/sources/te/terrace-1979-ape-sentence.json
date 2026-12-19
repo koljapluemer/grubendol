@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "terrace-1979-ape-sentence",
+  "humanReadableRef": "Terrace et al. (1979)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Can an ape create a sentence?",
+    "doi": "10.1126/science.504995"
+  },
+  "rels": {}
+}

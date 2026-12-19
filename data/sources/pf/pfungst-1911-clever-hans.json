@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "pfungst-1911-clever-hans",
+  "humanReadableRef": "Pfungst (1911)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Clever Hans (the horse of Mr. von Osten)",
+    "freelink": "https://www.gutenberg.org/ebooks/33936"
+  },
+  "rels": {}
+}

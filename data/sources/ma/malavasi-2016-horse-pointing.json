@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "malavasi-2016-horse-pointing",
+  "humanReadableRef": "Malavasi & Huber (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Evidence of heterospecific referential communication from domestic horses (Equus caballus) to humans",
+    "doi": "10.1007/s10071-016-0987-0"
+  },
+  "rels": {}
+}

@@ -1,6 +1,6 @@
-{"text":"is part of","from":["question"],"to":["question"],"color":{"hue":255,"strength":0.25}}
-{"text":"bears on","from":["question","assertion"],"to":["question","assertion"],"color":{"hue":255,"strength":0.35}}
-{"text":"can both be true with","from":["assertion"],"to":["assertion"],"color":{"hue":170,"strength":0.35}}
-{"text":"explains why","from":["assertion"],"to":["assertion"],"color":{"hue":110,"strength":0.5}}
-{"text":"limits","from":["assertion"],"to":["assertion"],"color":{"hue":85,"strength":0.5}}
-{"text":"doesn’t settle","from":["assertion"],"to":["question","assertion"],"color":{"hue":85,"strength":0.25}}
+{"text":"is part of","in":{"de":"ist Teil von"},"from":["question"],"to":["question"],"color":{"hue":255,"strength":0.25}}
+{"text":"bears on","in":{"de":"ist von Belang für"},"from":["question","assertion"],"to":["question","assertion"],"color":{"hue":255,"strength":0.35}}
+{"text":"can both be true with","in":{"de":"kann zugleich wahr sein mit"},"from":["assertion"],"to":["assertion"],"color":{"hue":170,"strength":0.35}}
+{"text":"explains why","in":{"de":"erklärt, warum"},"from":["assertion"],"to":["assertion"],"color":{"hue":110,"strength":0.5}}
+{"text":"limits","in":{"de":"schränkt ein"},"from":["assertion"],"to":["assertion"],"color":{"hue":85,"strength":0.5}}
+{"text":"doesn’t settle","in":{"de":"entscheidet nicht"},"from":["assertion"],"to":["question","assertion"],"color":{"hue":85,"strength":0.25}}

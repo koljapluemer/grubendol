@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "ringhofer-2017-unsolvable-task",
+  "humanReadableRef": "Ringhofer & Yamamoto (2017)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Domestic horses send signals to humans when they face with an unsolvable task",
+    "doi": "10.1007/s10071-016-1056-4"
+  },
+  "rels": {}
+}

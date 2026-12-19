@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "bastos-2024-button-combinations",
+  "humanReadableRef": "Bastos et al. (2024)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Soundboard-trained dogs produce non-accidental, non-random and non-imitative two-button combinations",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11628621/",
+    "doi": "10.1038/s41598-024-79517-6"
+  },
+  "rels": {}
+}

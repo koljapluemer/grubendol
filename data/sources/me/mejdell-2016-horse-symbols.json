@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "mejdell-2016-horse-symbols",
+  "humanReadableRef": "Mejdell et al. (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Horses can learn to use symbols to communicate their preferences",
+    "doi": "10.1016/j.applanim.2016.07.014"
+  },
+  "rels": {}
+}

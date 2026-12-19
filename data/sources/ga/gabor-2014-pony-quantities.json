@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "gabor-2014-pony-quantities",
+  "humanReadableRef": "Gabor & Gerken (2014)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Shetland ponies (Equus caballus) show quantity discrimination in a matching-to-sample design",
+    "doi": "10.1007/s10071-014-0753-0"
+  },
+  "rels": {}
+}
