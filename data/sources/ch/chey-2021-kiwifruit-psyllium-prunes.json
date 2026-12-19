@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "chey-2021-kiwifruit-psyllium-prunes",
+  "humanReadableRef": "Chey et al. (2021)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Exploratory Comparative Effectiveness Trial of Green Kiwifruit, Psyllium, or Prunes in US Patients With Chronic Constipation",
+    "doi": "10.14309/ajg.0000000000001149"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "attaluri-2011-prunes",
+  "humanReadableRef": "Attaluri et al. (2011)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Randomised clinical trial: dried plums (prunes) vs. psyllium for constipation",
+    "doi": "10.1111/j.1365-2036.2011.04594.x"
+  },
+  "rels": {}
+}

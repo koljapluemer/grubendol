@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "gearry-2023-kiwifruit",
+  "humanReadableRef": "Gearry et al. (2023)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Consumption of 2 Green Kiwifruits Daily Improves Constipation and Abdominal Comfort",
+    "doi": "10.14309/ajg.0000000000002124",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10226473/"
+  },
+  "rels": {}
+}

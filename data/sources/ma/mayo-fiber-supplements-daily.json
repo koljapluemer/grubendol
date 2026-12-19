@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "mayo-fiber-supplements-daily",
+  "humanReadableRef": "Mayo Clinic on fibre supplements",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Fiber supplements: Safe to take every day?",
+    "bestlink": "https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/expert-answers/fiber-supplements/faq-20058513"
+  },
+  "rels": {}
+}

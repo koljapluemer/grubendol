@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "armet-2026-fiber-individual",
+  "humanReadableRef": "Armet et al. (2026)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Fermentation-independent and microbiome-linked individualized clinical responses to dietary fiber in a randomized controlled trial",
+    "doi": "10.1016/j.chom.2026.11.007"
+  },
+  "rels": {}
+}
