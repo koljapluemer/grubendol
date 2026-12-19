@@ -131,4 +131,4 @@ Five agents got the same instructions and the question "Does social media use ha
 4. **Add the meanings,** the phrases for repeats and shared data, and the checks for contradictions and gaps.
 5. **Test it with a reader:** the graph against a one-page summary, on a question they don't know.
 
-The records from the test aren't in the graph and shouldn't be added before the first two steps. They are kept outside the repo, and make a good test case for both.
+The merged records from the test were added to the graph on 2026-12-19, converted to the current model. They still make a good test case for the first step.
