@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "xiao-2020-psyllium-diabetes",
+  "humanReadableRef": "Xiao et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The effect of psyllium consumption on weight, body mass index, lipid profile, and glucose metabolism in diabetic patients",
+    "doi": "10.1002/ptr.6609"
+  },
+  "rels": {}
+}

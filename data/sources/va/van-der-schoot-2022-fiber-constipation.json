@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "van-der-schoot-2022-fiber-constipation",
+  "humanReadableRef": "van der Schoot et al. (2022)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Effect of Fiber Supplementation on Chronic Constipation in Adults",
+    "doi": "10.1093/ajcn/nqac184",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9535527/"
+  },
+  "rels": {}
+}

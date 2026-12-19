@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "flannery-2022-lead-reference",
+  "humanReadableRef": "Flannery & Middleton (2022)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Updated interim reference levels for dietary lead to support FDA's Closer to Zero action plan",
+    "doi": "10.1016/j.yrtph.2022.105202"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "asvarujanon-2004-psyllium-minerals",
+  "humanReadableRef": "Asvarujanon et al. (2004)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Inhibitory effects of psyllium on rat mineral absorption were abolished by reduction of viscosity with partial hydrolysis",
+    "doi": "10.1271/bbb.68.1737"
+  },
+  "rels": {}
+}

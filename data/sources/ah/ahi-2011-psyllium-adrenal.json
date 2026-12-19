@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "ahi-2011-psyllium-adrenal",
+  "humanReadableRef": "Ahi et al. (2011)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A bulking agent may lead to adrenal insufficiency crisis: a case report",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/22071646/"
+  },
+  "rels": {}
+}

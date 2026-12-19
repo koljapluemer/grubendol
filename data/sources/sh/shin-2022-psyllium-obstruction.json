@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "shin-2022-psyllium-obstruction",
+  "humanReadableRef": "Shin et al. (2022)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Acute esophageal obstruction after ingestion of psyllium seed husk powder: A case report",
+    "doi": "10.12998/wjcc.v10.i7.2336",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8895160/"
+  },
+  "rels": {}
+}

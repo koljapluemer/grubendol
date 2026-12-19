@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "rao-2021-constipation-remedies",
+  "humanReadableRef": "Rao et al. (2021)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Efficacy and Safety of Over-the-Counter Therapies for Chronic Constipation: An Updated Systematic Review",
+    "doi": "10.14309/ajg.0000000000001222",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191753/"
+  },
+  "rels": {}
+}

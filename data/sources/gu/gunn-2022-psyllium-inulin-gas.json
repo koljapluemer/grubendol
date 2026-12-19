@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "gunn-2022-psyllium-inulin-gas",
+  "humanReadableRef": "Gunn et al. (2022)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Psyllium reduces inulin-induced colonic gas production in IBS: MRI and in vitro fermentation studies",
+    "doi": "10.1136/gutjnl-2021-324784",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8995815/"
+  },
+  "rels": {}
+}

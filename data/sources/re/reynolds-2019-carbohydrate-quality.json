@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "reynolds-2019-carbohydrate-quality",
+  "humanReadableRef": "Reynolds et al. (2019)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Carbohydrate quality and human health: a series of systematic reviews and meta-analyses",
+    "doi": "10.1016/S0140-6736(18)31809-9"
+  },
+  "rels": {}
+}

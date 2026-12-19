@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "van-der-schoot-2024-foods-constipation",
+  "humanReadableRef": "van der Schoot et al. (2024)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Systematic review and meta-analysis: Foods, drinks and diets and their effect on chronic constipation in adults",
+    "doi": "10.1111/apt.17782"
+  },
+  "rels": {}
+}

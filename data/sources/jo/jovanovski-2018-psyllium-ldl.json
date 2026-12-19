@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "jovanovski-2018-psyllium-ldl",
+  "humanReadableRef": "Jovanovski et al. (2018)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Effect of psyllium (Plantago ovata) fiber on LDL cholesterol and alternative lipid targets, non-HDL cholesterol and apolipoprotein B",
+    "doi": "10.1093/ajcn/nqy115"
+  },
+  "rels": {}
+}

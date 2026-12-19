@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "heaney-1995-psyllium-calcium",
+  "humanReadableRef": "Heaney & Weaver (1995)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Effect of psyllium on absorption of co-ingested calcium",
+    "doi": "10.1111/j.1532-5415.1995.tb07333.x"
+  },
+  "rels": {}
+}

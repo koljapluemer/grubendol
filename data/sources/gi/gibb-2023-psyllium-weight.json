@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "gibb-2023-psyllium-weight",
+  "humanReadableRef": "Gibb et al. (2023)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Psyllium is a natural nonfermented gel-forming fiber that is effective for weight loss",
+    "doi": "10.1097/JXX.0000000000000882",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10389520/"
+  },
+  "rels": {}
+}

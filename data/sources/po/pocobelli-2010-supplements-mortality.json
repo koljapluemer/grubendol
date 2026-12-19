@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "pocobelli-2010-supplements-mortality",
+  "humanReadableRef": "Pocobelli et al. (2010)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Total mortality risk in relation to use of less-common dietary supplements",
+    "doi": "10.3945/ajcn.2009.28639",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2869514/"
+  },
+  "rels": {}
+}

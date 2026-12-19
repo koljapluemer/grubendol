@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "sussman-1990-psyllium-anaphylaxis",
+  "humanReadableRef": "Sussman & Dorian (1990)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Psyllium anaphylaxis",
+    "doi": "10.2500/108854190778879828"
+  },
+  "rels": {}
+}

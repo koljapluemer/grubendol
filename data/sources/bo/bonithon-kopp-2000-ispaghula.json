@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "bonithon-kopp-2000-ispaghula",
+  "humanReadableRef": "Bonithon-Kopp et al. (2000)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Calcium and fibre supplementation in prevention of colorectal adenoma recurrence: a randomised intervention trial",
+    "doi": "10.1016/s0140-6736(00)02813-0"
+  },
+  "rels": {}
+}

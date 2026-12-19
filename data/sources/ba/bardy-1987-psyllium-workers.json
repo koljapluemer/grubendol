@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "bardy-1987-psyllium-workers",
+  "humanReadableRef": "Bardy et al. (1987)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Occupational asthma and IgE sensitization in a pharmaceutical company processing psyllium",
+    "doi": "10.1164/arrd.1987.135.5.1033"
+  },
+  "rels": {}
+}

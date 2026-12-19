@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "mcrorie-2015-fiber-supplements",
+  "humanReadableRef": "McRorie (2015)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Evidence-Based Approach to Fiber Supplements and Clinically Meaningful Health Benefits, Part 1",
+    "doi": "10.1097/NT.0000000000000082",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4415962/"
+  },
+  "rels": {}
+}
