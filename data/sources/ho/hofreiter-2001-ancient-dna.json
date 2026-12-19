@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "hofreiter-2001-ancient-dna",
+  "humanReadableRef": "Hofreiter et al. (2001)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Ancient DNA",
+    "doi": "10.1038/35072071"
+  },
+  "rels": {}
+}

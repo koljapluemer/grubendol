@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "brown-2016-denisova-11-zooms",
+  "humanReadableRef": "Brown et al. (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Identification of a new hominin bone from Denisova Cave, Siberia using collagen fingerprinting and mitochondrial DNA analysis",
+    "doi": "10.1038/srep23559"
+  },
+  "rels": {}
+}

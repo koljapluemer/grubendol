@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "allentoft-2012-half-life",
+  "humanReadableRef": "Allentoft et al. (2012)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The half-life of DNA in bone: measuring decay kinetics in 158 dated fossils",
+    "doi": "10.1098/rspb.2012.1745"
+  },
+  "rels": {}
+}

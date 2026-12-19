@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "gunther-nettelblad-2019-reference-bias",
+  "humanReadableRef": "Günther & Nettelblad (2019)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The presence and impact of reference bias on population genomic studies of prehistoric human populations",
+    "doi": "10.1371/journal.pgen.1008302"
+  },
+  "rels": {}
+}

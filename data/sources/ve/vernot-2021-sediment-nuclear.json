@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "vernot-2021-sediment-nuclear",
+  "humanReadableRef": "Vernot et al. (2021)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Unearthing Neanderthal population history using nuclear and mitochondrial DNA from cave sediments",
+    "doi": "10.1126/science.abf1667"
+  },
+  "rels": {}
+}

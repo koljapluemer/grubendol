@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "pinhasi-2015-petrous",
+  "humanReadableRef": "Pinhasi et al. (2015)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Optimal Ancient DNA Yields from the Inner Ear Part of the Human Petrous Bone",
+    "doi": "10.1371/journal.pone.0129102"
+  },
+  "rels": {}
+}

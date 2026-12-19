@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "mpg-projekt-neandertaler",
+  "humanReadableRef": "Max-Planck-Gesellschaft, Projekt Neandertaler",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Entwicklungsgeschichte im neuen Licht",
+    "freelink": "https://www.mpg.de/projekt-neandertaler"
+  },
+  "rels": {}
+}

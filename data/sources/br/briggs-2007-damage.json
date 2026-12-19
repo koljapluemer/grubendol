@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "briggs-2007-damage",
+  "humanReadableRef": "Briggs et al. (2007)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Patterns of damage in genomic DNA sequences from a Neandertal",
+    "doi": "10.1073/pnas.0704665104"
+  },
+  "rels": {}
+}

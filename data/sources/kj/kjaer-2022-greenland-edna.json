@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "kjaer-2022-greenland-edna",
+  "humanReadableRef": "Kjær et al. (2022)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A 2-million-year-old ecosystem in Greenland uncovered by environmental DNA",
+    "doi": "10.1038/s41586-022-05453-y"
+  },
+  "rels": {}
+}

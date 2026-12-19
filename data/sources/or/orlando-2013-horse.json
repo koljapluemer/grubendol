@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "orlando-2013-horse",
+  "humanReadableRef": "Orlando et al. (2013)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Recalibrating Equus evolution using the genome sequence of an early Middle Pleistocene horse",
+    "doi": "10.1038/nature12323"
+  },
+  "rels": {}
+}

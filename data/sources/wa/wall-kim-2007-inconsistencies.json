@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "wall-kim-2007-inconsistencies",
+  "humanReadableRef": "Wall & Kim (2007)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Inconsistencies in Neanderthal genomic DNA sequences",
+    "doi": "10.1371/journal.pgen.0030175"
+  },
+  "rels": {}
+}

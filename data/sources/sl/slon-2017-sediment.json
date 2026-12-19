@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "slon-2017-sediment",
+  "humanReadableRef": "Slon et al. (2017)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Neandertal and Denisovan DNA from Pleistocene sediments",
+    "doi": "10.1126/science.aam9695"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "dabney-2013-cave-bear",
+  "humanReadableRef": "Dabney et al. (2013)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Complete mitochondrial genome sequence of a Middle Pleistocene cave bear reconstructed from ultrashort DNA fragments",
+    "doi": "10.1073/pnas.1314445110"
+  },
+  "rels": {}
+}
