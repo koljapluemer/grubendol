@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "broennimann-2016-nzz-grasten",
+  "humanReadableRef": "Brönnimann, NZZ am Sonntag (2016)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "«Menschen grasten nun mit dem Vieh»",
+    "freelink": "https://occrdata.unibe.ch/press_coverage/pdf/NZZ20160501.pdf"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "juette-2015-lemo-hungersnot",
+  "humanReadableRef": "Jütte, Deutsches Historisches Museum (2015)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Die Hungersnot 1816/17",
+    "freelink": "https://www.dhm.de/lemo/kapitel/vormaerz-und-revolution/alltagsleben/die-hungersnot-181617.html"
+  },
+  "rels": {}
+}

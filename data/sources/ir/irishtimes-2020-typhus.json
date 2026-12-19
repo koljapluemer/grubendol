@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "irishtimes-2020-typhus",
+  "humanReadableRef": "Irish Times (2020)",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Wakes, beggars and ‘bad air’: When typhus killed 65,000 people in Ireland",
+    "freelink": "https://www.irishtimes.com/news/ireland/irish-news/wakes-beggars-and-bad-air-when-typhus-killed-65-000-people-in-ireland-1.4203488"
+  },
+  "rels": {}
+}
