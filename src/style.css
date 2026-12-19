@@ -28,6 +28,11 @@ header { display: flex; align-items: center; gap: 16px; padding: 10px 16px; bord
 header .search { flex: 1; }
 .home { font-weight: 600; text-decoration: none; }
 .home:hover { color: var(--accent); }
+/* Long words in other languages would stick out of the cards. */
+.card [lang]:not(:lang(en)) { hyphens: auto; overflow-wrap: break-word; }
+/* The language of a text that isn't there in the one asked for. */
+.lang { margin-left: 6px; padding: 0 4px; font-size: 11px; font-weight: 400; border: 1px solid currentColor; border-radius: 4px; opacity: .7; }
+.languages { padding: 6px 8px; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--edge); border-radius: 6px; }
 main { position: relative; flex: 1; min-height: 0; }
 
 .search { position: relative; max-width: 640px; }

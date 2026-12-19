@@ -3,9 +3,13 @@
 
 /** What can be there once and be pointed at. Globally unique and without meaning (UUIDv7). */
 type Identified = { id: string }
-export type Question = Identified & { type: 'question'; text: string }
+/** `lang` is the language of the text, such as "de", and only there if that isn't English. */
+type Worded = Identified & { text: string; lang?: string }
+export type Question = Worded & { type: 'question' }
 /** Something somebody could say, not necessarily a fact, which the "~ " at its start marks. */
-export type Assertion = Identified & { type: 'assertion'; text: string }
+export type Assertion = Worded & { type: 'assertion' }
+/** The text of a question or assertion, whose `id` it has, in another language. Nothing has to have one. */
+export type Translation = Identified & { type: 'translation'; lang: string; text: string }
 /** Reads as a sentence: from, label, to. Only for sorting and finding the way, so no code may depend on the label's wording. */
 export type Link = Identified & { type: 'link'; from: string; to: string; label: string }
 
@@ -49,8 +53,8 @@ export type Rating = { person: string; target: string; value: number }
  * and `strength` goes from 0 for grey to 1. How light it is drawn is up to the view, so that it works on any background.
  */
 export type Color = { hue: number; strength: number }
-/** A wording offered for the labels of links between the given types of card. */
-export type Phrase = { text: string; color: Color; from: Card['type'][]; to: Card['type'][] }
+/** A wording offered for the labels of links between the given types of card. `in` has it in other languages, but records always use `text`. */
+export type Phrase = { text: string; in?: Record<string, string>; color: Color; from: Card['type'][]; to: Card['type'][] }
 
 /** A commit that changed a record. */
 export type Change = { commit: string; by: string; date: string; message: string }
@@ -60,6 +64,7 @@ export type Data = {
   /** Oldest first, so the last one that a person gave a record counts. */
   ratings: Rating[]
   phrases: Phrase[]
+  translations: Translation[]
   /** By id or key, oldest first. */
   history: Record<string, Change[]>
 }
@@ -90,6 +95,9 @@ export function forwarding(records: Stored[]) {
   }
 }
 
+/** A text with the keys of the sources it names changed. */
+export const renamed = (text: string, to: (key: string) => string) => partsOf(text).map((part, i) => (i % 2 ? `[[${to(part)}]]` : part)).join('')
+
 /** The records without forwards, with everything that pointed at one pointing at the record it is the same as. */
 export function settled(records: Stored[]): Entry[] {
   const to = forwarding(records)
@@ -97,7 +105,6 @@ export function settled(records: Stored[]): Entry[] {
     if (e.type === 'link') return { ...e, from: to(e.from), to: to(e.to) }
     if (e.type === 'hyperedge') return { ...e, from: e.from.map(to), ...(e.to && { to: to(e.to) }) }
     if (e.type === 'source') return { ...e, rels: Object.fromEntries(Object.entries(e.rels).map(([key, label]) => [to(key), label])) }
-    const text = partsOf(e.text).map((part, i) => (i % 2 ? `[[${to(part)}]]` : part)).join('')
-    return { ...e, text }
+    return { ...e, text: renamed(e.text, to) }
   })
 }

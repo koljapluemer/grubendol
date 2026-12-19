@@ -3,6 +3,7 @@
 import { addTo } from './collect.ts'
 import { broadQuestions, type EntryPoint } from './entry.ts'
 import { citedIn, forwarding, idOf, settled, type Card, type Change, type Data, type Entry, type Hyperedge, type Link, type Phrase, type Question, type Source } from './model.ts'
+import { translated } from './language.ts'
 import { isRejected } from './rated.ts'
 import { weigh, type Range } from './weigh.ts'
 
@@ -66,6 +67,8 @@ export const MOST = 40
 /** Holds all records in memory. Stands in for a server for as long as there are few of them. */
 export class MemoryStore implements Store {
   private entries: Map<string, Entry>
+  /** What each question can be found by: its text as shown, and the original. */
+  private findable = new Map<string, string>()
   private jointsOf = new Map<string, Joint[]>()
   private concluded = new Set<string>()
   /** By record, then by person. */
@@ -74,8 +77,11 @@ export class MemoryStore implements Store {
   private history: Data['history']
   private ranges?: Map<string, Range>
 
-  constructor({ records, ratings, phrases, history }: Data) {
-    this.entries = new Map(settled(records).map((e) => [idOf(e), e]))
+  /** `wanted` are the languages to show texts in, best first. Without any, each is in its original language. */
+  constructor({ records, ratings, phrases, history, translations }: Data, wanted: string[] = []) {
+    const originals = settled(records)
+    this.entries = new Map(translated(originals, { records, translations }, wanted).map((e) => [idOf(e), e]))
+    for (const e of originals) if (e.type === 'question') this.findable.set(e.id, `${(this.entries.get(e.id) as Question).text}\n${e.text}`.toLowerCase())
     this.phrased = new Map(phrases.map((p) => [p.text, p]))
     this.history = history
     const end = forwarding(records)
@@ -116,7 +122,7 @@ export class MemoryStore implements Store {
     const found: Question[] = []
     for (const e of this.entries.values()) {
       if (found.length >= limit) break
-      if (e.type === 'question' && words.every((w) => e.text.toLowerCase().includes(w))) found.push(e)
+      if (e.type === 'question' && words.every((w) => this.findable.get(e.id)!.includes(w))) found.push(e)
     }
     return { found, sources: this.sourcesIn(found) }
   }

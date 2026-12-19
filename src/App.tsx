@@ -1,16 +1,32 @@
 // The broad questions to start from, or one question at a time. Its id is in the URL, so the browser's back button and shared links work.
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ReactFlowProvider } from '@xyflow/react'
-import type { Phrase, Question } from './model.ts'
+import type { Data, Phrase, Question } from './model.ts'
 import type { EntryPoint } from './entry.ts'
-import type { Found, Neighbourhood, Store } from './store.ts'
-import { inWords } from './Text.tsx'
+import { languagesOf } from './language.ts'
+import { MemoryStore, type Found, type Neighbourhood, type Store } from './store.ts'
+import { InWords, Language, nameOfLang } from './Text.tsx'
 import { GraphView } from './GraphView.tsx'
 import { Phrases } from './tint.ts'
 
 const idInUrl = () => location.hash.slice(1)
 
-export function App({ store }: { store: Store }) {
+/** The languages this browser asks for, without regions, best first. */
+const ASKED = navigator.languages.map((l) => l.split('-')[0].toLowerCase())
+const LANG = 'lang'
+
+export function App({ data }: { data: Data }) {
+  const languages = useMemo(() => languagesOf(data), [data])
+  const [lang, setLang] = useState(() => [localStorage.getItem(LANG), ...ASKED].find((l) => l && languages.includes(l)) ?? languages[0])
+  const store = useMemo(() => new MemoryStore(data, [lang, ...ASKED]), [data, lang])
+  const choose = (l: string) => { localStorage.setItem(LANG, l); setLang(l) }
+  return <Language value={lang}>
+    {/* Everything is placed by the size of its text, so another language starts afresh. */}
+    <Page key={lang} store={store} languages={languages} lang={lang} onLang={choose} />
+  </Language>
+}
+
+function Page({ store, languages, lang, onLang }: { store: Store; languages: string[]; lang: string; onLang: (lang: string) => void }) {
   const [questionId, setQuestionId] = useState(idInUrl)
   /** undefined while loading, null if there is no such question. */
   const [hood, setHood] = useState<Neighbourhood | null>()
@@ -32,7 +48,11 @@ export function App({ store }: { store: Store }) {
 
   if (!phrases) return null
   return <Phrases value={phrases}>
-    <header><a className="home" href="#">Start</a><Search store={store} /></header>
+    <header><a className="home" href="#">Start</a><Search store={store} />
+      {languages.length > 1 && <select className="languages" aria-label="Language of the texts" title="Language of the texts" value={lang} onChange={(e) => onLang(e.target.value)}>
+        {languages.map((l) => <option key={l} value={l} lang={l}>{nameOfLang(l)}</option>)}
+      </select>}
+    </header>
     <main>
       {!questionId && <Start store={store} />}
       {hood && <ReactFlowProvider key={hood.question.id}>
@@ -54,7 +74,7 @@ function Start({ store }: { store: Store }) {
     return () => { current = false }
   }, [store])
   if (!found) return null
-  const name = (q: Question) => inWords(q.text, found.sources)
+  const name = (q: Question) => <InWords card={q} sources={found.sources} />
   return <div className="start">
     <h1>Where to start</h1>
     <p className="quiet">Broad questions: others lead into them. Search above for any other question.</p>
@@ -89,7 +109,7 @@ function Search({ store }: { store: Store }) {
     <input type="search" aria-label="Search questions" placeholder="Search questions" value={text}
       onFocus={() => setOpen(true)} onChange={(e) => { setText(e.target.value); setOpen(true) }} />
     {open && <ul>
-      {found.map((q) => <li key={q.id}><button type="button" onClick={() => go(q)}>{inWords(q.text, sources)}</button></li>)}
+      {found.map((q) => <li key={q.id}><button type="button" onClick={() => go(q)}><InWords card={q} sources={sources} /></button></li>)}
       {!found.length && <li className="quiet">No question contains all of these words</li>}
       {found.length === SHOWN && <li className="quiet">There may be more. Add a word to narrow it down.</li>}
     </ul>}

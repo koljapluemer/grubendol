@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import type { Data, Phrase, Rating, Stored } from '../src/model.ts'
+import type { Data, Phrase, Question, Rating, Stored, Translation } from '../src/model.ts'
 import { MemoryStore, MOST } from '../src/store.ts'
 import { problemsIn } from '../src/validate.ts'
 
@@ -25,7 +25,7 @@ const records: Stored[] = [
   edge(26, 'implies', [2], 9), edge(27, 'contradicts', [9], 10), edge(28, 'implies', [11], 10), link(29, 12, 11),
 ]
 const ratings = [rate('ada', 21, 0.9), rate('ben', 21, 0.1), rate('ada', 21, 0.5), rate('ben', 22, 1)]
-const data: Data = { records, ratings, phrases: [phrase()], history: { [id(2)]: [{ commit: 'abc', by: 'Ada', date: '2026-01-01', message: 'Looking out of the window' }] } }
+const data: Data = { records, ratings, phrases: [phrase()], translations: [], history: { [id(2)]: [{ commit: 'abc', by: 'Ada', date: '2026-01-01', message: 'Looking out of the window' }] } }
 const store = new MemoryStore(data)
 const withMore = (more: Stored[], rated: Rating[] = []): Data => ({ ...data, records: [...records, ...more], ratings: [...ratings, ...rated] })
 const without = (...ns: number[]) => records.filter((e) => !ns.some((n) => 'id' in e && e.id === id(n)))
@@ -116,6 +116,41 @@ test('what points at a forwarded record means the one it is the same as', async 
   assert.equal(problemsIn({ ...merged, records: merged.records.filter((e) => !('id' in e && e.id === id(91))) }).length > 0, true, 'a forward to nowhere')
 })
 
+const german = (n: number, text: string, more: object = {}) => ({ type: 'translation', id: id(n), lang: 'de', text, ...more }) as Translation
+const inGerman = (...translations: Translation[]): Data => ({ ...data, translations })
+
+test('texts are in the first language asked for that they have, or else in their own', async () => {
+  const some: Data = { ...withMore([make('question', 90, { text: 'Warum ist der Mond grau?', lang: 'de' })]), translations: [german(1, 'Warum ist der Himmel blau?'), german(3, '~ laut [[book-1900]] sind Sonnenuntergänge rot')] }
+  const shown = async (...wanted: string[]) => (await new MemoryStore(some, wanted).cards([id(1), id(2), id(90)])).nodes.map((n) => [n.text, n.lang ?? 'en'])
+  const [sky, air, moon] = [['Why is the sky blue?', 'en'], ['~ air scatters blue light more', 'en'], ['Warum ist der Mond grau?', 'de']]
+  assert.deepEqual(await shown('de'), [['Warum ist der Himmel blau?', 'de'], air, moon])
+  assert.deepEqual(await shown('fr', 'en'), [sky, air, moon])
+  assert.deepEqual(await shown(), [sky, air, moon])
+  const hood = (await new MemoryStore(some, ['de']).neighbourhood(id(1)))!
+  assert.deepEqual([ids(hood.nodes), sorted(hood.evidence)], [[1, 2, 3, 4, 5, 6, 9, 10, 11, 12], [3, 5, 11]], 'the graph is the same')
+})
+
+test('questions are found in the language shown and in the original', async () => {
+  const found = async (text: string, ...wanted: string[]) => ids((await new MemoryStore(inGerman(german(1, 'Warum ist der Himmel blau?')), wanted).searchQuestions(text, 10)).found as Question[])
+  assert.deepEqual([await found('himmel', 'de'), await found('sky', 'de'), await found('himmel', 'en')], [[1], [1], []])
+})
+
+test('broken translations are reported, but missing ones never are', () => {
+  const wrong = (...all: Translation[]) => problemsIn(inGerman(...all)).length
+  assert.equal(wrong(german(1, 'Warum ist der Himmel blau?'), german(3, '~ laut [[book-1900]] sind Sonnenuntergänge rot')), 0)
+  assert.equal(wrong(german(1, 'なぜ空は青いのか？', { lang: 'ja' })), 0)
+  assert.equal(wrong(german(1, 'Der Himmel ist blau')), 1)
+  assert.equal(wrong(german(2, 'Luft streut blaues Licht stärker')), 1)
+  assert.equal(wrong(german(3, '~ Sonnenuntergänge sind rot')), 1, 'the source is missing')
+  assert.equal(wrong(german(1, 'Why?', { lang: 'en' })), 1, 'the original is in English')
+  assert.equal(wrong(german(1, 'Warum?'), german(1, 'Wieso?')), 1)
+  assert.equal(wrong(german(99, 'Warum?')), 1)
+  assert.equal(wrong(german(20, '~ x')), 1, 'a hyperedge has no text')
+  assert.equal(wrong(german(1, 'Warum?', { by: 'ada' })), 1)
+  assert.equal(problemsIn({ ...withMore([make('question', 90, { text: 'Warum ist der Himmel blau?', lang: 'de' })]), translations: [german(1, 'Warum ist der Himmel blau?')] }).length, 1, 'the same question, added in German')
+  assert.deepEqual([broken(make('assertion', 90, { text: '~ x', lang: 'de' })), broken(make('assertion', 90, { text: '~ x', lang: 'en' })), broken(make('assertion', 90, { text: '~ x', lang: 'German' }))], [0, 1, 1])
+})
+
 const broken = (...more: Stored[]) => problemsIn(withMore(more)).length
 
 test('broken records are reported', () => {
@@ -140,6 +175,7 @@ test('broken phrases are reported', () => {
   const wrong = (more: object) => problemsIn({ ...data, phrases: [phrase(), phrase({ text: 'x', ...more })] }).length
   assert.deepEqual([wrong({}), wrong({ to: ['link'] }), wrong({ color: { hue: 360, strength: 0 } }), wrong({ text: 'any wording' })], [0, 1, 1, 1])
   assert.equal(wrong({ about: ['assertion'] }), 1)
+  assert.deepEqual([wrong({ in: { de: 'irgendein Wortlaut' } }), wrong({ in: { de: '' } }), wrong({ in: { en: 'y' } })], [0, 1, 1])
 })
 
 test('hyperedges are checked against what their kind can connect', () => {

@@ -10,7 +10,8 @@ const problems = [...inFiles, ...problemsIn(data)]
 if (problems.length) { console.error(problems.join('\n')); process.exit(1) }
 
 const entries = settled(data.records)
-console.log([...Map.groupBy(entries, (e) => e.type)].map(([type, all]) => `${all.length} ${type}`).join(', ') + `, ${data.ratings.length} rating, ${data.phrases.length} phrase`)
+console.log([...Map.groupBy(entries, (e) => e.type)].map(([type, all]) => `${all.length} ${type}`).join(', ') + `, ${data.ratings.length} rating, ${data.phrases.length} phrase`
+  + [...Map.groupBy(data.translations, (t) => t.lang)].map(([lang, all]) => `, ${all.length} translation into ${lang}`).join(''))
 
 // Nothing below is wrong, but someone should look at it.
 const list = (title: string, items: Iterable<string>) => { const all = [...new Set(items)]; if (all.length) console.log(`${title}:\n  ${all.join('\n  ')}`) }

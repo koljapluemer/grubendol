@@ -16,7 +16,8 @@ Every record is a JSON file of its own in `data/`, so it can be opened, edited, 
 | `hyperedge` | Connects assertions with a meaning that code uses: one of five kinds, see below | `hyperedges/…` |
 | `source` | The smallest possible reference to a paper, a book, a post or anything else, see below | `sources/gu/<key>.json` |
 | rating | What one person gives a hyperedge or a link: a `value` from 0 to 1 for its `target` | `ratings/<GitHub login>/2026-12.jsonl`, one per line |
-| phrase | A standard wording for labels, with the types of card it suits and a `color` | `phrases.jsonl`, one per line |
+| phrase | A standard wording for labels, with the types of card it suits and a `color`, and `in` other languages if somebody translated it | `phrases.jsonl`, one per line |
+| `translation` | The `text` of a question or assertion, whose `id` it has, in another language, see below | `translations/<lang>/cd/ef/<id>.json` |
 
 An `id` is a UUIDv7, without meaning. The folders are its last four characters, because ids start with the time they were made and would otherwise all end up in the same few folders. A rating goes at the end of the file for the current month, which only that person adds to. The last one they gave a record counts.
 
@@ -57,6 +58,23 @@ A conclusion is an assertion or another hyperedge, which then holds or not. The 
 - **`findMe`** only takes `canonicalName`, `bestlink`, `freelink`, `originallink`, `archivelink`, `isbn10`, `isbn13` and `doi`. The list is in `src/model.ts`, and only grows if something can't be found with these.
 - **`rels`** connects it to other sources by their key: "is a chapter in", "is a newer edition of". Nothing that anyone could dispute belongs here. The narrower or newer source names the other one, and the page of each shows both directions.
 - **One source, many addresses.** `src/source.ts` brings the different ways to write a DOI, an ISBN or an arXiv, PubMed or PMC address into one form, and the check rejects two sources that share one. It can't know that a DOI and a PubMed address belong to the same paper, unless a source has both.
+
+### Languages
+
+```json
+{
+  "type": "translation",
+  "id": "01a27f57-cb41-7779-8efa-ef4fdc0c063c",
+  "lang": "de",
+  "text": "Sollten Krankenhäuser Patienten mit MRT-Magneten untersuchen, die stärker als 3 Tesla sind?"
+}
+```
+
+- **One language is enough.** Write a record in whichever you like, with `"lang": "de"` if it isn't English. Translations are optional, and a missing one is never a mistake. For a record in another language, one into English is welcome, because it makes duplicates easier to notice.
+- **Translate what somebody wants to read**, such as a question with the claims around it. Add a translation only if somebody has read it and it says exactly the same, no more and no less certain. A wrong one is corrected or deleted.
+- **It names the same sources** as the original, in any order. Links, hyperedges, ratings and sources have no language, so they are the same for everybody.
+- **Labels stay in English in the records**, as that is what phrases are found by. The view shows a phrase in the reader's language if its `in` has it. The words for the kinds of hyperedges are in `src/language.ts`.
+- **If a duplicate turns up in another language**, forward it with `sameAs` and keep its text as a translation of the one that stays.
 
 ### Rules
 
@@ -114,6 +132,8 @@ What a card is shows in its shape, not only its colour:
 - Evidence is a plain slip with square corners and a bar on its left.
 - A source named in a text is underlined, and opens its page in a new tab.
 
+The list in the corner chooses the language of the texts, and is only there if there is more than one. A text that isn't there in that language shows in the next one that the browser asks for, or else in its original one, with a small tag such as `en`. The page's own buttons and hints are only in English so far.
+
 To look around:
 
 - Click `+3` to unfold those cards, about eight at a time and doubts about them last, and the minus to fold them again with everything unfolded from them. They have dashed outlines, because they aren't part of what the question is about. No other card moves.
@@ -137,6 +157,7 @@ The bar in an assertion goes from 0 on the left to 1 on the right. It is wide if
 | File | Does |
 |---|---|
 | `src/model.ts` | The record types, the sources named in a text, and where forwards lead |
+| `src/language.ts` | Which language each text is shown in |
 | `src/source.ts` | Recognises a source under different addresses |
 | `src/rated.ts` | What several people's ratings amount to |
 | `src/validate.ts` | What makes records invalid |

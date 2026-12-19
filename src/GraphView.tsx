@@ -1,6 +1,6 @@
 // Draws one question's neighbourhood. React Flow does the drawing, zooming and panning, view.ts says what is shown,
 // layout.ts where cards go, and unfold.ts where those go that are added by unfolding a card.
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Controls, MarkerType, ReactFlow, useNodesInitialized, useOnViewportChange, useReactFlow, type OnNodesChange, type Viewport } from '@xyflow/react'
 import type { Joint, Neighbourhood, Store } from './store.ts'
 import { Card, GraphContext, Link, type CardNode, type LinkEdge } from './Card.tsx'
@@ -8,11 +8,13 @@ import { radial } from './layout.ts'
 import { boxAround, centerOf, type Box, type Size } from './geometry.ts'
 import { halves, shorten } from './route.ts'
 import { isLine, legsOf, lineOf, withHubs } from './hub.ts'
+import { kindIn } from './language.ts'
+import { Language } from './Text.tsx'
 import { Hyperedges, type Leg, type Plate } from './Hyperedges.tsx'
 import { controlScale } from './stub.ts'
 import { extend } from './unfold.ts'
 import { closeAll, contentsOf, fold, measure, nextFrom, toggle, unfold, viewOf } from './view.ts'
-import { useTint } from './tint.ts'
+import { Phrases, useTint } from './tint.ts'
 
 /** What the pointer rests on, a moment late. A pointer that only passes over a card, or through the gap between two,
  *  then doesn't light up and dim the whole graph each time. */
@@ -210,13 +212,13 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
     }
   })
   const boxOf = (id: string) => ({ ...layout!.boxes.get(id)!, ...(open.has(id) ? sizeOf(id) : {}) })
-  const tint = useTint()
+  const tint = useTint(), lang = useContext(Language), phrases = useContext(Phrases)
   const lookOf = (j: Joint) => `${look(j.id)} ${weight(j)}`
   const routeOf = (id: string, from: Box, to: Box) => { const route = layout?.routes.get(id); return route && shorten(route, from, to) }
   // Links and answers lie on the ground with the cards, and all other hyperedges float above.
   const edges = joints.filter((j) => j.layer === 0).map((j): LinkEdge => {
-    const { id, from: [from], to: [to], record } = j, label = record.type === 'link' ? record.label : 'answers'
-    const color = record.type === 'link' ? tint(label) : undefined, className = lookOf(j)
+    const { id, from: [from], to: [to], record } = j, label = record.type === 'link' ? phrases.get(record.label)?.in?.[lang] ?? record.label : kindIn(lang, 'answers')
+    const color = record.type === 'link' ? tint(record.label) : undefined, className = lookOf(j)
     return {
       id, type: 'link', source: from, target: to, label, className, focusable: false,
       data: { joint: j, open: open.has(id), tint: color, look: className, route: layout && routeOf(id, boxOf(from), boxOf(to)) },

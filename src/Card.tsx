@@ -7,7 +7,7 @@ import type { Range } from './weigh.ts'
 import type { Joint, Surroundings } from './store.ts'
 import type { Route } from './route.ts'
 import type { Side } from './stub.ts'
-import { inWords, Text } from './Text.tsx'
+import { InWords, Text } from './Text.tsx'
 
 /** How many cards linked to this one aren't shown, and whether some are only shown because it was unfolded. */
 export type Stub = { side: Side; more: number; unfolded: boolean }
@@ -23,7 +23,7 @@ export function Card({ data: { record, middle, open, stub, height } }: NodeProps
   const evidence = known.evidence.has(id), range = known.ranges.get(id)
   return <article className={`card ${record.type === 'question' ? 'question' : evidence ? 'evidence' : 'assertion'} ${middle ? 'middle' : ''}`}>
     {/* Other questions move to the middle instead of opening. */}
-    {record.type === 'question' && !middle ? <button>{inWords(record.text, known.sources)}</button> : <><Toggle id={id} open={open} /><p className="text"><Text text={record.text} sources={known.sources} /></p></>}
+    {record.type === 'question' && !middle ? <button><InWords card={record} sources={known.sources} /></button> : <><Toggle id={id} open={open} /><p className="text"><Text card={record} sources={known.sources} /></p></>}
     {range && (open || !evidence) && <Likely range={range} open={open} />}
     {open && !range && record.type === 'assertion' && <p className="quiet">Too much hangs together here to work out how likely this is.</p>}
     {open && <Details record={record} />}

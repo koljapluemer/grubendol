@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import type { Data, Stored } from '../src/model.ts'
+import type { Data, Stored, Translation } from '../src/model.ts'
 import { pathOf, readData, written } from './data.ts'
 import { sourcePages } from './pages.ts'
 
@@ -32,6 +32,14 @@ test('records, phrases and each person\'s ratings are read, with the latest rati
   assert.deepEqual(found.ratings.map((r) => [r.person, r.target, r.value]), [['ada', 'a', 0], ['ada', 'b', 0], ['ada', 'a', 1]])
 })
 
+test('translations are read apart from the records, each in the folder of its language', () => {
+  const german: Translation = { type: 'translation', id: '00000000-0000-7000-8000-00000000abcd', lang: 'de', text: 'Ist das sicher?' }
+  assert.equal(pathOf(german), 'translations/de/ab/cd/00000000-0000-7000-8000-00000000abcd.json')
+  const found = read({ [pathOf(german)]: written(german) })
+  assert.deepEqual([found.problems, found.records, found.translations], [[], [], [german]])
+  assert.equal(read({ [pathOf({ ...german, lang: 'fr' })]: written(german) }).problems.length, 1)
+})
+
 test('files in the wrong place, written in another way or without a record are reported', () => {
   assert.equal(read({ 'questions/x.json': written(question) }).problems.length, 1)
   assert.equal(read({ [pathOf(question)]: JSON.stringify(question) }).problems.length, 1)
@@ -40,7 +48,7 @@ test('files in the wrong place, written in another way or without a record are r
 })
 
 test('a source\'s page shows what it is connected to, in both directions, and what names it', async () => {
-  const data: Data = { records: [question, book, chapter], ratings: [], phrases: [], history: {} }
+  const data: Data = { records: [question, book, chapter], ratings: [], phrases: [], translations: [], history: {} }
   const pages = await sourcePages(data)
   const [one, other] = [pages.get('book-1900')!, pages.get('chapter-1900')!]
   assert.ok(one.includes('<dt>Peer reviewed</dt><dd>No</dd>') && !one.includes('Citable') && !other.includes('Peer reviewed'))
