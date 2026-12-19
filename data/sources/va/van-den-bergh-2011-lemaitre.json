@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "van-den-bergh-2011-lemaitre",
+  "humanReadableRef": "van den Bergh (2011)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Curious Case of Lemaître's Equation No. 24",
+    "freelink": "https://arxiv.org/abs/1106.1195"
+  },
+  "rels": {}
+}

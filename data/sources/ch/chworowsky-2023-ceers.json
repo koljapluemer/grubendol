@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "chworowsky-2023-ceers",
+  "humanReadableRef": "Chworowsky et al. (2023)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Evidence for a Shallow Evolution in the Volume Densities of Massive Galaxies at z=4 to 8 from CEERS",
+    "freelink": "https://arxiv.org/abs/2311.14804"
+  },
+  "rels": {}
+}

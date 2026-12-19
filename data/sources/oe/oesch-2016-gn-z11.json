@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "oesch-2016-gn-z11",
+  "humanReadableRef": "Oesch et al. (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A Remarkably Luminous Galaxy at z=11.1 Measured with Hubble Space Telescope Grism Spectroscopy",
+    "doi": "10.3847/0004-637X/819/2/129",
+    "freelink": "https://arxiv.org/abs/1603.00461"
+  },
+  "rels": {}
+}

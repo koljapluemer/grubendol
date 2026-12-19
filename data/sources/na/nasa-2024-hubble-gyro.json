@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "nasa-2024-hubble-gyro",
+  "humanReadableRef": "NASA (2024), one-gyro mode",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "NASA to Change How It Points Hubble Space Telescope",
+    "freelink": "https://science.nasa.gov/missions/hubble/nasa-to-change-how-it-points-hubble-space-telescope/"
+  },
+  "rels": {}
+}

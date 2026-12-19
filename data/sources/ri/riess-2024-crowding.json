@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "riess-2024-crowding",
+  "humanReadableRef": "Riess et al. (2024), crowding",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "JWST Observations Reject Unrecognized Crowding of Cepheid Photometry as an Explanation for the Hubble Tension at 8 sigma Confidence",
+    "freelink": "https://arxiv.org/abs/2401.04773"
+  },
+  "rels": {}
+}

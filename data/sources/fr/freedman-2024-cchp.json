@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "freedman-2024-cchp",
+  "humanReadableRef": "Freedman et al. (2024)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Status Report on the Chicago-Carnegie Hubble Program (CCHP)",
+    "freelink": "https://arxiv.org/abs/2408.06153"
+  },
+  "rels": {}
+}

@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "riess-2022-sh0es",
+  "humanReadableRef": "Riess et al. (2022)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A Comprehensive Measurement of the Local Value of the Hubble Constant with 1 km/s/Mpc Uncertainty from the Hubble Space Telescope and the SH0ES Team",
+    "doi": "10.3847/2041-8213/ac5c5b",
+    "freelink": "https://arxiv.org/abs/2112.04510"
+  },
+  "rels": {}
+}

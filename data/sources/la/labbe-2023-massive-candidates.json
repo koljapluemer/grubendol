@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "labbe-2023-massive-candidates",
+  "humanReadableRef": "Labbé et al. (2023)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A population of red candidate massive galaxies ~600 Myr after the Big Bang",
+    "doi": "10.1038/s41586-023-05786-2",
+    "freelink": "https://arxiv.org/abs/2207.12446"
+  },
+  "rels": {}
+}

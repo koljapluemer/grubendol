@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "wiseman-2026-still-accelerating",
+  "humanReadableRef": "Wiseman et al. (2026)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Still Accelerating: Type Ia supernova cosmology is robust to host galaxy age evolution",
+    "freelink": "https://arxiv.org/abs/2601.13785"
+  },
+  "rels": {}
+}

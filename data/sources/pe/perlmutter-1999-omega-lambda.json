@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "perlmutter-1999-omega-lambda",
+  "humanReadableRef": "Perlmutter et al. (1999)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Measurements of Ω and Λ from 42 High-Redshift Supernovae",
+    "doi": "10.1086/307221",
+    "freelink": "https://arxiv.org/abs/astro-ph/9812133"
+  },
+  "rels": {}
+}

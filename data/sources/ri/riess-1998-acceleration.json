@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "riess-1998-acceleration",
+  "humanReadableRef": "Riess et al. (1998)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Observational Evidence from Supernovae for an Accelerating Universe and a Cosmological Constant",
+    "doi": "10.1086/300499",
+    "freelink": "https://arxiv.org/abs/astro-ph/9805201"
+  },
+  "rels": {}
+}

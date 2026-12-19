@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "cai-wang-2026-review",
+  "humanReadableRef": "Cai & Wang (2026)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Hubble tension: A decade review",
+    "doi": "10.1088/1674-4527/ae842f",
+    "freelink": "https://arxiv.org/abs/2606.20434"
+  },
+  "rels": {}
+}

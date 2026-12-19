@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "wikipedia-de-hubble-teleskop",
+  "humanReadableRef": "Wikipedia (de), Hubble-Weltraumteleskop",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Hubble-Weltraumteleskop",
+    "freelink": "https://de.wikipedia.org/wiki/Hubble-Weltraumteleskop"
+  },
+  "rels": {}
+}

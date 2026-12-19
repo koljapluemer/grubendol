@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "chung-2026-still-non-accelerating",
+  "humanReadableRef": "Chung et al. (2026)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Still non-accelerating: age-bias correction in supernova cosmology is robust to host-progenitor age mapping",
+    "doi": "10.1093/mnras/stag1513",
+    "freelink": "https://arxiv.org/abs/2605.21586"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "space-com-2011-lemaitre",
+  "humanReadableRef": "Space.com (2011), Lemaître",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Astronomer Sleuth Solves Mystery of Big Cosmos Discovery",
+    "freelink": "https://www.space.com/13616-universe-expansion-discovery-hubble-lemaitre-mystery.html"
+  },
+  "rels": {}
+}

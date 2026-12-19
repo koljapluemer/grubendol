@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "h0dn-2026-distance-network",
+  "humanReadableRef": "H0DN Collaboration (2026)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Local Distance Network: a community consensus report on the measurement of the Hubble constant at 1% precision",
+    "doi": "10.1051/0004-6361/202557993",
+    "freelink": "https://arxiv.org/abs/2510.23823"
+  },
+  "rels": {}
+}

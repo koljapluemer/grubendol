@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "robertson-2015-reionization",
+  "humanReadableRef": "Robertson et al. (2015)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Cosmic Reionization and Early Star-forming Galaxies: A Joint Analysis of New Constraints from Planck and the Hubble Space Telescope",
+    "doi": "10.1088/2041-8205/802/2/L19",
+    "freelink": "https://arxiv.org/abs/1502.02024"
+  },
+  "rels": {}
+}

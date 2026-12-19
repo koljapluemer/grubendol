@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "nasa-hubble-deep-fields",
+  "humanReadableRef": "NASA, Hubble's deep fields",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Hubble's Deep Fields",
+    "freelink": "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-deep-fields/"
+  },
+  "rels": {}
+}

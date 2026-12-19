@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "son-2025-age-bias",
+  "humanReadableRef": "Son et al. (2025)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Strong Progenitor Age-bias in Supernova Cosmology. II. Alignment with DESI BAO and Signs of a Non-Accelerating Universe",
+    "freelink": "https://arxiv.org/abs/2510.13121"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "esa-hubble-age-size",
+  "humanReadableRef": "ESA/Hubble, age and size of the universe",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Measuring the age and size of the Universe",
+    "freelink": "https://esahubble.org/science/age_size/"
+  },
+  "rels": {}
+}

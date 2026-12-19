@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "boylan-kolchin-2023-stress",
+  "humanReadableRef": "Boylan-Kolchin (2023)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Stress testing ΛCDM with high-redshift galaxy candidates",
+    "doi": "10.1038/s41550-023-01937-7",
+    "freelink": "https://arxiv.org/abs/2208.01611"
+  },
+  "rels": {}
+}

@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "freedman-2001-key-project",
+  "humanReadableRef": "Freedman et al. (2001)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Final Results from the Hubble Space Telescope Key Project to Measure the Hubble Constant",
+    "doi": "10.1086/320638",
+    "freelink": "https://arxiv.org/abs/astro-ph/0012376"
+  },
+  "rels": {}
+}

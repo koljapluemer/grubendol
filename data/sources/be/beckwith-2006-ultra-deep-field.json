@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "beckwith-2006-ultra-deep-field",
+  "humanReadableRef": "Beckwith et al. (2006)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The Hubble Ultra Deep Field",
+    "doi": "10.1086/507302",
+    "freelink": "https://arxiv.org/abs/astro-ph/0607632"
+  },
+  "rels": {}
+}

@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "nielsen-2016-marginal",
+  "humanReadableRef": "Nielsen et al. (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Marginal evidence for cosmic acceleration from Type Ia supernovae",
+    "doi": "10.1038/srep35596",
+    "freelink": "https://arxiv.org/abs/1506.01354"
+  },
+  "rels": {}
+}

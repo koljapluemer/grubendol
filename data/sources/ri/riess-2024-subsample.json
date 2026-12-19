@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "riess-2024-subsample",
+  "humanReadableRef": "Riess et al. (2024), subsamples",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "JWST Validates HST Distance Measurements: Selection of Supernova Subsample Explains Differences in JWST Estimates of Local H0",
+    "freelink": "https://arxiv.org/abs/2408.11770"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "tum-2020-hubble-konstante",
+  "humanReadableRef": "TUM (2020), Hubble-Konstante",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Neue Messung der Expansion des Universums bestärkt Forderung nach neuer Physik",
+    "freelink": "https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/35861"
+  },
+  "rels": {}
+}

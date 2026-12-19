@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "cern-early-universe",
+  "humanReadableRef": "CERN, the early universe",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "The early universe",
+    "freelink": "https://home.cern/science/physics/early-universe"
+  },
+  "rels": {}
+}

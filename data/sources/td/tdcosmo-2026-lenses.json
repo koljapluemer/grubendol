@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "tdcosmo-2026-lenses",
+  "humanReadableRef": "TDCOSMO Collaboration (2026)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "TDCOSMO 2026: new insights on the Hubble tension from strong lensing time delays",
+    "freelink": "https://arxiv.org/abs/2610.14881"
+  },
+  "rels": {}
+}

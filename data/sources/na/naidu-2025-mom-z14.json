@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "naidu-2025-mom-z14",
+  "humanReadableRef": "Naidu et al. (2025)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A Cosmic Miracle: A Remarkably Luminous Galaxy at z=14.44 Confirmed with JWST",
+    "freelink": "https://arxiv.org/abs/2505.11263"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "keeptrack-2026-hubble-orbit",
+  "humanReadableRef": "KeepTrack (2026), Hubble orbit",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "Hubble Orbit Decay and Reboost Status in 2026",
+    "freelink": "https://keeptrack.space/deep-dive/hubble-orbit-decay-reboost"
+  },
+  "rels": {}
+}

@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "desi-2025-dr2",
+  "humanReadableRef": "DESI Collaboration (2025)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints",
+    "doi": "10.1103/tr6y-kpc6",
+    "freelink": "https://arxiv.org/abs/2503.14738"
+  },
+  "rels": {}
+}

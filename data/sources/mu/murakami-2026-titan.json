@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "murakami-2026-titan",
+  "humanReadableRef": "Murakami et al. (2026)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Old Universe, Young SNe Ia: A Statistical Analysis of Type Ia Supernova Progenitor Age from 6,983 TITAN Host Galaxies, and Implications for Cosmology",
+    "freelink": "https://arxiv.org/abs/2604.16597"
+  },
+  "rels": {}
+}

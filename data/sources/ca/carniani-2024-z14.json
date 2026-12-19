@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "carniani-2024-z14",
+  "humanReadableRef": "Carniani et al. (2024)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Spectroscopic confirmation of two luminous galaxies at a redshift of 14",
+    "doi": "10.1038/s41586-024-07860-9",
+    "freelink": "https://arxiv.org/abs/2405.18485"
+  },
+  "rels": {}
+}

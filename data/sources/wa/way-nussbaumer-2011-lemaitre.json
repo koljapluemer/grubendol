@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "way-nussbaumer-2011-lemaitre",
+  "humanReadableRef": "Way & Nussbaumer (2011)",
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Lemaître's Hubble relationship",
+    "doi": "10.1063/PT.3.1194",
+    "freelink": "https://arxiv.org/abs/1104.3031"
+  },
+  "rels": {}
+}

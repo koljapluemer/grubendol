@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "hubble-1929-relation",
+  "humanReadableRef": "Hubble (1929)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "A relation between distance and radial velocity among extra-galactic nebulae",
+    "doi": "10.1073/pnas.15.3.168"
+  },
+  "rels": {}
+}
