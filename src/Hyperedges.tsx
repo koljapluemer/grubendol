@@ -1,5 +1,5 @@
 // The hyperedges that float above the cards: a plate for each, legs down to its members, and a shadow on the ground.
-// GraphView.tsx sets how far each layer shifts as the view or the pointer moves (--px, --py), and how far its shadow falls
+// GraphView.tsx sets how far each layer shifts as the view moves (--px, --py), and how far its shadow falls
 // from it (--sx, --sy). Nothing here is drawn again for that.
 import type { CSSProperties } from 'react'
 import { ViewportPortal } from '@xyflow/react'

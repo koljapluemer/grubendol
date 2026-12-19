@@ -68,30 +68,23 @@ function useReveal(pane: React.RefObject<HTMLDivElement | null>) {
   return { reveal, back }
 }
 
-/** How far each layer shifts on the screen, in pixels: at most this much from the pointer, and as much again from moving the view. */
-const DEPTH = 9
+/** How far each layer shifts on the screen at most, in pixels. */
+const DEPTH = 18
 /** How far the shadow of each layer falls to the right and down, at full size. Zoomed out it shrinks less than the cards do, or it couldn't be seen. */
 const SHADOW = { x: 12, y: 20 }
 
-/** Shifts what floats above the cards a little as the view or the pointer moves, so that it can be told from the ground. */
+/** Shifts what floats above the cards a little as the view moves, so that it can be told from the ground. */
 function useParallax(pane: React.RefObject<HTMLDivElement | null>) {
-  const now = useRef({ x: 0, y: 0, zoom: 1, left: 0, top: 0 })
-  return useCallback(({ view, pointer }: { view?: Viewport; pointer?: { clientX: number; clientY: number } }) => {
+  return useCallback(({ x, y, zoom }: Viewport) => {
     const { current: element } = pane
     if (!element) return
-    if (view) for (const axis of ['x', 'y'] as const) element.style.setProperty(`--s${axis}`, (SHADOW[axis] / Math.sqrt(view.zoom)).toFixed(2))
+    const set = (name: string, to: number) => element.style.setProperty(name, to.toFixed(2))
+    set('--sx', SHADOW.x / Math.sqrt(zoom))
+    set('--sy', SHADOW.y / Math.sqrt(zoom))
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const { offsetWidth: width, offsetHeight: height } = element, n = now.current
-    if (view) Object.assign(n, view)
-    if (pointer) {
-      const box = element.getBoundingClientRect()
-      n.left = ((pointer.clientX - box.x) / width - 0.5) * 2
-      n.top = ((pointer.clientY - box.y) / height - 0.5) * 2
-    }
     // The middle of a graph is at 0, so nothing shifts while that is in the middle of the page.
-    const along = (moved: number, at: number) => ((Math.tanh(moved) - at) * DEPTH) / n.zoom
-    element.style.setProperty('--px', along(n.x / width - 0.5, n.left).toFixed(2))
-    element.style.setProperty('--py', along(n.y / height - 0.5, n.top).toFixed(2))
+    set('--px', (Math.tanh(x / element.offsetWidth - 0.5) * DEPTH) / zoom)
+    set('--py', (Math.tanh(y / element.offsetHeight - 0.5) * DEPTH) / zoom)
   }, [pane])
 }
 
@@ -118,7 +111,7 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
   const shift = useParallax(pane)
   useOnViewportChange({ onChange: useCallback((to: Viewport) => {
     pane.current?.style.setProperty('--control-scale', String(controlScale(to.zoom)))
-    shift({ view: to })
+    shift(to)
   }, [shift]) })
 
   const labelSize = (id: string) => {
@@ -254,7 +247,7 @@ export function GraphView({ store, hood, onMove }: { store: Store; hood: Neighbo
     ref={pane} className={shown ? '' : 'measuring'} inert={!shown} nodes={nodes} edges={edges}
     nodeTypes={nodeTypes} edgeTypes={edgeTypes} onNodesChange={onNodesChange}
     onNodeClick={(_, n) => { if (n.data.record.type === 'question' && n.id !== middle) onMove(n.id) }}
-    onPaneClick={onCloseAll} onMouseMove={(e) => shift({ pointer: e })}
+    onPaneClick={onCloseAll}
     onNodeMouseEnter={(_, n) => hover(n.id)} onNodeMouseLeave={() => hover()}
     onEdgeMouseEnter={(_, e) => hover(e.id)} onEdgeMouseLeave={() => hover()}
     nodesDraggable={false} nodesConnectable={false} nodesFocusable={false} elementsSelectable={false}
