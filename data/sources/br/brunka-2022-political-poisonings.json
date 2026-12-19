@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "brunka-2022-political-poisonings",
+  "humanReadableRef": "Brunka et al. (2022)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Selected Political Criminal Poisonings in the Years 1978–2020: Detection and Treatment",
+    "doi": "10.3390/toxics10080468"
+  },
+  "rels": {}
+}
