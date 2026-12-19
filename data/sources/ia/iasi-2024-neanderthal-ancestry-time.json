@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "iasi-2024-neanderthal-ancestry-time",
+  "humanReadableRef": "Iasi et al. (2024)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Neanderthal ancestry through time: Insights from genomes of ancient and present-day humans",
+    "doi": "10.1126/science.adq3010"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "kim-lohmueller-2015-east-asian",
+  "humanReadableRef": "Kim & Lohmueller (2015)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Selection and reduced population size cannot explain higher amounts of Neandertal ancestry in East Asian than in European human populations",
+    "doi": "10.1016/j.ajhg.2014.12.029"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "posth-2017-hohlenstein-stadel",
+  "humanReadableRef": "Posth et al. (2017)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Deeply divergent archaic mitochondrial genome provides lower time boundary for African gene flow into Neanderthals",
+    "doi": "10.1038/ncomms16046"
+  },
+  "rels": {}
+}

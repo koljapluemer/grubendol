@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "kuhlwilm-2016-early-gene-flow",
+  "humanReadableRef": "Kuhlwilm et al. (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Ancient gene flow from early modern humans into Eastern Neanderthals",
+    "doi": "10.1038/nature16544"
+  },
+  "rels": {}
+}

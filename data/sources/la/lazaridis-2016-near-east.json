@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "lazaridis-2016-near-east",
+  "humanReadableRef": "Lazaridis et al. (2016)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Genomic insights into the origin of farming in the ancient Near East",
+    "doi": "10.1038/nature19310"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "petr-2020-y-chromosomes",
+  "humanReadableRef": "Petr et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The evolutionary history of Neanderthal and Denisovan Y chromosomes",
+    "doi": "10.1126/science.abb6460"
+  },
+  "rels": {}
+}

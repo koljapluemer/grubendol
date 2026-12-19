@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "li-2024-recurrent-gene-flow",
+  "humanReadableRef": "Li et al. (2024)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Recurrent gene flow between Neanderthals and modern humans over the past 200,000 years",
+    "doi": "10.1126/science.adi1768"
+  },
+  "rels": {}
+}

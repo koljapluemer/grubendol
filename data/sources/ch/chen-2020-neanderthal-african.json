@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "chen-2020-neanderthal-african",
+  "humanReadableRef": "Chen et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Identifying and Interpreting Apparent Neanderthal Ancestry in African Individuals",
+    "doi": "10.1016/j.cell.2020.01.012"
+  },
+  "rels": {}
+}
