@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "orben-2019-digital-technology",
+  "humanReadableRef": "Orben and Przybylski (2019)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The association between adolescent well-being and digital technology use",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/30944443/",
+    "doi": "10.1038/s41562-018-0506-1"
+  },
+  "rels": {}
+}

@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "teague-2026-digital-media-use",
+  "humanReadableRef": "Teague et al. (2026)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Digital Media Use and Child Health and Development: A Systematic Review and Meta-Analysis",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/41801211/",
+    "doi": "10.1001/jamapediatrics.2026.0085"
+  },
+  "rels": {}
+}

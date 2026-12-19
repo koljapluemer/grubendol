@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "goodyear-2025-school-phone-policies",
+  "humanReadableRef": "Goodyear et al. (2025)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "School phone policies and their association with mental wellbeing, phone use, and social media use (SMART Schools): a cross-sectional observational study",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11984610/",
+    "doi": "10.1016/j.lanepe.2025.101211"
+  },
+  "rels": {}
+}

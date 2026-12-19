@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "lemahieu-2025-abstinence",
+  "humanReadableRef": "Lemahieu et al. (2025)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The effects of social media abstinence on affective well-being and life satisfaction: a systematic review and meta-analysis",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/40038410/",
+    "doi": "10.1038/s41598-025-90984-3"
+  },
+  "rels": {}
+}

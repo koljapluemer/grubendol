@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "schmidt-persson-2024-screen-media",
+  "humanReadableRef": "Schmidt-Persson et al. (2024)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Screen Media Use and Mental Health of Children and Adolescents: A Secondary Analysis of a Randomized Clinical Trial",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11245724/",
+    "doi": "10.1001/jamanetworkopen.2024.19881"
+  },
+  "rels": {}
+}

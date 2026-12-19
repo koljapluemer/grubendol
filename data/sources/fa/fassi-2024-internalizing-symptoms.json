@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "fassi-2024-internalizing-symptoms",
+  "humanReadableRef": "Fassi et al. (2024)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Social Media Use and Internalizing Symptoms in Clinical and Community Adolescent Samples: A Systematic Review and Meta-Analysis",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11197453/",
+    "doi": "10.1001/jamapediatrics.2024.2078"
+  },
+  "rels": {}
+}

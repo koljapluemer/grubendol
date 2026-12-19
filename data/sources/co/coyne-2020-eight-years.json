@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "coyne-2020-eight-years",
+  "humanReadableRef": "Coyne et al. (2020)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Does time spent using social media impact mental health?: An eight year longitudinal study",
+    "freelink": "https://scholarsarchive.byu.edu/facpub/4124",
+    "doi": "10.1016/j.chb.2019.106160"
+  },
+  "rels": {}
+}

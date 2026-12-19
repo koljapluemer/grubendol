@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "vuorre-2023-facebook-adoption",
+  "humanReadableRef": "Vuorre and Przybylski (2023)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Estimating the association between Facebook adoption and well-being in 72 countries",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10410217/",
+    "doi": "10.1098/rsos.221451"
+  },
+  "rels": {}
+}

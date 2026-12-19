@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "national-academies-2023-adolescent-health",
+  "humanReadableRef": "National Academies (2023)",
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Social Media and Adolescent Health",
+    "bestlink": "https://www.nationalacademies.org/news/to-minimize-harms-and-maximize-benefits-of-social-media-to-adolescent-health-new-report-recommends-setting-industrywide-standards-new-protections-against-harassment",
+    "freelink": "https://nap.nationalacademies.org/resource/27396/Highlights_for_Social_Media_and_Adolescent_Health.pdf"
+  },
+  "rels": {}
+}

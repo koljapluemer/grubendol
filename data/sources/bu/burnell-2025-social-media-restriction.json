@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "burnell-2025-social-media-restriction",
+  "humanReadableRef": "Burnell et al. (2025)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "The effects of social media restriction: Meta-analytic evidence from randomized controlled trials",
+    "bestlink": "https://www.rti.org/publication/the-effects-of-social-media-restriction-meta-analytic-evidence-fr",
+    "doi": "10.1016/j.ssmmh.2025.100459"
+  },
+  "rels": {}
+}

@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "orben-2022-developmental-windows",
+  "humanReadableRef": "Orben et al. (2022)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Windows of developmental sensitivity to social media",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8960761/",
+    "doi": "10.1038/s41467-022-29296-3"
+  },
+  "rels": {}
+}

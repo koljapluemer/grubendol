@@ -1,0 +1,11 @@
+{
+  "type": "source",
+  "key": "lopes-2026-constraint-experiments",
+  "humanReadableRef": "Lopes et al. (2026), medRxiv",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "freelink": "https://www.medrxiv.org/content/10.64898/2026.06.01.26354614v1"
+  },
+  "rels": {}
+}

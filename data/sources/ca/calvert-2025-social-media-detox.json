@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "calvert-2025-social-media-detox",
+  "humanReadableRef": "Calvert et al. (2025)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Social Media Detox and Youth Mental Health",
+    "freelink": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12645342/",
+    "doi": "10.1001/jamanetworkopen.2025.45245"
+  },
+  "rels": {}
+}

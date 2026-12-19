@@ -1,0 +1,13 @@
+{
+  "type": "source",
+  "key": "twenge-2022-specification-curve",
+  "humanReadableRef": "Twenge et al. (2022)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Specification curve analysis shows that social media use is linked to poor mental health, especially among girls",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/35101738/",
+    "doi": "10.1016/j.actpsy.2022.103512"
+  },
+  "rels": {}
+}

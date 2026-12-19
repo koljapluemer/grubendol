@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "pew-2025-teens-mental-health",
+  "humanReadableRef": "Pew Research Center (2025)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Teens, Social Media and Mental Health",
+    "bestlink": "https://www.pewresearch.org/internet/2025/04/22/teens-social-media-and-mental-health/"
+  },
+  "rels": {}
+}
