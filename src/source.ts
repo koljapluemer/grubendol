@@ -1,7 +1,7 @@
 // How to find a source, and how to tell that two records are the same one.
 import type { Source } from './model.ts'
 
-/** One form for the addresses of the same paper. arXiv, PubMed and PMC each have several, and other addresses only lose what doesn't matter. */
+/** One form for the addresses of the same paper or video. arXiv, PubMed, PMC and YouTube each have several, and other addresses only lose what doesn't matter. */
 function samePlace(link: string): string {
   const doi = link.match(/^https?:\/\/(?:dx\.)?doi\.org\/(10\..+)$/i)?.[1]
   if (doi) return sameDoi(decodeURIComponent(doi))
@@ -11,6 +11,8 @@ function samePlace(link: string): string {
   if (pmc) return `pmc:${pmc}`
   const pubmed = link.match(/^https?:\/\/(?:pubmed\.ncbi\.nlm\.nih\.gov|www\.ncbi\.nlm\.nih\.gov\/pubmed)\/(\d+)\/?$/i)?.[1]
   if (pubmed) return `pmid:${pubmed}`
+  const video = link.match(/^https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})(?![\w-])/i)?.[1]
+  if (video) return `youtube:${video}`
   return link.replace(/#.*$/, '').replace(/\/$/, '').replace(/^https?:\/\/(www\.)?/i, 'https://')
 }
 /** arXiv also registers a DOI for each preprint. */

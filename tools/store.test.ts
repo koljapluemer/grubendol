@@ -211,6 +211,8 @@ test('a source is only there once, whichever of its addresses is used', () => {
   assert.equal(twice({ freelink: 'https://arxiv.org/pdf/2307.12008v2.pdf' }, { doi: '10.48550/arXiv.2307.12008' }), 1)
   assert.equal(twice({ freelink: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC123/' }, { bestlink: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC123' }), 1)
   assert.equal(twice({ bestlink: 'http://www.example.org/a/' }, { archivelink: 'https://example.org/a#b' }), 1)
+  assert.equal(twice({ bestlink: 'https://youtu.be/rfThQfHUMOg?si=a1' }, { freelink: 'https://www.youtube.com/watch?t=5&v=rfThQfHUMOg' }), 1)
+  assert.equal(twice({ bestlink: 'https://www.youtube.com/watch?v=rfThQfHUMOg' }, { bestlink: 'https://www.youtube.com/watch?v=rfThQfHUMOG' }), 0)
   assert.equal(twice({ isbn10: '0306406152' }, { isbn13: '9780306406157' }), 1)
   assert.equal(twice({ bestlink: 'https://example.org/a' }, { bestlink: 'https://example.org/b' }), 0)
 })

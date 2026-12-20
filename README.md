@@ -206,8 +206,11 @@ The bar in an assertion goes from 0 on the left to 1 on the right. It is wide if
 | `tools/plugin.ts` | Puts both into the page, and makes the sources' pages |
 | `tools/pages.ts` | What a source's page looks like |
 | `tools/check.ts` | `npm run check` |
+| `tools/youtube.ts` | Finds YouTube videos by what is said in them, and gets their subtitles, see below |
 | `tools/lint.ts` | Finds words that aren't in `src/locales/` |
 | `data/` | Example records on several topics |
+
+`tools/youtube.ts` asks the [Filmot API](https://filmot.com/api-documentation), with the key in `FILMOT_API_KEY` or `.env`. `search` finds videos by their subtitles, for 5 credits, and `get` writes the subtitles of given videos with their times, for 2 credits per ten. It never asks for the same thing twice, and stops at 100 credits over all runs unless `FILMOT_BUDGET` says otherwise. Everything ends up in `texts/youtube/`, which git ignores, because most subtitles must not be published. Searching on YouTube itself finds other videos, and "Show transcript" there has the subtitles of many that Filmot lacks. Many videos about making money are invented stories read out by a machine, so look at who is speaking before using one.
 
 The app only talks to the `Store` interface, and only ever asks about one record's surroundings. A server with a database can replace `MemoryStore` without changes to the view.
 
