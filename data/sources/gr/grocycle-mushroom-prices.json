@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "grocycle-mushroom-prices",
+  "humanReadableRef": "GroCycle on mushroom prices",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "How Much Can You Sell Mushrooms For? Most Profitable Mushrooms to Grow",
+    "bestlink": "https://grocycle.com/how-much-can-you-sell-mushrooms-for/"
+  },
+  "rels": {}
+}

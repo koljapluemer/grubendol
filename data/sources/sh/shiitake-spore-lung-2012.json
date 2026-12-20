@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "shiitake-spore-lung-2012",
+  "humanReadableRef": "Medical Mycology (2012) on shiitake spores",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Hypersensitivity pneumonitis induced by Shiitake mushroom spores",
+    "bestlink": "https://pubmed.ncbi.nlm.nih.gov/22329454/"
+  },
+  "rels": {}
+}

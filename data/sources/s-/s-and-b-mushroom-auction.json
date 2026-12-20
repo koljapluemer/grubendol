@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "s-and-b-mushroom-auction",
+  "humanReadableRef": "S&B Gourmet Mushrooms",
+  "isPeerReviewed": false,
+  "isCitable": false,
+  "findMe": {
+    "canonicalName": "how we made $350hr selling mushrooms",
+    "bestlink": "https://www.youtube.com/watch?v=51bTMP4Y1Ok"
+  },
+  "rels": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "alian-2026-container-mushrooms",
+  "humanReadableRef": "Alian et al. (2026)",
+  "isPeerReviewed": true,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Financial analysis of shipping container-based mushroom cultivation",
+    "doi": "10.1039/D6FB00006A"
+  },
+  "rels": {}
+}

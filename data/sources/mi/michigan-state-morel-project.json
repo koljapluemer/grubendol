@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "michigan-state-morel-project",
+  "humanReadableRef": "Michigan State’s morel project",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Cultivating a morel mushroom industry in the North Central United States",
+    "freelink": "https://projects.sare.org/project-reports/lnc19-416/"
+  },
+  "rels": {}
+}

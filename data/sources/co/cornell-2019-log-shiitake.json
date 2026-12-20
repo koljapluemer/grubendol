@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "cornell-2019-log-shiitake",
+  "humanReadableRef": "Cornell Small Farms (2019)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Economic Report for Log-Grown Shiitake Mushrooms (2019)",
+    "freelink": "https://smallfarms.cornell.edu/2022/02/economic-report-for-log-grown-shiitake-mushrooms-2019"
+  },
+  "rels": {}
+}

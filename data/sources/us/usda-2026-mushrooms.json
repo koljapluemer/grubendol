@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "usda-2026-mushrooms",
+  "humanReadableRef": "USDA (2026)",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Mushrooms, August 2026",
+    "freelink": "https://esmis.nal.usda.gov/sites/default/release-files/796023/mush0826.txt"
+  },
+  "rels": {}
+}

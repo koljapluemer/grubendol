@@ -1,0 +1,11 @@
+{
+  "type": "source",
+  "key": "pbs-2025-american-truffles",
+  "humanReadableRef": "PBS NewsHour (2025)",
+  "isPeerReviewed": false,
+  "findMe": {
+    "canonicalName": "How Americans are growing truffles and succeeding",
+    "bestlink": "https://www.youtube.com/watch?v=lg7qAf0aCS8"
+  },
+  "rels": {}
+}

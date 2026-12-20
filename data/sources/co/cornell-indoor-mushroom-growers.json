@@ -1,0 +1,12 @@
+{
+  "type": "source",
+  "key": "cornell-indoor-mushroom-growers",
+  "humanReadableRef": "Cornell Small Farms on indoor growers",
+  "isPeerReviewed": false,
+  "isCitable": true,
+  "findMe": {
+    "canonicalName": "Indoor Mushroom Grower Scenario Research Report",
+    "freelink": "https://smallfarms.cornell.edu/projects/mushrooms/indoor-production/indoor-mushroom-grower-scenario-research-report"
+  },
+  "rels": {}
+}
